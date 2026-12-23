@@ -1644,3 +1644,6 @@
   .hero-cta-row { flex-direction: column; align-items: stretch; }
   .hero-cta-btn, .hero-cta-ghost { justify-content: center; }
 }
+
+.landing-daily-link { display: block; margin-top: 14px; color: var(--purple); font-weight: 700; font-size: 0.95rem; text-decoration: none; }
+.landing-daily-link:hover { text-decoration: underline; }

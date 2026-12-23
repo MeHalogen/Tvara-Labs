@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#0a0d1a"/>
+  <title>Daily Tvara: Today's 90-Second Aptitude Challenge | Tvara</title>
+  <meta name="description" content="One free 90-second aptitude challenge a day, the same for everyone in India. 10 questions on maths, percentages, series and reasoning. Share your score and keep your streak."/>
+  <link rel="canonical" href="https://tvaralabs.in/daily/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Tvara"/>
+  <meta property="og:title" content="Daily Tvara: today's 90-second aptitude challenge"/>
+  <meta property="og:description" content="10 questions, 90 seconds, same for everyone. Can you beat my score?"/>
+  <meta property="og:url" content="https://tvaralabs.in/daily/"/>
+  <meta property="og:image" content="https://tvaralabs.in/assets/android-chrome-512x512.png"/>
+  <meta name="twitter:card" content="summary"/>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZN4RX93M39"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZN4RX93M39');
+  </script>
+  <link rel="icon" type="image/x-icon" href="../assets/favicon.ico"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png"/>
+  <link rel="manifest" href="../assets/site.webmanifest"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/css/base.css"/>
+  <link rel="stylesheet" href="../assets/css/nav.css"/>
+  <link rel="stylesheet" href="../assets/games/game-shell.css"/>
+  <link rel="stylesheet" href="../assets/css/daily.css"/>
+  <script>try{var s=JSON.parse(localStorage.getItem("tvara_settings")||"{}");if(s.theme)document.documentElement.dataset.theme=s.theme;}catch(_){}</script>
+</head>
+<body>
+<div id="app">
+  <nav class="tf-nav">
+    <div class="tf-nav-inner">
+      <a class="nav-brand" href="/">
+        <div class="nav-logo">
+          <img src="../assets/logo-256.webp" width="256" height="171" alt="Tvara logo" class="nav-logo-img"/>
+        </div>
+        <span class="nav-name">Tvara</span>
+      </a>
+      <div class="nav-breadcrumb">
+        <span class="nav-breadcrumb-sep">/</span>
+        <span class="nav-breadcrumb-page">Daily Tvara</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="card-wrap">
+    <div class="card">
+
+      <!-- Intro -->
+      <section class="screen active" id="dt-intro">
+        <div class="dt-kicker">Daily Tvara <span id="dt-num">#1</span></div>
+        <h1 class="dt-title">Today's 90-second challenge</h1>
+        <p class="dt-date" id="dt-date"></p>
+        <ul class="dt-rules">
+          <li>⚡ 10 questions, 90 seconds in total</li>
+          <li>🇮🇳 The same questions for everyone today</li>
+          <li>🧠 Maths, percentages, series and reasoning</li>
+          <li>↗ Share your score, then come back tomorrow</li>
+        </ul>
+        <div class="dt-streak-pill">🔥 Your streak: <strong id="dt-streak-intro">0</strong></div>
+        <button class="cta-btn" id="dt-start">Start today's challenge</button>
+        <a class="ghost-btn dt-link" href="/#practice-topics">Practise by topic instead</a>
+      </section>
+
+      <!-- Play -->
+      <section class="screen" id="dt-play">
+        <div class="dt-hud">
+          <span class="dt-qnum" id="dt-qnum">1 / 10</span>
+          <span class="dt-time" id="dt-time">90s</span>
+        </div>
+        <div class="dt-bar-wrap"><div class="dt-bar" id="dt-bar"></div></div>
+        <div class="dt-topic" id="dt-topic"></div>
+        <div class="dt-q" id="dt-q"></div>
+        <div class="dt-opts" id="dt-opts"></div>
+      </section>
+
+      <!-- Result -->
+      <section class="screen" id="dt-result">
+        <div class="dt-kicker">Daily Tvara <span id="dt-r-num">#1</span></div>
+        <div class="dt-score" id="dt-r-score">0/10</div>
+        <div class="dt-grid" id="dt-r-grid"></div>
+        <div class="dt-stats">
+          <div><span id="dt-r-time">0s</span><small>Time</small></div>
+          <div><span id="dt-r-streak">0</span><small>Streak</small></div>
+        </div>
+        <p class="dt-msg" id="dt-r-msg"></p>
+        <button class="cta-btn" id="dt-share">↗ Share your result</button>
+        <button class="share-btn dt-wa" id="dt-wa">Send on WhatsApp</button>
+        <p class="dt-next-line">Next challenge in <strong id="dt-next">00:00:00</strong></p>
+        <h2 class="dt-h2">Answers and quick methods</h2>
+        <div id="dt-explain"></div>
+        <a class="ghost-btn dt-link" href="/#practice-topics">Keep practising by topic</a>
+      </section>
+
+    </div>
+  </div>
+</div>
+<script type="module" src="../assets/js/common.js"></script>
+<script type="module" src="../assets/js/daily.js"></script>
+</body>
+</html>
