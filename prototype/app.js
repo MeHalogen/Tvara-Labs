@@ -353,7 +353,7 @@ function viewToday() {
   const rd = readiness(p.exam), gap = rd.parts[0];
   const hero = res ? `
       <div class="num">Daily Tvara #${num} · done</div>
-      <div class="done-score"><span class="d big" style="font-size:64px;color:var(--volt)">${res.score}/10</span><span class="d h3">in ${res.secs}s</span></div>
+      <div class="done-score"><span class="d big" style="font-size:64px;color:var(--sun-ink)">${res.score}/10</span><span class="d h3">in ${res.secs}s</span></div>
       <div class="row wrap"><a class="btn v" href="#daily">${I('share', 20)} Share result</a><span class="tiny cd" data-cd>New challenge in ${hms(msToMidnight())}</span></div>` : `
       <div class="num">Daily Tvara #${num}</div>
       <h2 class="d h1">Today's 90 seconds</h2>
@@ -631,7 +631,7 @@ function drillEnd() {
   const missed = P.att.filter((x) => !x.ok);
   return `<div class="result fade">
     <div class="play-top"><a class="iconbtn" href="#practice" aria-label="Back">${I('back')}</a><b style="flex:1">Pattern Pulse</b></div>
-    <section class="hero"><div class="num">${P.newBest ? 'New best score' : 'Drill done'}</div><div class="d big" style="color:var(--volt)">${P.score}</div><div class="facts"><span>${I('target', 18)} ${pct(a.acc)} right</span><span>${I('clock', 18)} ${sec1(a.sec)} a question</span><span>${I('bolt', 18)} best combo ×${P.best}</span></div></section>
+    <section class="hero"><div class="num">${P.newBest ? 'New best score' : 'Drill done'}</div><div class="d big" style="color:var(--sun-ink)">${P.score}</div><div class="facts"><span>${I('target', 18)} ${pct(a.acc)} right</span><span>${I('clock', 18)} ${sec1(a.sec)} a question</span><span>${I('bolt', 18)} best combo ×${P.best}</span></div></section>
     <div class="insight"><span class="ic">${I('chart')}</span><div><b>${faster > 0 ? `${faster.toFixed(1)}s faster than your 14-day average` : `${Math.abs(faster).toFixed(1)}s slower than your 14-day average`}</b><p class="tiny">Your number series average was ${sec1(hist.sec)} a question at ${pct(hist.acc)} accuracy.</p></div></div>
     ${missed.length ? `<section class="card"><h2 class="d h3">What tripped you</h2><div class="review" style="margin-top:6px">${missed.map((x) => `<div class="it"><span class="mk no">${I('x', 16)}</span><div><b>${esc(x.q.q)}</b> <span class="tiny">= ${esc(x.q.ans)}</span><div class="tiny">${esc(x.q.why)}</div></div><span></span></div>`).join('')}</div></section>` : '<p class="d h3" style="text-align:center">Clean run. No misses.</p>'}
     <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="btn v" data-act="startDrill">Again</button><a class="btn ink" href="#guide-series">${I('book', 20)} Learn patterns</a></div>
@@ -871,7 +871,7 @@ function viewYou() {
       <p class="tiny" style="margin:4px 0 6px">Weekly Speed Index among friends. Top 3 earn a badge.</p>
       ${leagueRows(false)}
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:14px">
-        <button class="btn v" data-act="invite">${I('users', 20)} Copy invite link</button>
+        <button class="btn v" data-act="invite">${I("users", 20)} Invite friends</button>
         <button class="btn line" data-act="soon"><span class="lock">${I('lock', 18)} Sign in with Google</span></button>
       </div>
       <p class="tiny" style="margin-top:8px">Sample league for the prototype. Sign-in saves your progress in the cloud and lets real friends join; it comes with accounts.</p>
