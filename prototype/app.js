@@ -798,7 +798,7 @@ function viewGuide() {
   return `<article class="fade article">
     <a class="tiny" href="#learn" style="text-decoration:none">← All guides</a>
     <div class="row wrap" style="gap:6px;margin:14px 0 10px"><span class="tag volt">SSC CGL</span><span class="tag volt">Bank PO</span><span class="tag volt">TCS NQT</span><span class="tag volt">CAT</span><span class="tag">4 min read</span></div>
-    <h1 class="d h1">Number series: the 5 patterns behind almost every question</h1>
+    <h1 class="d h1">Number series: the 5 patterns behind most questions</h1>
     <p class="lead" style="margin-top:10px">Most series questions use one of five patterns. Learn to spot which one in your first three seconds, and you can answer in under ten.</p>
     <nav class="toc" aria-label="On this page">${toc.map((id) => `<a class="pill" href="#guide-series" data-act="jump" data-v="${id}">${names[id]}</a>`).join('')}</nav>
 
