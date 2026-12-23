@@ -80,6 +80,7 @@ const TOPICS = {
   verbal: { n: 'Verbal speed', s: 'Verbal', drill: 'words' },
 };
 const TK = Object.keys(TOPICS);
+const TCOL = { series: 'sky', percent: 'coral', arith: 'sun', numsense: 'lilac', ratio: 'mint', average: 'peach', profit: 'coral', tsd: 'sky', reasoning: 'lilac', verbal: 'mint' };
 
 // pace = target seconds per quick question for that exam; w = how much each topic weighs
 const EXAMS = {
@@ -408,7 +409,8 @@ function viewToday() {
 }
 function drillTile(d) {
   const st = agg(windowNow(14).filter((a) => a.t === d.t));
-  return `<a class="drill" href="#drill" data-act="drill" data-v="${d.id}"><span class="ic">${I(d.ic)}</span><b>${esc(d.n)}</b><span class="tiny">${esc(d.d)}</span><span class="meta"><span>${esc(TOPICS[d.t].n)}</span><span>${st.n ? pct(st.acc) : 'New'}</span></span></a>`;
+  const c = TCOL[d.t];
+  return `<a class="drill" href="#drill" data-act="drill" data-v="${d.id}"><span class="ic" style="--tc:var(--c-${c});--tt:var(--c-${c}-t)">${I(d.ic)}</span><b>${esc(d.n)}</b><span class="tiny">${esc(d.d)}</span><span class="meta"><span>${esc(TOPICS[d.t].n)}</span><span>${st.n ? pct(st.acc) : 'New'}</span></span></a>`;
 }
 function ring(score, size = 150) {
   const r = 42, c = 2 * Math.PI * r, off = c * (1 - score / 100);
@@ -887,7 +889,7 @@ function viewYou() {
 
 /* ───────── Screen: Brand ───────── */
 function viewBrand() {
-  const sw = [['Volt', '#FFB320', 'The one accent. From the logo. Actions, progress, wins.'], ['Flare', '#FF6A1F', 'Streak flame only.'], ['Ink', '#0A0B0F', 'Night ground and type.'], ['Paper', '#F4F2EC', 'Day ground. Warm, easy on long sessions.'], ['Right', '#3DDC97', 'Correct answers.'], ['Miss', '#FF6B7A', 'Wrong answers and the last 10 seconds.']];
+  const sw = [['Sunshine', '#FFB703', 'The main accent, from the logo. Buttons, streaks, wins.'], ['Warm white', '#FFF9F0', 'The page. Softer on the eyes than pure white.'], ['Soft navy', '#2B2D42', 'Text. Gentler than black, still very readable.'], ['Sky', '#DDF1FF', 'One of six pastel topic colours that help kids find things.'], ['Right', '#178A57', 'Correct answers.'], ['Coral', '#C73B33', 'Wrong answers, used gently.']];
   return `<div class="fade">
     <a class="tiny" href="#today" style="text-decoration:none">← Back to the app</a>
     <div class="row wrap" style="gap:16px;margin:16px 0 8px"><img src="logo.webp" width="120" height="72" alt="Tvara lightning mark"/><div><h1 class="d h1">The daily speed gym for aptitude</h1><p class="lead"><span class="dev">त्वरा</span> means speed. Everything here is built to make you feel it.</p></div></div>
@@ -897,38 +899,38 @@ function viewBrand() {
       <div class="stack" style="margin-top:10px">
         ${[
           ['No splash screen', 'Today\u2019s site asks for a tap before showing anything. The new home opens straight on today\u2019s challenge and your streak.'],
-          ['One accent, from the logo', 'The purple UI fought the gold lightning mark. Volt amber now carries every action and win, so the brand reads in one glance.'],
+          ['One accent, from the logo', 'The purple UI fought the gold lightning mark. Sunshine yellow from the logo now carries every action and win, so the brand reads in one glance.'],
           ['A home that is a daily routine', 'Instead of a catalogue of 8 coloured cards, Today shows the Daily, your week, your speed, and the one weak spot to fix.'],
           ['Progress you can see', 'A new Progress screen tracks every answer: Speed Index, accuracy and time per topic, trends, exam readiness and plain-language insights.'],
           ['Learn, then drill', 'Topic guides sit next to the drills and feed the same tracking, so reading and practice become one loop.'],
           ['Built for accounts', 'You has a level, streak calendar and friends league, ready for Google sign-in and cloud storage when that work starts.'],
-          ['Faster and lighter', 'One font family, no emoji, no images beyond the 3 KB logo, and every animation off when the phone asks for reduced motion.'],
+          ['Easy on the eyes, for every age', 'Warm white page, soft navy text, rounded letters, larger type, pastel colours per topic, and no harsh black panels. Animations switch off when the phone asks for reduced motion.'],
         ].map((x) => `<div class="insight"><span class="ic">${I('check', 18)}</span><div><b>${x[0]}</b><p class="tiny" style="margin-top:2px;font-size:14px">${x[1]}</p></div></div>`).join('')}
       </div>
     </section>
 
     <h2 class="d h2 sec speed">Colour</h2>
     <div class="grid g4" style="margin-top:12px">${sw.map((s) => `<div class="sw"><div class="c" style="background:${s[1]}"></div><div class="t"><b>${s[0]}</b> <span class="tiny">${s[1]}</span><br><span class="tiny">${s[2]}</span></div></div>`).join('')}</div>
-    <p class="tiny" style="margin-top:8px">Text on Volt is always Ink. Volt as text on paper darkens to #8C5300 to stay readable.</p>
+    <p class="tiny" style="margin-top:8px">Text on Sunshine is always soft navy. Every text colour passes the readability standard for small text, in light and dark.</p>
 
     <h2 class="d h2 sec speed">Type</h2>
     <div class="card" style="margin-top:12px">
       <div class="d" style="font-size:clamp(40px,9vw,72px)">8/10 in 54s</div>
-      <p class="tiny">Archivo, expanded, extra bold italic. For scores, timers and headlines: it leans forward like a sprinter.</p>
-      <p style="margin-top:14px;font-size:17px">Archivo regular for reading. Clear figures, good at small sizes, and one font file for the whole site.</p>
-      <p class="tiny">Numbers are tabular everywhere, so timers don't jitter.</p>
+      <p class="tiny">Baloo 2 for headlines and scores: round, friendly and bold, and it also has Hindi letters (<span class="dev">त्वरा</span>).</p>
+      <p style="margin-top:14px;font-size:17px">Nunito for reading. Rounded and open, easy for a 10-year-old and comfortable for long study sessions.</p>
+      <p class="tiny">Body text is 17px, larger than most sites. Numbers line up so timers don't jitter.</p>
     </div>
 
     <h2 class="d h2 sec speed">Motion</h2>
     <div class="card" style="margin-top:12px">
-      <p class="muted">Fast in, firm stop. 120 to 280 ms, never floaty. The draining timer bar is the signature, turning red in the last seconds.</p>
+      <p class="muted">Quick and gentle, 120 to 280 ms. The timer bar drains from green to orange in the last seconds, without flashing.</p>
       <div class="clock" style="margin-top:14px"><span class="d t" id="demo-t">10</span><div class="track"><i id="demo-bar"></i></div></div>
       <button class="btn ink sm" data-act="demoTimer" style="margin-top:12px">Play the timer</button>
     </div>
 
     <h2 class="d h2 sec speed">Voice</h2>
     <div class="grid g2" style="margin-top:12px">
-      <div class="do"><b>A friendly coach</b><p class="tiny" style="margin-top:6px;font-size:15px">"6 seconds faster than last week." "Ratios cost you the most. Two minutes on it?" "Clean run. No misses."</p></div>
+      <div class="do"><b>A friendly coach, kind to every age</b><p class="tiny" style="margin-top:6px;font-size:15px">"6 seconds faster than last week." "Ratios cost you the most. Two minutes on it?" "Clean run. No misses."</p></div>
       <div class="dont"><b>Not this</b><p class="tiny" style="margin-top:6px;font-size:15px">Fake counters, made-up leaderboards, "Unlock your genius!", guilt when a streak breaks.</p></div>
     </div>
   </div>`;
