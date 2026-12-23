@@ -9,9 +9,9 @@
 .cs-secret span.ok { color: #bbf7d0; border: 1.5px solid rgba(34,197,94,0.6); background: rgba(34,197,94,0.12); }
 .cs-secret span.bad { color: #fecaca; border: 1.5px solid rgba(239,68,68,0.55); background: rgba(239,68,68,0.1); }
 .cs-secret span.next { border-color: rgba(167,139,250,0.7); }
-.cs-alpha { display: grid; grid-template-columns: repeat(13, 1fr); gap: 2px; margin-bottom: 14px; font-size: 0.62rem; font-weight: 700; color: #94a3b8; text-align: center; }
+.cs-alpha { display: grid; grid-template-columns: repeat(13, 1fr); gap: 2px; margin-bottom: 14px; font-size: 0.76rem; font-weight: 700; color: #94a3b8; text-align: center; }
 .cs-alpha div { padding: 3px 0; border-radius: 5px; background: rgba(255,255,255,0.03); }
-.cs-alpha small { display: block; color: #64748b; font-size: 0.55rem; }
+.cs-alpha small { display: block; color: #94a3b8; font-size: 0.76rem; }
 .cs-prompt { font-size: 1.08rem; line-height: 1.55; text-align: center; color: #f1f5f9; margin-bottom: 14px; font-weight: 600; }
 .cs-prompt code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-weight: 800; letter-spacing: 0.08em; color: #fde68a; background: rgba(245,158,11,0.1); padding: 1px 6px; border-radius: 6px; }
 .cs-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

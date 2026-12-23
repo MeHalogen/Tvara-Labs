@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#0a0d1a"/>
+  <title>Number Bridge: Daily Mental Maths Puzzle | Tvara</title>
+  <meta name="description" content="A free daily number puzzle: join tiles with plus, minus, times and divide to hit three targets. Builds fast mental maths for SSC, bank, CAT and placement quant."/>
+  <link rel="canonical" href="https://tvaralabs.in/games/number-bridge/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Tvara"/>
+  <meta property="og:title" content="Number Bridge: Daily Mental Maths Puzzle"/>
+  <meta property="og:description" content="A free daily number puzzle: join tiles with plus, minus, times and divide to hit three targets. Builds fast mental maths for SSC, bank, CAT and placement quant."/>
+  <meta property="og:url" content="https://tvaralabs.in/games/number-bridge/"/>
+  <meta property="og:image" content="https://tvaralabs.in/assets/android-chrome-512x512.png"/>
+  <meta name="twitter:card" content="summary"/>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZN4RX93M39"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZN4RX93M39');
+  </script>
+  <!-- Favicons & PWA -->
+  <link rel="icon" type="image/x-icon" href="../../assets/favicon.ico"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png"/>
+  <link rel="manifest" href="../../assets/site.webmanifest"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../assets/css/base.css"/>
+  <link rel="stylesheet" href="../../assets/css/nav.css"/>
+  <link rel="stylesheet" href="../../assets/games/game-shell.css"/>
+  <link rel="stylesheet" href="../../assets/css/drill-kit.css"/>
+  <link rel="stylesheet" href="../../assets/css/puzzle.css"/>
+  <link rel="stylesheet" href="../../assets/games/number-bridge.css"/>
+  <script>try{var s=JSON.parse(localStorage.getItem("tvara_settings")||"{}");if(s.theme)document.documentElement.dataset.theme=s.theme;}catch(_){}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Game", "name": "Number Bridge", "url": "https://tvaralabs.in/games/number-bridge/", "description": "A free daily number puzzle: join tiles with plus, minus, times and divide to hit three targets. Builds fast mental maths for SSC, bank, CAT and placement quant.", "isAccessibleForFree": true, "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Tvara", "url": "https://tvaralabs.in/"}}</script>
+</head>
+<body>
+<div id="app">
+  <nav class="tf-nav">
+    <div class="tf-nav-inner">
+      <a class="nav-brand" href="/">
+        <div class="nav-logo">
+          <img src="../../assets/logo-256.webp" width="256" height="171" alt="Tvara logo" class="nav-logo-img"/>
+        </div>
+        <span class="nav-name">Tvara</span>
+      </a>
+      <div class="nav-breadcrumb">
+        <span class="nav-breadcrumb-sep">/</span>
+        <span class="nav-breadcrumb-page">Number Bridge</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="card-wrap pz-wrap">
+    <div class="card pz-card">
+
+      <!-- INTRO -->
+      <div id="pz-intro" class="screen active">
+        <div class="pz-kicker">Daily number puzzle <span id="pz-num"></span></div>
+        <h1 class="pz-title">Number Bridge</h1>
+        <p class="pz-sub">Join number tiles with + − × ÷ until one tile hits the target. Three targets a day, each one a step longer.</p>
+        <div class="nb-preview" aria-hidden="true"><span>8</span><span>25</span><span>5</span><span>2</span><span>10</span><b>→ 213</b></div>
+        <button class="cta-btn" id="pz-daily-btn">Play today's three</button>
+        <div class="dk-start-hint">Or press Enter to start</div>
+        <div class="pz-streak" id="pz-streak"></div>
+        <div class="pz-practice">
+          <div class="pz-practice-label">Practice: five targets at your level</div>
+          <div class="gs-pill-group pz-levels" id="pz-level">
+            <button class="gs-pill" data-value="2">Easy</button>
+            <button class="gs-pill active" data-value="3">Medium</button>
+            <button class="gs-pill" data-value="4">Hard</button>
+          </div>
+          <button class="ghost-btn" id="pz-practice-btn">Start practice</button>
+        </div>
+        <div class="pz-howto">
+          <p><strong>How to play.</strong> Tap a tile, tap a sign, tap another tile. The two tiles join into one. Only whole numbers count, and you can undo any step.</p>
+          <p><strong>Why it helps.</strong> Seeing many routes to one number is the core of fast mental maths for quant and data interpretation sections.</p>
+        </div>
+      </div>
+
+      <!-- PLAY -->
+      <div id="pz-play" class="screen">
+        <div class="pz-bar">
+          <span class="pz-mode" id="pz-mode">Daily</span>
+          <span class="pz-clock" id="pz-clock">0:00</span>
+          <span class="nb-progress" id="nb-progress">1 / 3</span>
+        </div>
+        <div class="nb-target-wrap">
+          <div class="nb-target-label">Target</div>
+          <div class="nb-target" id="nb-target">0</div>
+          <div class="nb-par" id="nb-par">Best route: 3 steps</div>
+        </div>
+        <div class="nb-tiles" id="nb-tiles"></div>
+        <div class="nb-ops" id="nb-ops">
+          <button data-op="+">+</button><button data-op="−">−</button><button data-op="×">×</button><button data-op="÷">÷</button>
+        </div>
+        <ol class="nb-steps" id="nb-steps"></ol>
+        <div class="pz-feedback" id="nb-feedback" aria-live="polite"></div>
+        <div class="pz-actions">
+          <button class="ghost-btn" id="nb-undo">↶ Undo</button>
+          <button class="ghost-btn" id="nb-hint">💡 Hint</button>
+          <button class="ghost-btn" id="nb-giveup">Show me</button>
+        </div>
+        <div class="nb-done" id="nb-done" hidden>
+          <div class="sa-fb-title" id="nb-done-title"></div>
+          <ol class="pz-steps" id="nb-solution"></ol>
+          <button class="cta-btn" id="nb-next">Next target →</button>
+        </div>
+      </div>
+
+      <!-- RESULT -->
+      <div id="pz-result" class="screen">
+        <div class="pz-result-emoji" id="pz-r-emoji">🌉</div>
+        <div class="pz-result-title" id="pz-r-title">Done!</div>
+        <div class="pz-result-sub" id="pz-r-sub"></div>
+        <div class="sa-grid" id="nb-grid"></div>
+        <div class="pz-share-row" id="pz-share-row">
+          <button class="share-btn" id="pz-share">🔗 Share result</button>
+          <a class="ghost-btn pz-wa" id="pz-wa" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <button class="cta-btn" id="pz-again">Practice five more</button>
+        <button class="ghost-btn" id="pz-home">← Back to Tvara</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="../../assets/js/common.js"></script>
+<script type="module" src="../../assets/games/number-bridge.js"></script>
+</body>
+</html>

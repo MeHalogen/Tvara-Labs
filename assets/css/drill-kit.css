@@ -14,7 +14,7 @@
 .dk-why.ok  { border-color: rgba(34,197,94,0.28);  background: rgba(34,197,94,0.07); }
 .dk-why.bad { border-color: rgba(239,68,68,0.32);  background: rgba(239,68,68,0.08); }
 .dk-why-tag {
-  font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
   color: #86efac; white-space: nowrap;
 }
 .dk-why.bad .dk-why-tag { color: #fca5a5; }
@@ -40,7 +40,7 @@
 .dk-pause-line.bad { color: #fca5a5; }
 .dk-pause-line.ok  { color: #86efac; font-weight: 700; }
 .dk-pause-line.why { padding: 10px 12px; border-radius: 12px; background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.22); color: #e2e8f0; }
-.dk-pause-label { display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #a78bfa; margin-bottom: 3px; }
+.dk-pause-label { display: block; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #a78bfa; margin-bottom: 3px; }
 .dk-pause-btn {
   width: 100%; margin-top: 10px; padding: 13px; border: 0; border-radius: 14px; cursor: pointer;
   font: inherit; font-weight: 800; font-size: 0.98rem; color: #fff;
@@ -67,7 +67,7 @@
   background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
 }
 .dk-stat-v { font-size: 1.2rem; font-weight: 800; color: #f1f5f9; }
-.dk-stat-l { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; margin-top: 2px; }
+.dk-stat-l { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; margin-top: 2px; }
 .dk-trend { margin: 10px 2px 4px; font-size: 0.88rem; color: #cbd5e1; text-align: center; }
 
 .dk-bars { display: flex; align-items: flex-end; gap: 6px; height: 64px; margin: 10px 4px 2px; }
@@ -78,11 +78,11 @@
 .dk-bar.now { background: linear-gradient(180deg, var(--purple, #a78bfa), var(--indigo, #6366f1)); }
 .dk-bar span {
   position: absolute; top: -16px; left: 0; right: 0; text-align: center;
-  font-size: 0.62rem; font-weight: 700; color: #94a3b8;
+  font-size: 0.76rem; font-weight: 700; color: #94a3b8;
 }
-.dk-bars-cap { font-size: 0.68rem; color: #64748b; text-align: center; margin: 4px 0 6px; }
+.dk-bars-cap { font-size: 0.76rem; color: #94a3b8; text-align: center; margin: 4px 0 6px; }
 
-.dk-section-title { margin: 14px 2px 6px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #a78bfa; }
+.dk-section-title { margin: 14px 2px 6px; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #a78bfa; }
 .dk-note { font-size: 0.85rem; color: #94a3b8; margin: 6px 2px; }
 .dk-rev-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; }
 .dk-rev { padding: 9px 11px; border-radius: 12px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.07); }
@@ -115,7 +115,7 @@
   margin-top: 8px; padding: 11px 14px; border-radius: 14px; text-decoration: none;
   background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.3);
 }
-.dk-next-k { grid-row: span 2; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #a5b4fc; }
+.dk-next-k { grid-row: span 2; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #a5b4fc; }
 .dk-next-n { font-weight: 800; color: #f1f5f9; }
 .dk-next-b { font-size: 0.8rem; color: #94a3b8; }
 
@@ -124,7 +124,7 @@
 }
 
 /* ── Start card hint (under the moved start button) ── */
-.dk-start-hint { margin: 8px 0 14px; font-size: 0.74rem; color: #64748b; text-align: center; }
+.dk-start-hint { margin: 8px 0 14px; font-size: 0.76rem; color: #94a3b8; text-align: center; }
 @media (hover: none) { .dk-start-hint { display: none; } }
 
 /* ── Answer marking for drills that had none ── */

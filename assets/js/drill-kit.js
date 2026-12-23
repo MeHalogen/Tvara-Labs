@@ -26,6 +26,8 @@ export const DRILLS = {
   'seat-logic':    { name: 'Seat Logic',    topic: 'seating-arrangement', blurb: 'Daily seating puzzle' },
   'symbol-algebra':{ name: 'Symbol Algebra',topic: 'equations',     blurb: 'Daily emoji equations' },
   'cipher-sprint': { name: 'Cipher Sprint', topic: 'coding-decoding', blurb: 'Crack the letter code' },
+  'number-bridge': { name: 'Number Bridge', topic: 'mental-maths', blurb: 'Hit the target number' },
+  'odd-one-out':   { name: 'Odd One Out',   topic: 'classification', blurb: 'Spot what doesn\'t belong' },
 };
 
 // Which drill to suggest next (keeps practice moving across exam topics)
@@ -40,7 +42,9 @@ const NEXT = {
   'word-scramble': 'cipher-sprint',
   'seat-logic':    'symbol-algebra',
   'symbol-algebra':'cipher-sprint',
-  'cipher-sprint': 'seat-logic',
+  'cipher-sprint': 'number-bridge',
+  'number-bridge': 'odd-one-out',
+  'odd-one-out':   'seat-logic',
 };
 
 /* ── Audio unlock ──

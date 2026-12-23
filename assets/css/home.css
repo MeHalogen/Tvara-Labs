@@ -1649,7 +1649,7 @@
 .landing-daily-link:hover { text-decoration: underline; }
 
 /* ── Daily puzzles row ── */
-.dp-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 8px; }
+.dp-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin: 12px 0 8px; }
 .dp-card { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 8px; border-radius: 16px; text-decoration: none; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); transition: border-color .15s, transform .15s; }
 .dp-card:hover { border-color: rgba(167,139,250,0.5); transform: translateY(-2px); }
 .dp-icon { font-size: 1.6rem; }

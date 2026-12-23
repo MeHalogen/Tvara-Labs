@@ -5,12 +5,12 @@
 .pz-wrap { max-width: 560px; justify-content: flex-start; padding-top: 20px; }
 .pz-card { padding: 26px 22px 22px; }
 
-.pz-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber, #f59e0b); text-align: center; }
+.pz-kicker { font-size: 0.76rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber, #f59e0b); text-align: center; }
 .pz-title { font-size: 2.1rem; font-weight: 800; text-align: center; color: #f8fafc; margin: 6px 0 6px; letter-spacing: -0.02em; }
 .pz-sub { text-align: center; color: #cbd5e1; font-size: 0.98rem; line-height: 1.5; margin: 0 auto 18px; max-width: 400px; }
 .pz-streak { text-align: center; font-size: 0.85rem; color: #fde68a; min-height: 1.2em; margin-bottom: 6px; }
 .pz-practice { margin: 16px 0 8px; padding: 14px; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); }
-.pz-practice-label { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #94a3b8; margin-bottom: 10px; text-align: center; }
+.pz-practice-label { font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #94a3b8; margin-bottom: 10px; text-align: center; }
 .pz-levels { justify-content: center; margin-bottom: 10px; flex-wrap: wrap; }
 .pz-howto { margin-top: 14px; font-size: 0.86rem; line-height: 1.55; color: #94a3b8; }
 .pz-howto p { margin-bottom: 8px; }
@@ -32,7 +32,7 @@
 .pz-result-sub { text-align: center; color: #cbd5e1; margin: 6px 0 14px; font-size: 0.95rem; }
 .pz-steps { margin: 0 0 6px; padding-left: 0; list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 6px; }
 .pz-steps li { counter-increment: st; position: relative; padding: 9px 12px 9px 38px; border-radius: 12px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.07); font-size: 0.86rem; line-height: 1.45; color: #cbd5e1; text-align: left; }
-.pz-steps li::before { content: counter(st); position: absolute; left: 11px; top: 9px; width: 18px; height: 18px; border-radius: 50%; background: rgba(167,139,250,0.25); color: #ede9fe; font-size: 0.7rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.pz-steps li::before { content: counter(st); position: absolute; left: 11px; top: 9px; width: 18px; height: 18px; border-radius: 50%; background: rgba(167,139,250,0.25); color: #ede9fe; font-size: 0.76rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 .pz-steps li b { color: #86efac; font-weight: 700; }
 .pz-share-row { display: flex; gap: 8px; margin: 14px 0 8px; }
 .pz-share-row .share-btn { flex: 2; }
