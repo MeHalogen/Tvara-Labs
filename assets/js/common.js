@@ -19,6 +19,7 @@ function ensureFooter() {
       <div class="tf-footer-links">
         <a href="/daily/">Daily Tvara</a>
         <a href="/practice/">Guides</a>
+        <a href="/progress/">Progress</a>
         <a href="/about/">About</a>
         <a href="/profile/">Profile</a>
         <a href="/legal/privacy.html">Privacy</a>
@@ -39,6 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const s = JSON.parse(localStorage.getItem('tvara_settings') || '{}');
     if (s.theme) document.documentElement.dataset.theme = s.theme;
   } catch (_) {}
+  // Progress tracking: stores answers on this device and syncs them when signed in
+  import('./progress/boot.js').catch(() => {});
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   }

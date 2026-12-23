@@ -1,6 +1,6 @@
 /* Tvara service worker (simple offline support) */
 
-const CACHE_VERSION = 'tvara-v2';
+const CACHE_VERSION = 'tvara-v3';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Keep this list small + high value (shell + shared assets)
@@ -29,6 +29,15 @@ const PRECACHE_URLS = [
   '/profile/index.html',
   '/assets/css/profile.css',
   '/assets/js/profile.js',
+  '/progress/',
+  '/assets/css/progress.css',
+  '/assets/js/progress-page.js',
+  '/assets/js/progress/boot.js',
+  '/assets/js/progress/track.js',
+  '/assets/js/progress/localdb.js',
+  '/assets/js/progress/topics.js',
+  '/assets/js/progress/stats.js',
+  '/assets/js/progress/config.js',
 ];
 
 self.addEventListener('install', (event) => {
@@ -51,6 +60,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  // Only our own files. Sign-in and progress data (Supabase) always go to the network.
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
 
   const accept = req.headers.get('accept') || '';
   const isHTML = accept.includes('text/html') || req.mode === 'navigate';
@@ -59,8 +71,11 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(STATIC_CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+          // Never keep a sign-in return URL (it carries a one-time code) or an error page
+          if (res.ok && !url.search) {
+            const copy = res.clone();
+            caches.open(STATIC_CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+          }
           return res;
         })
         .catch(() => caches.match(req).then((cached) => cached || caches.match('/index.html')))
@@ -70,8 +85,10 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     caches.match(req).then((cached) => cached || fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(STATIC_CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+      if (res.ok) {
+        const copy = res.clone();
+        caches.open(STATIC_CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+      }
       return res;
     }))
   );

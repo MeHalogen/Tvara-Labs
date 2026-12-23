@@ -5,6 +5,9 @@
    ══════════════════════════════════════════════════════ */
 
 import { updateAfterSession, getLeaderboard, loadUser } from './user.js';
+import { startSession as startTracking } from './progress/track.js';
+
+let tracker = null;
 
 /* ─────────────────────────────────────────
    Challenge pool — 5 pattern types
@@ -218,6 +221,7 @@ function onTimeout() {
   const ch = state.challenges[state.round];
   state.scores.push(false);
   state.times.push(QUESTION_TIME * 1000);
+  if (tracker) tracker.answer({ topic: 'number-series', question: ch.seq, given: null, expected: ch.answer, correct: false, timeMs: QUESTION_TIME * 1000 });
 
   // show correct answer
   optionsEl.querySelectorAll('.so-opt').forEach(b => {
@@ -239,6 +243,7 @@ function onAnswer(btn, ch) {
 
   state.scores.push(isCorrect);
   state.times.push(elapsed);
+  if (tracker) tracker.answer({ topic: 'number-series', question: ch.seq, given: btn.dataset.val, expected: ch.answer, correct: isCorrect, timeMs: elapsed });
 
   // Ripple
   spawnRipple(btn);
@@ -310,6 +315,7 @@ function showResult() {
 
   // Persist + get updated user data
   const { user, isNewBest } = updateAfterSession(correct, total);
+  if (tracker) { tracker.end({ score: correct }); tracker = null; }
 
   // Percentile copy (deterministic from score)
   const percentiles = ['', 'Top 85%', 'Top 72%', 'Top 54%', 'Top 31%', 'Top 12%'];
@@ -390,6 +396,7 @@ function startSession() {
   state.phase      = 'PLAYING';
   state.challenges = pickSession();
   state.scores     = [];
+  tracker = startTracking({ source: 'home', activity: 'home-challenge' });
   state.times      = [];
 
   switchView(challengeView);

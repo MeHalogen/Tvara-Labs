@@ -39,13 +39,14 @@
     </p>
 
     <div class="tf-doc-card">
-      <p><strong>TL;DR</strong>: Tvara works without an account. Your scores and streak can be stored on your device using <code>localStorage</code>. We also use Google Analytics to understand traffic and improve the experience.</p>
+      <p><strong>TL;DR</strong>: Tvara works without an account. Your practice history is stored on your device. If you choose to sign in, your practice history is also stored in your Tvara account so you can see it on any device; you can download it or delete your account at any time from the <a href="/progress/">Progress</a> page. We use Google Analytics to understand traffic and improve the experience. We do not sell your data.</p>
     </div>
 
     <h2>What data is stored on your device</h2>
     <p>
-      By default, Tvara stores a small profile (a generated username, streak, and best session score) and per-game best scores in your browser using <code>localStorage</code>.
-      This data stays on your device and can be cleared by clearing site data in your browser.
+      By default, Tvara stores a small profile (a generated username, streak, and best session score), per-game best scores, your Daily Tvara results and your practice history in your browser (using <code>localStorage</code> and IndexedDB).
+      Practice history means each question you answer: the topic, the question, your answer, the correct answer, whether you were right and how long you took. It powers your Progress page.
+      Without an account it stays on your device; you can delete it from the <a href="/progress/">Progress</a> page or by clearing site data in your browser.
     </p>
 
     <h2>Analytics</h2>
@@ -65,20 +66,28 @@
       See also <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow">how Google uses information from sites that use its services</a>.
     </p>
 
-    <h2>Leaderboards and accounts</h2>
-    <p>
-      Today, there are no public leaderboards: the scores shown after a session are sample scores, and your profile is stored only on your device. If we introduce optional sign-in and server-stored leaderboards in the future,
-      we will update this policy with what we store, why we store it, and how you can delete it.
-    </p>
+    <h2 id="accounts">Optional accounts</h2>
+    <p>You can use Tvara without an account. If you choose to sign in:</p>
+    <ul>
+      <li><strong>What we store:</strong> your email address; if you sign in with Google, the name and profile picture Google shares; an optional display name and target exam you choose; and your practice history as described above, including your Daily Tvara results.</li>
+      <li><strong>Why:</strong> to show your progress (accuracy, speed, streaks, weak topics and exam readiness) on any device, and to rank your Daily Tvara score against other players. Rankings show only a position and a total count, never other players' names or answers.</li>
+      <li><strong>Answers saved before you sign in:</strong> when you first sign in on a device, we ask whether to add the practice history saved on that device to your account. Nothing is added unless you agree.</li>
+      <li><strong>Where:</strong> account data is stored with our database provider, Supabase, on servers in Mumbai, India. Sign-in emails are sent by our email provider. Google handles "Continue with Google" sign-ins under its own privacy policy.</li>
+      <li><strong>How long:</strong> until you delete your account. Deleting your account removes your account and all of its practice history straight away; copies in our database backups are removed within 7 days.</li>
+      <li><strong>Your choices:</strong> on the <a href="/progress/">Progress</a> page you can download a copy of all your data, sign out, or delete your account. Signing out removes your account's history from that device. You can also email us to ask for access, correction or deletion.</li>
+      <li><strong>Who can see it:</strong> only you. Each account can read and change only its own data.</li>
+    </ul>
+    <p>There are no public leaderboards yet. The scores shown after the home page challenge are sample scores.</p>
 
     <h2>Data retention</h2>
     <p>
-      Local data persists until you clear it. Analytics data retention is controlled in Google Analytics settings.
+      Data on your device persists until you clear it. Account data is kept until you delete your account, as described above. Analytics data retention is controlled in Google Analytics settings.
     </p>
 
     <h2>Children’s privacy</h2>
     <p>
-      If you are a parent/guardian and believe your child has provided personal information, contact us and we will take appropriate steps.
+      Accounts are for learners aged 18 or over. Younger learners can use Tvara without an account, in which case their practice history stays on their own device.
+      If you are a parent or guardian and believe your child has created an account or provided personal information, contact us and we will delete it.
     </p>
 
     <h2>Contact</h2>

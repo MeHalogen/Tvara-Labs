@@ -6,6 +6,9 @@
    ══════════════════════════════════════════════════════ */
 
 import { loadUser, saveUser } from './user.js';
+import { startSession } from './progress/track.js';
+
+let tracker = null;
 
 /* ─────────────────────────────────────────
    Question bank — 100 questions, 5 topics
@@ -276,6 +279,7 @@ function onTimeout() {
   stopTimer();
   const q = ms.questions[ms.round];
   ms.answers.push({ correct: false, timeTaken: QUESTION_TIME * 1000, topic: q.topic });
+  if (tracker) tracker.answer({ topic: q.topic, question: q.q, given: null, expected: q.answer, correct: false, timeMs: QUESTION_TIME * 1000 });
 
   mOptionsEl.querySelectorAll('.ms-opt').forEach(b => {
     b.disabled = true;
@@ -295,6 +299,7 @@ function onAnswer(btn, q) {
   const isCorrect = String(btn.dataset.val) === String(q.answer);
 
   ms.answers.push({ correct: isCorrect, timeTaken: elapsed, topic: q.topic });
+  if (tracker) tracker.answer({ topic: q.topic, question: q.q, given: btn.dataset.val, expected: q.answer, correct: isCorrect, timeMs: elapsed });
 
   mOptionsEl.querySelectorAll('.ms-opt').forEach(b => {
     b.disabled = true;
@@ -329,6 +334,7 @@ function showFb(correct, text) {
    Scorecard
 ───────────────────────────────────────── */
 function showScorecard() {
+  if (tracker) { tracker.end({ score: ms.answers.filter((a) => a.correct).length }); tracker = null; }
   stopTimer();
   mProgBar.style.width = '100%';
 
@@ -420,6 +426,7 @@ function startMock() {
   ms.phase     = 'PLAYING';
   ms.questions = pickQuestions();
   ms.answers   = [];
+  tracker = startSession({ source: 'mock', activity: 'mock-set' });
 
   switchView(questionView);
   showOverlay();

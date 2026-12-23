@@ -5,6 +5,7 @@
    ══════════════════════════════════════════ */
 
 import { hashStr, mulberry32, makeGen } from './qgen.js';
+import { startSession } from './progress/track.js';
 
 const LAUNCH = '2026-12-24';          // Daily Tvara #1
 const TOTAL_SECONDS = 90;
@@ -52,6 +53,7 @@ const num = dayNumber(today);
 const puzzle = buildPuzzle(today);
 
 let idx = 0, results = [], timeLeft = TOTAL_SECONDS, timerId = null, startedAt = 0;
+let tracker = null, qShownAt = 0;
 
 function show(screen) {
   ['dt-intro', 'dt-play', 'dt-result'].forEach((s) => $(s).classList.toggle('active', s === screen));
@@ -74,6 +76,7 @@ function currentStreak(d) {
 
 function start() {
   idx = 0; results = []; timeLeft = TOTAL_SECONDS; startedAt = Date.now();
+  tracker = startSession({ source: 'daily', activity: 'daily', dailyDate: today });
   show('dt-play');
   renderQ();
   tick();
@@ -95,6 +98,7 @@ function renderQ() {
   $('dt-qnum').textContent = `${idx + 1} / ${NUM_Q}`;
   $('dt-topic').textContent = q.topic;
   $('dt-q').textContent = q.q;
+  qShownAt = performance.now();
   const box = $('dt-opts');
   box.innerHTML = '';
   q.opts.forEach((o) => {
@@ -111,6 +115,7 @@ function answer(o, btn) {
   const q = puzzle[idx];
   const ok = o === q.ans;
   results.push(ok ? 1 : 0);
+  if (tracker) tracker.answer({ topic: q.topic, question: q.q, given: o, expected: q.ans, correct: ok, timeMs: performance.now() - qShownAt });
   btn.classList.add(ok ? 'dt-ok' : 'dt-bad');
   [...$('dt-opts').children].forEach((c) => (c.disabled = true));
   setTimeout(() => {
@@ -125,6 +130,7 @@ function finish() {
   while (results.length < NUM_Q) results.push(-1); // unanswered
   const used = Math.min(TOTAL_SECONDS, Math.round((Date.now() - startedAt) / 1000));
   const score = results.filter((r) => r === 1).length;
+  if (tracker) { tracker.end({ score, durationMs: used * 1000 }); tracker = null; }
   const d = load();
   d.history = d.history || {};
   const entry = { score, used, grid: results };
