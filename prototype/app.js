@@ -325,10 +325,10 @@ function deltaTag(v, goodWhenNeg, fmt) {
   const good = goodWhenNeg ? v < 0 : v > 0;
   return `<span class="delta ${good ? 'up' : 'down'}">${v > 0 ? '+' : '−'}${fmt(Math.abs(v))}</span>`;
 }
-function kpis(n) {
+function kpis(n, noSI) {
   const a = agg(windowNow(n)), b = agg(windowPrev(n));
   return `<div class="kpis">
-    <div class="kpi"><small>Speed Index</small><b>${speedIndex(a)}</b>${deltaTag(speedIndex(a) - speedIndex(b), false, (x) => Math.round(x))}</div>
+    ${noSI ? `<div class="kpi"><small>Answers</small><b>${a.n}</b>${deltaTag(a.n - b.n, false, (x) => Math.round(x))}</div>` : `<div class="kpi"><small>Speed Index</small><b>${speedIndex(a)}</b>${deltaTag(speedIndex(a) - speedIndex(b), false, (x) => Math.round(x))}</div>`}
     <div class="kpi"><small>Accuracy</small><b>${pct(a.acc)}</b>${deltaTag(a.acc - b.acc, false, (x) => Math.round(x * 100) + ' pts')}</div>
     <div class="kpi"><small>Per question</small><b>${sec1(a.sec)}</b>${deltaTag(a.sec - b.sec, true, (x) => x.toFixed(1) + 's')}</div>
   </div>`;
@@ -651,10 +651,9 @@ function viewProgress() {
     slowest ? { ic: 'clock', h: `${esc(TOPICS[slowest.t].n)} eats the most time`, p: `${sec1(slowest.sec)} per question. Read the guide, then do a 2-minute drill on it each day.` } : null,
     morn.n > 10 && eve.n > 10 ? { ic: 'sun', h: morn.acc >= eve.acc ? 'You are sharper in the morning' : 'You are sharper in the evening', p: `${pct(morn.acc)} right before noon, ${pct(eve.acc)} after 5 PM. Plan your mock tests for your better time.` } : null,
   ].filter(Boolean);
-  const quadDots = ts.filter((x) => x.n).map((x) => {
-    const left = clamp((x.sec - 4) / 10, 0.04, 0.96) * 100, top = clamp(1 - (x.acc - .45) / .55, .05, .95) * 100;
-    return `<span class="dot ${x.status === 'Weak' ? 'weak' : x.status === 'Strong' ? 'strong' : ''}" style="left:${left}%;top:${top}%"><i></i>${esc(TOPICS[x.t].n)}</span>`;
-  }).join('');
+  const fastCut = EXAMS[p.exam].pace + 1.5, quad = { fr: [], rs: [], fc: [], nw: [] };
+  ts.filter((x) => x.n).forEach((x) => { const f = x.sec <= fastCut, r = x.acc >= .85; quad[f && r ? 'fr' : r ? 'rs' : f ? 'fc' : 'nw'].push(x); });
+  const qbox = (k, title, tone) => `<div class="qcell ${tone}"><b>${title}</b><div class="row wrap" style="gap:6px;margin-top:8px">${quad[k].length ? quad[k].map((x) => `<button class="tag" data-act="topic" data-v="${x.t}">${esc(TOPICS[x.t].n)}</button>`).join('') : '<span class="tiny">None</span>'}</div></div>`;
   return `<div class="fade">
     <div class="row between wrap"><h1 class="d h1">Your progress</h1>
       <div class="seg" role="group" aria-label="Period">${[7, 14, 30].map((d) => `<button data-act="range" data-v="${d}" aria-pressed="${n === d}">${d} days</button>`).join('')}</div></div>
@@ -670,7 +669,7 @@ function viewProgress() {
       <div><svg class="chart" data-chart="si" role="img" aria-label="Speed Index by day, last 30 days"></svg></div>
     </section>
 
-    <div class="sec">${kpis(n)}</div>
+    <div class="sec">${kpis(n, true)}</div>
 
     <section class="card sec">
       <div class="row between wrap"><h2 class="d h3">Exam readiness</h2>${examPills(p.exam)}</div>
@@ -687,12 +686,9 @@ function viewProgress() {
     <div class="grid g2 sec">
       <section class="card">
         <h2 class="d h3">Speed against accuracy</h2>
-        <p class="tiny" style="margin:4px 0 12px">Each dot is a topic. Top left is where you want everything.</p>
-        <div class="quad" role="img" aria-label="Topics placed by speed and accuracy">
-          <span class="q4" style="left:0;top:0">Fast and right</span><span class="q4" style="right:0;top:0;text-align:right">Right but slow</span>
-          <span class="q4" style="left:0;bottom:0;display:flex;align-items:flex-end">Fast but careless</span><span class="q4" style="right:0;bottom:0;display:flex;align-items:flex-end;justify-content:flex-end">Needs work</span>
-          ${quadDots}
-        </div>
+        <p class="tiny" style="margin:4px 0 12px">Where each topic sits now. The goal is to move everything into the first box.</p>
+        <div class="quad">${qbox('fr', 'Fast and right', 'go')}${qbox('rs', 'Right but slow', '')}${qbox('fc', 'Fast but careless', '')}${qbox('nw', 'Needs work', 'miss')}</div>
+        <p class="tiny" style="margin-top:8px">Fast means within ${fastCut}s for ${esc(EXAMS[p.exam].n)}. Right means 85% or more.</p>
       </section>
       <section class="card">
         <h2 class="d h3">What the numbers say</h2>
