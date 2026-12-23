@@ -4,7 +4,10 @@
    Chain streak for multiplier. One wrong = end.
    ══════════════════════════════════════════ */
 
+import { createDrill, quickStart } from '../js/drill-kit.js';
+
 const LS_KEY = 'tf_sm_best';
+const dk = createDrill('speed-math');
 
 // Time per question (ms) — user override takes priority
 function getTimeMs(questions) {
@@ -29,6 +32,7 @@ const state = {
   bestStreak:  0,
   questions:   0,
   answer:      0,
+  current:     null,
   inputStr:    '',
   timerHandle: null,
   timerStart:  0,
@@ -109,7 +113,51 @@ function genEquation(score) {
       ans = rand(2, 12);
       a = b * ans; break;
   }
-  return { text: `${a} ${op} ${b}`, answer: ans };
+  return { text: `${a} ${op} ${b}`, answer: ans, a, b, op, why: explainEq(a, b, op, ans) };
+}
+
+// ── Worked method for each equation ───────────────────
+function explainEq(a, b, op, ans) {
+  const tens = Math.floor(b / 10) * 10, units = b % 10;
+  if (op === '+') {
+    if (b >= 10 && units >= 6) {
+      const up = tens + 10;
+      return `Round ${b} up to ${up}: ${a} + ${up} = ${a + up}, then take away ${up - b}: ${ans}.`;
+    }
+    if (b >= 10) {
+      return units === 0
+        ? `${a} + ${b} = ${ans}: add the tens.`
+        : `Add the tens, then the units: ${a} + ${tens} = ${a + tens}, then + ${units} = ${ans}.`;
+    }
+    const toTen = 10 - (a % 10);
+    if (a % 10 !== 0 && b > toTen) {
+      return `Bridge through ten: ${a} + ${toTen} = ${a + toTen}, then + ${b - toTen} = ${ans}.`;
+    }
+    return `${a} + ${b} = ${ans}.`;
+  }
+  if (op === '-') {
+    if (b >= 10 && units >= 6) {
+      const up = tens + 10;
+      return `Round ${b} up to ${up}: ${a} − ${up} = ${a - up}, then add back ${up - b}: ${ans}.`;
+    }
+    if (b >= 10) {
+      return units === 0
+        ? `${a} − ${b} = ${ans}: take away the tens.`
+        : `Take away the tens, then the units: ${a} − ${tens} = ${a - tens}, then − ${units} = ${ans}.`;
+    }
+    const down = a % 10;
+    if (down !== 0 && b > down && a > 10) {
+      return `Drop to the ten first: ${a} − ${down} = ${a - down}, then − ${b - down} = ${ans}.`;
+    }
+    return `${a} − ${b} = ${ans}.`;
+  }
+  if (op === '×') {
+    if (a <= 10 && b <= 10) return `${a} × ${b} = ${ans}, from the ${Math.max(a, b)} times table.`;
+    if (a > 10 && b > 10) return `Split ${b}: ${a} × 10 = ${a * 10}, plus ${a} × ${b - 10} = ${a * (b - 10)}, total ${ans}.`;
+    const big = a > 10 ? a : b, small = a > 10 ? b : a;
+    return `Split ${big} into 10 + ${big - 10}: 10 × ${small} = ${10 * small}, plus ${big - 10} × ${small} = ${(big - 10) * small}, total ${ans}.`;
+  }
+  return `${a} ÷ ${b} = ${ans}, because ${b} × ${ans} = ${a}.`;
 }
 
 // ── Timer bar ─────────────────────────────────────────
@@ -165,7 +213,10 @@ function flash(type, msg) {
   el._t = setTimeout(() => { el.textContent = ''; el.className = 'sm-flash'; }, 600);
 }
 
-function handleCorrect() {
+function handleCorrect(guess) {
+  const q = state.current;
+  dk.item({ q: `${q.text} = ?`, a: q.answer, given: guess, ok: true, kind: q.op, why: q.why });
+  dk.showWhy(document.getElementById('sm-equation'), { ok: true, text: q.why, label: 'Method' });
   state.streak++;
   state.bestStreak = Math.max(state.bestStreak, state.streak);
   const mult = Math.min(state.streak, 8);
@@ -181,12 +232,26 @@ function handleCorrect() {
   nextQuestion();
 }
 
-function handleWrong(timeout = false) {
+function handleWrong(timeout = false, guess = null) {
   cancelAnimationFrame(rafHandle);
+  if (!state.running) return;
   SFX.wrong();
   state.running = false;
+  const q = state.current;
+  dk.item({ q: `${q.text} = ?`, a: q.answer, given: timeout ? null : guess, ok: false, kind: q.op, why: q.why });
   flash('wrong', timeout ? '⏱ Too slow!' : '✗ Wrong!');
-  setTimeout(() => showGameOver(), 700);
+  setTimeout(async () => {
+    await dk.pause({
+      title: timeout ? "Time's up" : 'Not quite',
+      lines: [
+        { cls: 'q', text: `${q.text} = ?` },
+        { cls: 'bad', text: timeout ? 'No answer in time.' : `You entered ${guess}.` },
+        { cls: 'ok', text: `Answer: ${q.answer}` },
+        { cls: 'why', label: 'Fast method', text: q.why },
+      ],
+    });
+    showGameOver();
+  }, 600);
 }
 
 function handleSubmit() {
@@ -194,8 +259,8 @@ function handleSubmit() {
   const guess = parseInt(state.inputStr, 10);
   state.inputStr = '';
   updateDisplay();
-  if (guess === state.answer) handleCorrect();
-  else handleWrong(false);
+  if (guess === state.answer) handleCorrect(guess);
+  else handleWrong(false, guess);
 }
 
 // ── UI updates ────────────────────────────────────────
@@ -219,6 +284,7 @@ function nextQuestion() {
 
   const eq = genEquation(state.questions);
   state.answer = eq.answer;
+  state.current = eq;
   state.inputStr = '';
   updateDisplay();
 
@@ -227,6 +293,7 @@ function nextQuestion() {
   setTimeout(() => {
     eqEl.textContent = eq.text;
     eqEl.style.opacity = '1';
+    dk.ask();
   }, 80);
 
   startTimerBar(getTimeMs(state.questions));
@@ -252,6 +319,7 @@ function launchGame() {
   updateHeader();
   showScreen('sm-game');
   SFX.start();
+  dk.begin();
 
   // Bind keyboard
   document.addEventListener('keydown', onKeyDown);
@@ -290,6 +358,28 @@ function showGameOver() {
   document.getElementById('sm-go-sub').textContent = `${state.questions} question${state.questions !== 1 ? 's' : ''} answered`;
 
   showScreen('sm-gameover');
+  const answered = dk.items.length;
+  const correct = dk.items.filter(i => i.ok).length;
+  dk.finish({
+    score: state.score,
+    scoreLabel: 'points',
+    prevBest: prev,
+    best: Math.max(prev, state.score),
+    isBest: isNew,
+    container: document.getElementById('sm-gameover'),
+    before: document.getElementById('sm-restart-btn'),
+    stats: [
+      { label: 'Correct', value: `${correct}/${answered}` },
+      { label: 'Avg time', value: avgTime() },
+      { label: 'Best streak', value: String(state.bestStreak) },
+    ],
+  });
+}
+
+function avgTime() {
+  const t = dk.items.filter(i => i.given !== null && i.ms > 0);
+  if (!t.length) return '—';
+  return (t.reduce((a, i) => a + i.ms, 0) / t.length / 1000).toFixed(1) + 's';
 }
 
 // ── Init ──────────────────────────────────────────────
@@ -321,6 +411,7 @@ function init() {
     document.getElementById('sm-best').textContent = getBest() || '—';
   });
   document.getElementById('sm-submit-btn').addEventListener('click', handleSubmit);
+  quickStart(launchGame, { preplayId: 'sm-preplay' });
 
   // Numpad
   document.getElementById('sm-numpad').addEventListener('click', e => {

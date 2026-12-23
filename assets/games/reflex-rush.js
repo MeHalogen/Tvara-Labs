@@ -2,7 +2,10 @@
    Tvara — Reflex Rush Game Logic
    ══════════════════════════════════════════ */
 
+import { createDrill, quickStart } from '../js/drill-kit.js';
+
 const LS_KEY = 'tf_rr_best';
+const dk = createDrill('reflex-rush');
 const ROUNDS  = 10; // hits needed to finish one game
 
 // ── Colour variants ──────────────────────────────────
@@ -80,6 +83,8 @@ function showScreen(id) {
 function updateScore() {
   const b = document.getElementById('rr-score');
   b.textContent = 'Score: ' + state.score;
+  const rl = document.getElementById('rr-round-label');
+  if (rl) rl.textContent = `${state.score} / ${ROUNDS} hits`;
   b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
 }
 
@@ -190,6 +195,7 @@ function registerHit() {
   const reactionMs = Math.round(performance.now() - state.targetShown);
   state.totalTaps++;
   state.totalMs += reactionMs;
+  dk.item({ q: `Target ${state.roundHits.length + 1}`, a: 'hit', given: 'hit', ok: true, ms: reactionMs, kind: getSpeedTier(state.score).class });
 
   const target = document.getElementById('rr-target');
   target.classList.add('pop-out');
@@ -214,9 +220,12 @@ function registerHit() {
 }
 
 // ── Register miss ────────────────────────────────────
-function registerMiss() {
+function registerMiss(tapped = false) {
   if (!state.running) return;
+  // Clear the target's own timeout too, or a tap-miss counts twice
+  clearTimeout(state.targetTimer);
   clearInterval(state.ringInterval);
+  dk.item({ q: `Target ${state.roundHits.length + 1}`, a: 'hit', given: tapped ? 'tapped outside' : null, ok: false, ms: 0, kind: getSpeedTier(state.score).class });
 
   const target = document.getElementById('rr-target');
   target.classList.remove('visible');
@@ -240,7 +249,9 @@ function registerMiss() {
 
 // ── Game over ────────────────────────────────────────
 function triggerGameOver() {
+  if (!state.running) return;
   state.running = false;
+  state.prevBest = getBest();
   clearTimeout(state.targetTimer);
   clearTimeout(state.waitTimer);
   clearInterval(state.ringInterval);
@@ -263,7 +274,7 @@ function renderGameOver() {
     : 0;
 
   const tiers = [
-    { min: 0,  emoji: '⚡', msg: "Keep training. �" },
+    { min: 0,  emoji: '⚡', msg: "Keep training. 💪" },
     { min: 3,  emoji: '⚡', msg: "Stay sharp. Keep going." },
     { min: 6,  emoji: '⚡', msg: "Good reflexes. Push further." },
     { min: 8,  emoji: '🔥', msg: "Strong session! 🔥" },
@@ -300,6 +311,27 @@ function renderGameOver() {
   sb.textContent = '🔗 Share Score'; sb.classList.remove('copied');
 
   showScreen('rr-gameover');
+  const hits = dk.items.filter(i => i.ok).map(i => i.ms);
+  const fastest = hits.length ? Math.min(...hits) : 0;
+  dk.finish({
+    score: state.score,
+    scoreLabel: 'hits',
+    prevBest: state.prevBest,
+    best: Math.max(state.prevBest, state.score),
+    isBest: state.score > state.prevBest,
+    container: document.getElementById('rr-gameover'),
+    before: document.getElementById('rr-share-btn'),
+    review: false,
+    avgMs: avgMs,
+    stats: [
+      { label: 'Avg reaction', value: avgMs ? avgMs + 'ms' : '—' },
+      { label: 'Fastest', value: fastest ? fastest + 'ms' : '—' },
+      { label: 'Accuracy', value: acc + '%' },
+    ],
+    extraNote: avgMs && avgMs > 600
+      ? 'Tip: rest your eyes on the centre of the arena and let side vision catch each target, rather than chasing the last one.'
+      : 'Tip: speed comes from staying relaxed. Keep your finger hovering near the middle of the arena.',
+  });
 }
 
 // ── Share ────────────────────────────────────────────
@@ -342,18 +374,10 @@ function launchGame() {
   target.classList.remove('visible', 'pop-out');
 
   SFX.start();
+  dk.begin();
   showScreen('rr-game');
   scheduleNext();
 }
-
-// watch score for round label
-const _origUpdateScore = updateScore;
-function updateScoreAndRound() {
-  _origUpdateScore();
-  document.getElementById('rr-round-label').textContent = `${state.score} / ${ROUNDS} hits`;
-}
-// override
-Object.defineProperty(window, '_rrUpdateScore', { value: updateScoreAndRound });
 
 // ── Init ─────────────────────────────────────────────
 function init() {
@@ -369,7 +393,7 @@ function init() {
     if (!state.running) return;
     if (e.target === document.getElementById('rr-target')) return;
     if (!document.getElementById('rr-target').classList.contains('visible')) return;
-    registerMiss();
+    registerMiss(true);
   });
 
   document.getElementById('rr-play-btn').addEventListener('click', launchGame);
@@ -378,6 +402,7 @@ function init() {
   document.getElementById('rr-menu-btn').addEventListener('click', () => {
     location.href = '/';
   });
+  quickStart(launchGame, { preplayId: 'rr-preplay' });
 }
 
 document.addEventListener('DOMContentLoaded', init);

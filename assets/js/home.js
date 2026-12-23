@@ -227,65 +227,37 @@ function init() {
     document.dispatchEvent(new CustomEvent('tvara:start-mock'));
   });
 
-  // Landing enter button → dismiss splash, show home page
-  const landingEnterBtn = document.getElementById('landing-enter-btn');
-  const landingView2    = document.getElementById('landing-view');
-  const homeView2       = document.getElementById('home-view');
-  if (landingEnterBtn && landingView2 && homeView2) {
-    // Replace the landing history entry so "back" never returns to it
-    history.replaceState({ view: 'landing' }, '');
-
-    landingEnterBtn.addEventListener('click', () => {
-      // Push a new entry so the page URL stays the same but back leads here, not landing
-      history.pushState({ view: 'home' }, '');
-
-      landingView2.classList.add('landing-exit');
-      setTimeout(() => {
-        landingView2.style.display = 'none';
-        homeView2.classList.remove('home-hidden');
-      }, 600);
-    });
-
-    // If the user somehow hits the browser back button while on home, intercept it
-    window.addEventListener('popstate', (e) => {
-      if (e.state && e.state.view === 'landing') {
-        // Don't show landing again — push home state back
-        history.pushState({ view: 'home' }, '');
-      }
-    });
-  }
-
   // Pattern Pulse card
   const pulseCard = document.getElementById('card-pulse');
-  if (pulseCard) pulseCard.addEventListener('click', () => { location.href = '/games/pattern-pulse'; });
+  if (pulseCard) pulseCard.addEventListener('click', () => { location.href = '/games/pattern-pulse/?play=1'; });
 
   // Reflex Rush card
   const reflexCard = document.getElementById('card-reflex');
-  if (reflexCard) reflexCard.addEventListener('click', () => { location.href = '/games/reflex-rush'; });
+  if (reflexCard) reflexCard.addEventListener('click', () => { location.href = '/games/reflex-rush/?play=1'; });
 
   // Logic Lock card
   const logicCard = document.getElementById('card-logic');
-  if (logicCard) logicCard.addEventListener('click', () => { location.href = '/games/logic-lock'; });
+  if (logicCard) logicCard.addEventListener('click', () => { location.href = '/games/logic-lock/?play=1'; });
 
   // Memory Grid card
   const memoryCard = document.getElementById('card-memory');
-  if (memoryCard) memoryCard.addEventListener('click', () => { location.href = '/games/memory-grid'; });
+  if (memoryCard) memoryCard.addEventListener('click', () => { location.href = '/games/memory-grid/?play=1'; });
 
   // Speed Math card
   const speedMathCard = document.getElementById('card-speedmath');
-  if (speedMathCard) speedMathCard.addEventListener('click', () => { location.href = '/games/speed-math'; });
+  if (speedMathCard) speedMathCard.addEventListener('click', () => { location.href = '/games/speed-math/?play=1'; });
 
   // Word Scramble card
   const wsCard = document.getElementById('card-wordscramble');
-  if (wsCard) wsCard.addEventListener('click', () => { location.href = '/games/word-scramble'; });
+  if (wsCard) wsCard.addEventListener('click', () => { location.href = '/games/word-scramble/?play=1'; });
 
   // Prime Sprint card
   const primeCard = document.getElementById('card-prime');
-  if (primeCard) primeCard.addEventListener('click', () => { location.href = '/games/prime-sprint'; });
+  if (primeCard) primeCard.addEventListener('click', () => { location.href = '/games/prime-sprint/?play=1'; });
 
   // Percent Panic card
   const percentCard = document.getElementById('card-percent');
-  if (percentCard) percentCard.addEventListener('click', () => { location.href = '/games/percent-panic'; });
+  if (percentCard) percentCard.addEventListener('click', () => { location.href = '/games/percent-panic/?play=1'; });
 
   // Try a Round — homepage preview
   initTryARound();

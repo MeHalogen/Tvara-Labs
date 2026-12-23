@@ -3,7 +3,10 @@
    Mastermind-style 4-digit code breaker
    ══════════════════════════════════════════ */
 
+import { createDrill, quickStart } from '../js/drill-kit.js';
+
 const LS_KEY    = 'tf_ll_best';
+const dk = createDrill('logic-lock');
 const CODE_LEN  = 4;
 const MAX_ATT   = 8;   // attempts before game over
 const TIME_PER  = 45;  // seconds per attempt (counts down)
@@ -96,6 +99,52 @@ function grade(guess, secret) {
     }
   }
   return pips;
+}
+
+// ── Deduction helper: which codes still fit every clue so far ──
+const ALL_CODES = (() => {
+  const out = [];
+  for (let a = 1; a <= 9; a++) for (let b = 1; b <= 9; b++) for (let c = 1; c <= 9; c++) for (let d = 1; d <= 9; d++) {
+    if (a !== b && a !== c && a !== d && b !== c && b !== d && c !== d) out.push([a, b, c, d]);
+  }
+  return out;
+})();
+let candidates = ALL_CODES;
+const samePips = (x, y) => x.every((v, i) => v === y[i]);
+const codeKey = (c) => c.join('');
+
+function deduce(guess, pips) {
+  const fitted = candidates.some((c) => codeKey(c) === codeKey(guess));
+  const before = candidates.length;
+  candidates = candidates.filter((c) => samePips(grade(guess, c), pips));
+  const left = candidates.length;
+  let why;
+  if (left === 1 && codeKey(candidates[0]) === codeKey(guess)) why = 'Cracked.';
+  else if (left === 1) why = `Only one code fits all your clues now: ${candidates[0].join(' ')}.`;
+  else if (left <= 3) why = `${left} codes fit all your clues: ${candidates.map((c) => c.join('')).join(', ')}.`;
+  else why = `${left} of ${before} possible codes still fit your clues.`;
+  let warn = '';
+  if (!fitted && state.attempts > 1) {
+    const dup = new Set(guess).size < guess.length;
+    warn = dup ? 'Codes never repeat a digit, so this guess could not win.'
+               : 'This guess could not be the code: it breaks a clue from an earlier guess.';
+  }
+  return { fitted: fitted || state.attempts === 1, left, why, warn };
+}
+
+function renderDeduction(info) {
+  let el = document.getElementById('ll-deduce');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'll-deduce';
+    el.className = 'dk-why';
+    document.getElementById('ll-board').insertAdjacentElement('afterend', el);
+  }
+  el.className = 'dk-why ' + (info.warn ? 'bad' : 'ok');
+  el.innerHTML = '';
+  const tag = document.createElement('span'); tag.className = 'dk-why-tag'; tag.textContent = info.warn ? 'Careful' : 'Deduction';
+  const txt = document.createElement('span'); txt.className = 'dk-why-text'; txt.textContent = (info.warn ? info.warn + ' ' : '') + info.why;
+  el.append(tag, txt);
 }
 
 // ── Toast ────────────────────────────────────────────
@@ -204,6 +253,10 @@ function submitGuess() {
 
   state.attempts++;
   state.history.push({ digits: guess, pips });
+  const info = deduce(guess, pips);
+  const pipText = `${hits} green, ${pips.filter(p => p === 'near').length} amber`;
+  dk.item({ q: `Guess ${state.attempts}: ${guess.join(' ')} (${pipText})`, a: '', given: guess.join(''), ok: info.fitted, kind: 'guess', why: (info.warn ? info.warn + ' ' : '') + info.why });
+  renderDeduction(info);
 
   // classify each digit cell
   const classified = guess.map((d, i) => ({ digit: d, type: pips[i] }));
@@ -280,9 +333,31 @@ function triggerGameOver(won) {
   state.running = false;
 
   const score = calcScore(state.attempts, won);
+  const prevBest = getBest();
   if (won) saveBest(score);
 
   renderGameOver(won, score);
+  // the answer is only known now; fill it into each guess for the review
+  dk.items.forEach(i => { i.a = state.secret.join(''); });
+  const fitted = dk.items.filter(i => i.ok).length;
+  dk.finish({
+    score,
+    scoreLabel: 'points',
+    prevBest,
+    best: Math.max(prevBest, score),
+    isBest: won && score > prevBest,
+    container: document.getElementById('ll-gameover'),
+    before: document.getElementById('ll-share-btn'),
+    correct: fitted,
+    answered: dk.items.length,
+    reviewTitle: 'How your guesses narrowed it down',
+    stats: [
+      { label: 'Result', value: won ? `Solved in ${state.attempts}` : 'Not solved' },
+      { label: 'Guesses that fit clues', value: `${fitted}/${dk.items.length}` },
+      { label: 'Time', value: Math.round((Date.now() - state.startedAt) / 1000) + 's' },
+    ],
+    extraNote: 'Best tactic: after the first guess, only try codes that fit every clue so far.',
+  });
 }
 
 function renderGameOver(won, score) {
@@ -376,6 +451,10 @@ function launchGame() {
   state.history     = [];
   state.running     = true;
   state.won         = false;
+  state.startedAt   = Date.now();
+  candidates = ALL_CODES;
+  const ded = document.getElementById('ll-deduce'); if (ded) ded.remove();
+  dk.begin();
 
   // clear board
   document.getElementById('ll-board').innerHTML = '';
@@ -419,6 +498,7 @@ function init() {
   document.getElementById('ll-restart-btn').addEventListener('click', launchGame);
   document.getElementById('ll-share-btn').addEventListener('click', shareScore);
   document.getElementById('ll-menu-btn').addEventListener('click', () => { location.href = '/'; });
+  quickStart(launchGame, { preplayId: 'll-preplay' });
 }
 
 document.addEventListener('DOMContentLoaded', init);

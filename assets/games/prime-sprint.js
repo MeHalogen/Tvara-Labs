@@ -3,7 +3,10 @@
    Decide: prime / composite / neither(1)
    ══════════════════════════════════════════ */
 
+import { createDrill, quickStart } from '../js/drill-kit.js';
+
 const LS_KEY = 'tf_ps_best';
+const dk = createDrill('prime-sprint');
 
 const GAME_SECONDS = 45;
 
@@ -52,6 +55,33 @@ function pickNumber() {
   return 100 + Math.floor(Math.random() * 400);                     // 100..499
 }
 
+function smallestFactor(n) {
+  if (n % 2 === 0) return 2;
+  for (let i = 3; i * i <= n; i += 2) if (n % i === 0) return i;
+  return n;
+}
+const SMALL_PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23];
+function digitSum(n) { return String(n).split('').reduce((a, d) => a + Number(d), 0); }
+
+// Worked reason for the classification of n
+function explain(n) {
+  if (n === 1) return '1 is neither prime nor composite: a prime has exactly two factors, and 1 has only one.';
+  const f = smallestFactor(n);
+  if (f === n) {
+    const root = Math.sqrt(n);
+    const checks = SMALL_PRIMES.filter((p) => p <= root);
+    return `Prime. Only primes up to √${n} ≈ ${root.toFixed(1)} need checking, and none of ${checks.join(', ')} divides ${n}.`;
+  }
+  const other = n / f;
+  let tip = '';
+  if (f === 2) tip = 'It is even.';
+  else if (f === 3) tip = `Its digits add to ${digitSum(n)}, a multiple of 3.`;
+  else if (f === 5) tip = 'It ends in 5.';
+  else if (f === 11) tip = 'Test 11 with the alternating digit sum.';
+  else tip = `Not divisible by 2, 3 or 5, but ${f} goes in.`;
+  return `Composite: ${n} = ${f} × ${other}. ${tip}`;
+}
+
 function correctType(n) {
   if (n === 1) return 'neither';
   return isPrime(n) ? 'prime' : 'composite';
@@ -78,6 +108,7 @@ function nextQuestion() {
   const nEl = document.getElementById('ps-number');
   if (nEl) nEl.textContent = String(state.current);
   setInline('', 'Prime or composite?');
+  dk.ask();
 }
 
 function bumpScore() {
@@ -106,6 +137,10 @@ function answer(choice) {
   const n = state.current;
   const correct = correctType(n);
   const ok = choice === correct;
+  const label = (c) => (c === 'prime' ? 'Prime' : c === 'composite' ? 'Composite' : 'Neither');
+  const why = explain(n);
+  dk.item({ q: `Is ${n} prime?`, a: label(correct), given: label(choice), ok, kind: correct, why });
+  dk.showWhy(document.getElementById('ps-inline'), { ok, text: `${n}: ${why}`, label: ok ? 'Last one' : 'Last one ✗' });
 
   if (ok) {
     state.streak += 1;
@@ -134,6 +169,7 @@ function start() {
   state.streak = 0;
   state.mult = 1;
   state.t0 = performance.now();
+  dk.begin();
 
   show('game');
   updateHUD();
@@ -173,6 +209,22 @@ function end() {
 
   show('over');
   renderBest();
+  const answered = dk.items.length;
+  const correctN = dk.items.filter((i) => i.ok).length;
+  dk.finish({
+    score,
+    scoreLabel: 'points',
+    prevBest,
+    best: Math.max(prevBest, score),
+    isBest,
+    container: document.getElementById('ps-gameover'),
+    before: document.getElementById('ps-share-btn'),
+    stats: [
+      { label: 'Accuracy', value: answered ? Math.round((correctN / answered) * 100) + '%' : '—' },
+      { label: 'Per number', value: answered ? (45 / answered).toFixed(1) + 's' : '—' },
+      { label: 'Answered', value: String(answered) },
+    ],
+  });
 }
 
 function share() {
@@ -201,6 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (retry) retry.addEventListener('click', start);
   if (menu) menu.addEventListener('click', () => { location.href = '/'; });
   if (shareBtn) shareBtn.addEventListener('click', share);
+  quickStart(start, { preplayId: 'ps-preplay' });
 
   if (prime) prime.addEventListener('click', () => answer('prime'));
   if (comp) comp.addEventListener('click', () => answer('composite'));

@@ -39,26 +39,9 @@
 <body>
 
 <!-- ═══════════════════════════════════════
-     LANDING / SPLASH SCREEN
+     MAIN APP
      ═══════════════════════════════════════ -->
-<div id="landing-view">
-  <div class="landing-inner">
-    <div class="landing-logo">
-      <img src="assets/logo-256.webp" width="256" height="171" alt="Tvara" class="landing-logo-img"/>
-    </div>
-    <h1 class="landing-title">Tvara</h1>
-    <p class="landing-subtitle">How fast is your brain, really?</p>
-    <p class="landing-desc">Precision drills for pattern recognition, reaction, and logic. Under 90 seconds. No account needed.</p>
-    <button class="landing-enter-btn" id="landing-enter-btn">Start your first challenge&nbsp;→</button>
-    <a class="landing-daily-link" href="/daily/">or play today's Daily Tvara</a>
-    <p class="landing-microcopy">⚡ Free · No login · 8 practice topics</p>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════
-     MAIN APP (hidden until enter)
-     ═══════════════════════════════════════ -->
-<div id="home-view" class="home-hidden">
+<div id="home-view">
 
   <!-- ── Nav ── -->
   <nav class="tf-nav">
@@ -333,7 +316,7 @@
       <!-- Prompt + CTA (hidden until answer revealed) -->
       <div class="ltm-reveal" id="ltm-reveal">
         <p class="ltm-prompt" id="ltm-prompt">Could you predict it before it appeared?</p>
-        <a class="ltm-cta" href="/games/pattern-pulse">Train your speed →</a>
+        <a class="ltm-cta" href="/games/pattern-pulse/?play=1">Train your speed →</a>
       </div>
 
     </section>

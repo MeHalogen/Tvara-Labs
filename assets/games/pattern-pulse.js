@@ -2,11 +2,15 @@
    Tvara — Pattern Pulse Game Logic
    ══════════════════════════════════════════ */
 
+import { createDrill, quickStart } from '../js/drill-kit.js';
+
 const LS_KEY = 'tf_pp_best';
+const dk = createDrill('pattern-pulse');
 
 const state = {
   score:    0,
   answer:   0,
+  current:  null,
   timer:    null,
   timeLeft: 10,
   running:  false,
@@ -66,27 +70,53 @@ function getTime(diff)  {
 // ── Pattern generators ───────────────────────────────
 function rand(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
 
+const fmtSeq = (a) => a.join(', ') + ', ?';
+
 const patterns = {
-  arithmetic()     { const s = rand(1,15), d = rand(2,8); const q = [s, s+d, s+2*d, s+3*d]; return { seq: q, answer: s+4*d }; },
-  multiplication() { const s = rand(1,4),  r = rand(2,4); return { seq: [s, s*r, s*r**2, s*r**3], answer: s*r**4 }; },
-  squares()        { const s = rand(2,6);  return { seq: [s**2, (s+1)**2, (s+2)**2, (s+3)**2], answer: (s+4)**2 }; },
+  arithmetic() {
+    const s = rand(1,15), d = rand(2,8);
+    const seq = [s, s+d, s+2*d, s+3*d], answer = s+4*d;
+    return { seq, answer, kind: 'arithmetic', why: `Add ${d} each time: ${seq[3]} + ${d} = ${answer}.` };
+  },
+  multiplication() {
+    const s = rand(1,4), r = rand(2,4);
+    const seq = [s, s*r, s*r**2, s*r**3], answer = s*r**4;
+    return { seq, answer, kind: 'geometric', why: `Multiply by ${r} each time: ${seq[3]} × ${r} = ${answer}.` };
+  },
+  squares() {
+    const s = rand(2,6);
+    const seq = [s**2, (s+1)**2, (s+2)**2, (s+3)**2], answer = (s+4)**2;
+    return { seq, answer, kind: 'squares', why: `Perfect squares ${s}², ${s+1}², ${s+2}², ${s+3}², so next is ${s+4}² = ${answer}.` };
+  },
   increasingDiff() {
     const s = rand(1,5), d = rand(1,3);
-    const seq = [s]; let diff = d;
-    for (let i = 1; i < 4; i++) { seq.push(seq[i-1] + diff); diff += d; }
-    return { seq, answer: seq[3] + diff };
+    const seq = [s]; let diff = d; const gaps = [];
+    for (let i = 1; i < 4; i++) { seq.push(seq[i-1] + diff); gaps.push(diff); diff += d; }
+    const answer = seq[3] + diff;
+    return { seq, answer, kind: 'growing-gaps', why: `Gaps grow by ${d}: +${gaps.join(', +')}, so the next gap is +${diff}: ${seq[3]} + ${diff} = ${answer}.` };
   },
   alternating() {
-    const a = rand(2,6), b = rand(7,14);
-    const seq = [a, b, a + rand(1,3), b + rand(1,3)];
-    return { seq, answer: seq[2] + (seq[3] - seq[1]) };
+    // Two series take turns: 1st/3rd/5th terms step by x, 2nd/4th/6th by y
+    const a = rand(2,9), b = rand(10,20), x = rand(2,5);
+    let y = rand(1,6); if (y === x) y = x + 1;
+    const seq = [a, b, a+x, b+y, a+2*x], answer = b+2*y;
+    return { seq, answer, kind: 'alternating', why: `Two series take turns. Odd places: ${a}, ${a+x}, ${a+2*x} (+${x}). Even places: ${b}, ${b+y}, ? (+${y}), so ${b+y} + ${y} = ${answer}.` };
   },
-  fibonacci()  { const a = rand(1,5), b = rand(a+1, a+6); return { seq: [a, b, a+b, a+2*b], answer: (a+b)+(a+2*b) }; },
-  mixedOps()   {
+  fibonacci() {
+    const a = rand(1,5), b = rand(a+1, a+6);
+    const seq = [a, b, a+b, a+2*b], answer = (a+b)+(a+2*b);
+    return { seq, answer, kind: 'fibonacci', why: `Each term is the sum of the two before it: ${seq[2]} + ${seq[3]} = ${answer}.` };
+  },
+  mixedOps() {
     const s = rand(2,6), d = rand(2,4), r = rand(2,3);
-    return { seq: [s, s+d, (s+d)*r, (s+d)*r+d], answer: ((s+d)*r+d)*r };
+    const seq = [s, s+d, (s+d)*r, (s+d)*r+d], answer = ((s+d)*r+d)*r;
+    return { seq, answer, kind: 'mixed-operations', why: `Steps alternate: +${d}, ×${r}, +${d}, so the next step is ×${r}: ${seq[3]} × ${r} = ${answer}.` };
   },
-  cubes()      { const s = rand(2,4); return { seq: [s**3, (s+1)**3, (s+2)**3, (s+3)**3], answer: (s+4)**3 }; },
+  cubes() {
+    const s = rand(2,4);
+    const seq = [s**3, (s+1)**3, (s+2)**3, (s+3)**3], answer = (s+4)**3;
+    return { seq, answer, kind: 'cubes', why: `Perfect cubes ${s}³, ${s+1}³, ${s+2}³, ${s+3}³, so next is ${s+4}³ = ${answer}.` };
+  },
 };
 
 const POOL = {
@@ -161,7 +191,7 @@ function startTimer(total) {
     state.timeLeft--;
     updateTimerUI();
     if (state.timeLeft === 3) SFX.tick();
-    if (state.timeLeft <= 0) { clearInterval(state.timer); triggerGameOver(); }
+    if (state.timeLeft <= 0) { clearInterval(state.timer); handleTimeout(); }
   }, 1000);
 }
 
@@ -176,8 +206,10 @@ function generateQuestion() {
   state.roundsPlayed++;
 
   const diff = getDiff(state.score);
-  const { seq, answer } = buildQuestion(diff);
+  const q = buildQuestion(diff);
+  const { seq, answer } = q;
   state.answer = answer;
+  state.current = q;
   updateDiffBadge(diff);
 
   const qa = document.getElementById('question-area');
@@ -189,6 +221,7 @@ function generateQuestion() {
     qa.style.transform = 'scale(1)';
     renderOptions(buildOptions(answer));
     startTimer(getTime(diff));
+    dk.ask();
   }, 150);
 }
 
@@ -199,22 +232,29 @@ function renderOptions(opts) {
     const btn = document.createElement('button');
     btn.className = 'option';
     btn.textContent = val;
-    btn.addEventListener('click', () => handleAnswer(btn, val === state.answer));
+    btn.addEventListener('click', () => handleAnswer(btn, val === state.answer, val));
     div.appendChild(btn);
   });
 }
 
-function handleAnswer(btn, isCorrect) {
+function logItem(given, ok) {
+  const q = state.current;
+  return dk.item({ q: fmtSeq(q.seq), a: q.answer, given, ok, kind: q.kind, why: q.why });
+}
+
+function handleAnswer(btn, isCorrect, val) {
   if (!state.running) return;
   clearInterval(state.timer);
   state.running = false;
   document.querySelectorAll('.option').forEach(b => (b.disabled = true));
+  logItem(val, isCorrect);
 
   if (isCorrect) {
     btn.classList.add('correct');
     SFX.correct();
     state.score++;
     updateScoreBadge();
+    dk.showWhy(document.getElementById('question-area'), { ok: true, text: state.current.why, label: 'Last one' });
     setTimeout(() => { state.running = true; generateQuestion(); }, 520);
   } else {
     btn.classList.add('wrong');
@@ -222,15 +262,51 @@ function handleAnswer(btn, isCorrect) {
     document.querySelectorAll('.option').forEach(b => {
       if (Number(b.textContent) === state.answer) b.classList.add('correct');
     });
-    setTimeout(triggerGameOver, 900);
+    setTimeout(() => explainThenEnd(val), 700);
   }
+}
+
+function handleTimeout() {
+  if (!state.running) return;
+  state.running = false;
+  document.querySelectorAll('.option').forEach(b => {
+    b.disabled = true;
+    if (Number(b.textContent) === state.answer) b.classList.add('correct');
+  });
+  logItem(null, false);
+  SFX.wrong();
+  setTimeout(() => explainThenEnd(null), 500);
+}
+
+async function explainThenEnd(given) {
+  const q = state.current;
+  await dk.pause({
+    title: given === null ? "Time's up" : 'Not quite',
+    lines: [
+      { cls: 'q', text: fmtSeq(q.seq) },
+      given === null ? { cls: 'bad', text: 'No answer in time.' } : { cls: 'bad', text: `You picked ${given}.` },
+      { cls: 'ok', text: `Answer: ${q.answer}` },
+      { cls: 'why', label: 'How to see it', text: q.why },
+    ],
+  });
+  triggerGameOver();
 }
 
 function triggerGameOver() {
   clearInterval(state.timer);
   state.running = false;
+  const prevBest = getBest();
   saveBest(state.score);
   renderGameOver(state.score);
+  dk.finish({
+    score: state.score,
+    scoreLabel: 'correct in a row',
+    prevBest,
+    best: Math.max(prevBest, state.score),
+    isBest: state.score > prevBest,
+    container: document.getElementById('gameover-screen'),
+    before: document.getElementById('restart-btn'),
+  });
 }
 
 function renderGameOver(finalScore) {
@@ -309,6 +385,7 @@ function launchGame() {
   document.getElementById('timer-bar').style.width   = '100%';
   document.getElementById('timer-bar').className     = 'timer-bar';
   SFX.start();
+  dk.begin();
   showScreen('game-screen');
   generateQuestion();
 }
@@ -342,6 +419,7 @@ function init() {
   document.getElementById('menu-btn').addEventListener('click', () => {
     location.href = '/';
   });
+  quickStart(launchGame, { preplayId: 'preplay-screen' });
 }
 
 document.addEventListener('DOMContentLoaded', init);

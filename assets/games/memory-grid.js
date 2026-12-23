@@ -3,7 +3,10 @@
    Memorise lit cells → recall them
    ══════════════════════════════════════════ */
 
+import { createDrill, quickStart } from '../js/drill-kit.js';
+
 const LS_KEY       = 'tf_mg_best';
+const dk = createDrill('memory-grid');
 const SHOW_TIME    = 2200;   // ms the grid stays lit
 const RECALL_SECS  = 20;     // seconds to recall per round
 
@@ -162,6 +165,7 @@ function startRecallPhase() {
 
   document.getElementById('mg-submit-btn').style.display = 'block';
   renderTimer();
+  dk.ask();
 
   clearInterval(state.timerHandle);
   state.timerHandle = setInterval(()=>{
@@ -198,7 +202,7 @@ function submitRecall() {
   const { lit } = ROUNDS[state.round];
   const litSet  = new Set(state.litCells);
 
-  let correct = 0;
+  let correct = 0, wrong = 0;
   getCells().forEach(cell => {
     cell.classList.remove('clickable', 'selected');
     cell.removeEventListener('click', onCellClick);
@@ -207,17 +211,27 @@ function submitRecall() {
     const selected = state.selected.has(idx);
     if (wasLit && selected)  { cell.classList.add('correct'); correct++; }
     else if (wasLit)         { cell.classList.add('missed'); }
-    else if (selected)       { cell.classList.add('wrong'); }
+    else if (selected)       { cell.classList.add('wrong'); wrong++; }
   });
 
-  const roundScore = Math.round((correct / lit) * 100);
-  const perfect    = correct === lit && state.selected.size === lit;
+  // Wrong taps cancel right ones, so tapping every cell no longer scores
+  const net        = Math.max(0, correct - wrong);
+  const roundScore = Math.round((net / lit) * 100);
+  const perfect    = correct === lit && wrong === 0;
+  const missed     = lit - correct;
+  const { size }   = ROUNDS[state.round];
+  let why;
+  if (perfect) why = 'Perfect recall.';
+  else if (wrong > 0 && missed > 0) why = 'Group the lit cells into one or two shapes (a line, an L, a corner) and tap only what you are sure of: wrong taps cost points.';
+  else if (wrong > 0) why = 'You found every cell but tapped extras. Wrong taps cancel right ones, so stop once the shape is complete.';
+  else why = `Missed ${missed}. Say the shape to yourself while it shows, such as "top row and the centre", instead of tracking single cells.`;
+  dk.item({ q: `Round ${state.round + 1}: ${lit} cells on a ${size}×${size} grid`, a: `${lit} cells`, given: `${correct} right, ${wrong} wrong`, ok: perfect, kind: `grid-${size}`, why });
 
   if (perfect) SFX.correct();
   else         SFX.wrong();
 
   setPhaseLabel(
-    perfect ? `✅ Perfect! +${roundScore}` : `${correct}/${lit} correct — +${roundScore}`,
+    perfect ? `✅ Perfect! +${roundScore}` : `${correct}/${lit} found${wrong ? `, ${wrong} wrong` : ''} — +${roundScore}`,
     perfect ? 'recall' : ''
   );
   state.score += roundScore;
@@ -229,7 +243,7 @@ function submitRecall() {
       // All rounds done — game complete
       SFX.win();
       setTimeout(() => triggerGameOver(true), 400);
-    } else if (!perfect && correct < Math.ceil(lit * 0.5)) {
+    } else if (!perfect && net < Math.ceil(lit * 0.5)) {
       // Less than 50% correct — end game
       setTimeout(() => triggerGameOver(false), 400);
     } else {
@@ -253,6 +267,25 @@ function triggerGameOver(completed) {
   const score = state.score;
   if (score > 0) saveBest(score);
   renderGameOver(completed, score, best);
+  const items = dk.items;
+  const found = items.reduce((a, i) => a + Number(i.given.split(' ')[0]), 0);
+  const extra = items.reduce((a, i) => a + Number(i.given.split(', ')[1].split(' ')[0]), 0);
+  const shown = items.reduce((a, i) => a + Number(i.a.split(' ')[0]), 0);
+  dk.finish({
+    score,
+    scoreLabel: 'points',
+    prevBest: best,
+    best: Math.max(best, score),
+    isBest: score > best,
+    container: document.getElementById('mg-gameover'),
+    before: document.getElementById('mg-share-btn'),
+    reviewTitle: 'Round by round',
+    stats: [
+      { label: 'Tap accuracy', value: shown ? Math.round((found / (shown + extra)) * 100) + '%' : '—' },
+      { label: 'Perfect rounds', value: `${items.filter(i => i.ok).length}/${items.length}` },
+      { label: 'Rounds', value: `${state.round}/${ROUNDS.length}` },
+    ],
+  });
 }
 
 function renderGameOver(completed, score, prevBest) {
@@ -323,6 +356,7 @@ function launchGame() {
 
   updateStrip();
   SFX.start();
+  dk.begin();
   showScreen('mg-game');
   startShowPhase();
 }
@@ -336,6 +370,7 @@ function init() {
   document.getElementById('mg-share-btn').addEventListener('click', shareScore);
   document.getElementById('mg-submit-btn').addEventListener('click', ()=>{ if(state.phase==='recall') submitRecall(); });
   document.getElementById('mg-menu-btn').addEventListener('click', ()=>{ location.href='/'; });
+  quickStart(launchGame, { preplayId: 'mg-preplay' });
 }
 
 document.addEventListener('DOMContentLoaded', init);

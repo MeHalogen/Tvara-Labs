@@ -3,7 +3,22 @@
    Tap scrambled letters to spell the word.
    ══════════════════════════════════════════ */
 
+import { createDrill, quickStart } from '../js/drill-kit.js';
+
 const LS_KEY = 'tf_ws_best';
+const dk = createDrill('word-scramble');
+
+// Other real words made from the same letters. These are accepted too,
+// and a scramble never shows one of them.
+const ALSO_VALID = {
+  CAT: ['ACT'], DOG: ['GOD'], MAP: ['AMP'], RUN: ['URN'],
+  STAR: ['RATS', 'ARTS', 'TSAR'], SHIP: ['HIPS'], WOLF: ['FOWL'], LAMP: ['PALM'],
+  DOOR: ['ODOR'], FIRE: ['RIFE'], HEART: ['EARTH', 'HATER'], EARTH: ['HEART', 'HATER'],
+  OCEAN: ['CANOE'], CLOUD: ['COULD'], NIGHT: ['THING'], SMILE: ['SLIME', 'MILES', 'LIMES'],
+  DREAM: ['ARMED'], DANCE: ['CANED'], GARDEN: ['DANGER', 'GANDER', 'RANGED'],
+  DESERT: ['RESTED'], FOREST: ['FOSTER', 'SOFTER'], ORANGE: ['ONAGER'], CAVE: [],
+};
+function validWords(word) { return [word, ...(ALSO_VALID[word] || [])]; }
 
 // Time per word — user-set timer overrides the adaptive default
 function getTimeMs(streak) {
@@ -195,7 +210,7 @@ function scramble(word) {
   do {
     s = shuffle(word.split('')).join('');
     attempts++;
-  } while (s === word && attempts < 20);
+  } while (validWords(word).includes(s) && attempts < 40);
   return s;
 }
 
@@ -223,6 +238,7 @@ function startTimerBar(limitMs) {
 // ── Build UI for a word ───────────────────────────────
 function buildWordUI(entry) {
   state.word     = entry.word;
+  state.entry    = entry;
   state.selected = [];
   state.hintUsed = false;
   state.usedWords.add(entry.word);
@@ -261,6 +277,19 @@ function buildWordUI(entry) {
   const hintBtn = document.getElementById('ws-hint-btn');
   hintBtn.disabled = false;
   hintBtn.textContent = '💡 Hint (−5)';
+  state.scrambled = scrambled;
+  dk.ask();
+}
+
+function wordWhy(entry, scrambled) {
+  const alts = ALSO_VALID[entry.word] || [];
+  const w = entry.word;
+  let tip = '';
+  const endings = ['LE', 'ER', 'GE', 'CH', 'GHT', 'ON', 'EN', 'ND', 'RD'];
+  const end = endings.find((e) => w.endsWith(e));
+  if (end && w.length >= 5) tip = ` Spot common endings first: this one ends in -${end}.`;
+  else if (w.length >= 5) tip = ` Start with a likely first letter and build syllables: ${w.slice(0, 2)}-${w.slice(2)}.`;
+  return `${scrambled} → ${w} (${entry.cat.toLowerCase()}).${alts.length ? ` ${alts.join(', ')} also counts.` : ''}${tip}`;
 }
 
 // ── Tile interaction ──────────────────────────────────
@@ -317,8 +346,12 @@ function checkAnswer() {
 
   const slots = document.querySelectorAll('.ws-answer-slot');
 
-  if (guess === state.word) {
-    // Correct!
+  const why = wordWhy(state.entry, state.scrambled);
+  if (validWords(state.word).includes(guess)) {
+    // Correct! (any real word from these letters counts)
+    dk.item({ q: `${state.scrambled} (${state.entry.cat})`, a: state.word, given: guess, ok: true, kind: state.entry.tier, why });
+    if (guess !== state.word) dk.showWhy(document.getElementById('ws-answer-row'), { ok: true, text: `${guess} counts. The word we had in mind was ${state.word}.`, label: 'Nice find' });
+    else dk.hideWhy();
     slots.forEach(s => s.classList.add('correct'));
     state.score += Math.max(10, 20 - state.streak);
     state.streak++;
@@ -332,6 +365,8 @@ function checkAnswer() {
     setTimeout(nextWord, 600);
   } else {
     // Wrong word
+    dk.item({ q: `${state.scrambled} (${state.entry.cat})`, a: state.word, given: guess, ok: false, kind: state.entry.tier, why });
+    dk.showWhy(document.getElementById('ws-answer-row'), { ok: false, text: why, label: 'Answer' });
     slots.forEach(s => s.classList.add('wrong'));
     SFX.wrong();
     state.lives--;
@@ -357,6 +392,9 @@ function checkAnswer() {
 
 function handleTimeout() {
   if (!state.running) return;
+  const why = wordWhy(state.entry, state.scrambled);
+  dk.item({ q: `${state.scrambled} (${state.entry.cat})`, a: state.word, given: null, ok: false, kind: state.entry.tier, why });
+  dk.showWhy(document.getElementById('ws-answer-row'), { ok: false, text: why, label: 'Answer' });
   state.lives--;
   state.streak = 0;
   SFX.wrong();
@@ -432,6 +470,7 @@ function launchGame() {
 
   updateHeader();
   updateLives();
+  dk.begin();
   showScreen('ws-game');
   SFX.start();
   setTimeout(nextWord, 300);
@@ -460,6 +499,27 @@ function showGameOver() {
   goEl.className = state.solved >= 8 ? 'win' : '';
 
   showScreen('ws-gameover');
+  const answered = dk.items.length;
+  dk.finish({
+    score: state.score,
+    scoreLabel: 'points',
+    prevBest: prev,
+    best: Math.max(prev, state.score),
+    isBest: isNew,
+    container: document.getElementById('ws-gameover'),
+    before: document.getElementById('ws-restart-btn'),
+    stats: [
+      { label: 'Solved', value: `${state.solved}/${answered}` },
+      { label: 'Avg time', value: avgSolve() },
+      { label: 'Best streak', value: String(state.bestStreak) },
+    ],
+  });
+}
+
+function avgSolve() {
+  const t = dk.items.filter(i => i.ok && i.ms > 0);
+  if (!t.length) return '—';
+  return (t.reduce((a, i) => a + i.ms, 0) / t.length / 1000).toFixed(1) + 's';
 }
 
 // ── Init ──────────────────────────────────────────────
@@ -511,6 +571,7 @@ function init() {
     document.querySelectorAll('.ws-answer-slot').forEach(s => { s.textContent = ''; s.classList.remove('filled'); });
   });
   document.getElementById('ws-hint-btn').addEventListener('click', useHint);
+  quickStart(launchGame, { preplayId: 'ws-preplay' });
 }
 
 document.addEventListener('DOMContentLoaded', init);
