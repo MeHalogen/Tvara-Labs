@@ -376,7 +376,7 @@ function viewToday() {
       <a class="card row" href="#drill" data-act="drill" data-v="${TOPICS[gap.t].drill}" style="text-decoration:none;align-items:center">
         <div style="flex:1"><div class="lbl">For ${esc(EXAMS[p.exam].n)}, ${esc(TOPICS[gap.t].n)} costs you the most</div>
         <div class="d h3" style="margin-top:4px">${pct(gap.acc)} right, ${sec1(gap.sec)} a question</div>
-        <div class="tiny" style="margin-top:4px">Target pace for ${esc(EXAMS[p.exam].n)} is ${EXAMS[p.exam].pace}s. Five minutes on this lifts your readiness most.</div></div>
+        <div class="tiny" style="margin-top:4px">Tvara's drill target for ${esc(EXAMS[p.exam].n)} is ${EXAMS[p.exam].pace}s a quick question. Five minutes on this lifts your readiness most.</div></div>
         <span class="btn ink sm">${I('bolt', 18)} Drill</span>
       </a>
     </section>
@@ -681,7 +681,7 @@ function viewProgress() {
       <div class="row wrap" style="gap:22px;margin-top:16px;align-items:center">
         ${ring(rd.score)}
         <div class="stack" style="flex:1;min-width:240px">
-          <p class="muted">${esc(EXAMS[p.exam].n)} needs about ${EXAMS[p.exam].pace}s per quick question. These topics hold your score back most:</p>
+          <p class="muted">Tvara's drill target for ${esc(EXAMS[p.exam].n)} is ${EXAMS[p.exam].pace}s a quick question, a Tvara benchmark rather than an official figure. These topics hold your score back most:</p>
           ${rd.parts.slice(0, 3).map((x) => `<div><div class="row between"><b>${esc(TOPICS[x.t].n)}</b><span class="tiny">${pct(x.acc)} · ${sec1(x.sec)}</span></div><div class="bar" style="margin-top:6px"><i class="${x.r < .6 ? 'miss' : 'v'}" style="width:${Math.round(x.r * 100)}%"></i></div></div>`).join('')}
         </div>
       </div>
