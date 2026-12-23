@@ -522,7 +522,12 @@ function dailyResult(res) {
   const today = istDate(), num = dailyNum(today), puzzle = dailyPuzzle(today), p = profile(), st = streak();
   const prevDays = sessions().filter((s) => s.m === 'daily' && dayKey(s.ts) !== today);
   const prev = prevDays[0];
-  const compare = prev ? (res.secs < Math.round(prev.sec * 10) ? `${Math.round(prev.sec * 10) - res.secs}s faster than your last Daily` : 'Same pace as your last Daily. Tomorrow, beat it.') : 'Your first Daily. This is your baseline.';
+  let compare = 'Your first Daily. This is your baseline.';
+  if (prev) {
+    const ps = Math.round(prev.acc * 10), pt = Math.min(90, Math.round(prev.sec * 10));
+    const d = res.score - ps;
+    compare = `Last Daily you got ${ps}/10 in ${pt}s. ` + (d > 0 ? `That's ${d} more right today.` : d < 0 ? `Today was tougher. Check the methods below.` : res.secs < pt ? `Same score, ${pt - res.secs}s faster.` : 'Same score. Tomorrow, beat the clock.');
+  }
   const weak = puzzle.filter((q, i) => !res.marks[i]).map((q) => q.t);
   const focus = weak.length ? TOPICS[weak[0]] : null;
   const wa = 'https://wa.me/?text=' + encodeURIComponent(shareText(res, num));
@@ -534,7 +539,7 @@ function dailyResult(res) {
       <div class="sq">${res.marks.map((m) => `<i class="${m ? 'ok' : ''}"></i>`).join('')}</div>
       <div class="foot"><span>${esc(p.name)} · ${st.cur}-day streak</span><span>tvaralabs.in/daily</span></div>
     </figure>
-    <p class="d h3" style="text-align:center">${esc(compare)}</p>
+    <p class="h3" style="text-align:center;font-weight:700">${esc(compare)}</p>
     <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
       <a class="btn v" href="${wa}" target="_blank" rel="noopener">${I('chat', 20)} WhatsApp</a>
       <button class="btn ink" data-act="copyShare">${I('copy', 20)} Copy result</button>
