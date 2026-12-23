@@ -283,7 +283,7 @@ body.focus .tabbar,body.focus .rail,body.focus .top,body.focus .proto{display:no
 @media(min-width:960px){.stickybar{bottom:16px}}
 
 /* ── You ── */
-.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,minmax(0,1fr));gap:4px}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,minmax(0,1fr));gap:4px;max-width:420px}
 .heat i{aspect-ratio:1;border-radius:4px;background:var(--s2)}
 .heat i.l1{background:color-mix(in srgb,var(--volt) 40%,var(--s2))}
 .heat i.l2{background:color-mix(in srgb,var(--volt) 70%,var(--s2))}

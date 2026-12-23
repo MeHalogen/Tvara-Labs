@@ -854,6 +854,8 @@ function viewYou() {
       <section class="card">
         <div class="tier"><span class="badge">${I('bolt', 30)}</span><div><div class="lbl">Your level</div><div class="d h2">${TIERS[tier].n}</div><p class="tiny">Speed Index ${si}${tier < 4 ? ` · ${TIERS[tier + 1].min - si} to ${TIERS[tier + 1].n}` : ''}</p></div></div>
         <div class="tiers">${TIERS.map((t, i) => `<div class="${i <= tier ? 'on' : ''}"><i></i>${t.n}</div>`).join('')}</div>
+        <h3 class="lbl" style="margin-top:20px">Personal bests</h3>
+        <div>${bests.map((b) => `<div class="set"><span>${esc(b[0])}</span><span class="d">${esc(b[1])}</span></div>`).join('')}</div>
       </section>
       <section class="card">
         <div class="row between"><div><div class="lbl">Streak</div><div class="row" style="gap:8px;align-items:baseline"><span class="d big" style="font-size:56px">${st.cur}</span><span class="d h3">days</span></div></div><div style="text-align:right"><div class="lbl">Best</div><div class="d h2">${st.best}</div></div></div>
@@ -871,11 +873,6 @@ function viewYou() {
         <button class="btn line" data-act="soon"><span class="lock">${I('lock', 18)} Sign in with Google</span></button>
       </div>
       <p class="tiny" style="margin-top:8px">Sample league for the prototype. Sign-in saves your progress in the cloud and lets real friends join; it comes with accounts.</p>
-    </section>
-
-    <section class="card sec">
-      <h2 class="d h3">Personal bests</h2>
-      <div style="margin-top:6px">${bests.map((b) => `<div class="set"><span>${esc(b[0])}</span><span class="d">${esc(b[1])}</span></div>`).join('')}</div>
     </section>
 
     <section class="card sec">
