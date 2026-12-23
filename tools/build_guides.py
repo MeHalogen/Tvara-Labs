@@ -81,6 +81,13 @@ def daily_cta():
     </a>
 '''
 
+def table_html(g):
+    if "table" not in g: return ""
+    head, rows = g["table"]
+    th = "".join(f"<th>{esc(h)}</th>" for h in head.split("|"))
+    tr = "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in rows)
+    return f'    <table class="tg-table"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table>\n'
+
 # ── topic guides ──
 for g in GUIDES:
     path = f"/practice/{g['slug']}/"
@@ -96,7 +103,7 @@ for g in GUIDES:
     <p class="tg-kicker">Aptitude guide</p>
     <h1>{esc(g["h1"])}</h1>
     <p class="tf-doc-sub">Shortcuts, worked examples and a free timed practice set.</p>
-''' + "".join(f"    <p>{p}</p>\n" for p in g["intro"]) + '''
+''' + "".join(f"    <p>{p}</p>\n" for p in g["intro"]) + table_html(g) + '''
     <h2>Key rules and shortcuts</h2>
     <ul class="tg-ideas">
 ''' + "".join(f"      <li>{i}</li>\n" for i in g["ideas"]) + '''    </ul>

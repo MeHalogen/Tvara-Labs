@@ -14,9 +14,10 @@ function mount(root) {
   let questions = [], answered = 0, correct = 0;
 
   function newSet() {
-    const { gens } = makeGen(mulberry32((Math.random() * 2 ** 32) >>> 0));
-    if (!gens[genKey]) { root.textContent = ''; return; }
-    questions = Array.from({ length: count }, () => gens[genKey]());
+    const { gens, extra } = makeGen(mulberry32((Math.random() * 2 ** 32) >>> 0));
+    const make = gens[genKey] || extra[genKey];
+    if (!make) { root.textContent = ''; return; }
+    questions = Array.from({ length: count }, () => make());
     answered = 0; correct = 0;
     render();
   }
@@ -32,20 +33,21 @@ function mount(root) {
       text.className = 'tp-qtext';
       text.textContent = q.q;
       const opts = document.createElement('div');
-      opts.className = 'tp-opts';
+      const longest = Math.max(...q.opts.map((o) => String(o).length));
+      opts.className = 'tp-opts' + (longest > 14 ? ' tp-opts-1' : longest > 6 ? ' tp-opts-2' : '');
       const why = document.createElement('p');
       why.className = 'tp-why';
       why.hidden = true;
-      q.opts.forEach((o) => {
+      q.opts.forEach((o, oi) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'tp-opt';
         b.textContent = o;
         b.addEventListener('click', () => {
           const ok = o === q.ans;
-          [...opts.children].forEach((c) => {
+          [...opts.children].forEach((c, ci) => {
             c.disabled = true;
-            if (Number(c.textContent) === q.ans) c.classList.add('tp-ok');
+            if (q.opts[ci] === q.ans) c.classList.add('tp-ok');
           });
           if (!ok) b.classList.add('tp-bad');
           why.textContent = (ok ? 'Correct. ' : `Answer: ${q.ans}. `) + q.why;

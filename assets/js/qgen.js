@@ -117,5 +117,152 @@ export function makeGen(rnd) {
         why: `${mults.join(', ')} are all multiples of ${k}. ${odd} is not.` };
     },
   };
-  return { gens, shuffle };
+
+  // ── Practice-only generators ──
+  // Kept out of `gens` on purpose: Daily Tvara shuffles Object.keys(gens), so adding
+  // keys there would change every past and future Daily puzzle.
+  const L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const letterAt = (n) => L[((n - 1) % 26 + 26) % 26];
+  const pos = (ch) => L.indexOf(ch) + 1;
+  const uniq4 = (ans, cands) => {
+    const set = new Set([ans]);
+    for (const c of shuffle(cands)) { if (set.size >= 4) break; if (c !== ans && c !== '' && c != null) set.add(c); }
+    return shuffle([...set]);
+  };
+  const NAMES = ['Asha', 'Ravi', 'Meera', 'Kabir', 'Neha', 'Arjun', 'Tara', 'Vikram', 'Isha', 'Dev', 'Pooja', 'Rohan'];
+  const MEN = ['Ravi', 'Kabir', 'Arjun', 'Vikram', 'Dev', 'Rohan'];
+  const WOMEN = ['Asha', 'Meera', 'Neha', 'Tara', 'Isha', 'Pooja'];
+
+  const extra = {
+    timeWork() {
+      const pairs = [[6, 3], [12, 6], [10, 15], [20, 30], [12, 4], [24, 12], [18, 9], [36, 12], [15, 10], [40, 10], [21, 42], [20, 5], [30, 15], [8, 24]];
+      const [a, b] = pick(pairs), ans = (a * b) / (a + b);
+      return { topic: 'Time and work', q: `A finishes a job in ${a} days and B in ${b} days. Working together, how many days?`, ans,
+        opts: options(ans, [1, -1, 2, -2, 3]),
+        why: `A does 1/${a} and B does 1/${b} of the job a day. Together that is ${a + b}/${a * b}, so ${a * b} ÷ ${a + b} = ${ans} days.` };
+    },
+    interest() {
+      if (rnd() < 0.5) {
+        const P = int(4, 40) * 1000, R = pick([5, 6, 8, 10, 12]), T = pick([2, 3, 4, 5]);
+        const ans = (P * R * T) / 100;
+        return { topic: 'Simple interest', q: `Simple interest on ₹${P} at ${R}% a year for ${T} years?`, ans,
+          opts: options(ans, [P / 100, -P / 100, (P * R) / 100, -(P * R) / 100, 100]),
+          why: `SI = P × R × T ÷ 100 = ${P} × ${R} × ${T} ÷ 100 = ₹${ans}.` };
+      }
+      const P = int(10, 100) * 100, R = pick([10, 20]);
+      const ans = Math.round(P * ((1 + R / 100) ** 2 - 1));
+      const si = (P * R * 2) / 100;
+      return { topic: 'Compound interest', q: `Compound interest on ₹${P} at ${R}% a year for 2 years?`, ans,
+        opts: options(ans, [si - ans, 10, -10, 100, -100]),
+        why: `Amount = ${P} × ${1 + R / 100} × ${1 + R / 100} = ${P + ans}, so CI = ${P + ans} − ${P} = ₹${ans}. Simple interest would be only ₹${si}.` };
+    },
+    mixture() {
+      let x, y, a, b, ans;
+      do {
+        x = int(1, 5); y = int(1, 5); a = pick([10, 20, 30, 40]); b = pick([50, 60, 70, 80, 90]);
+        ans = (x * a + y * b) / (x + y);
+      } while (!Number.isInteger(ans));
+      return { topic: 'Mixtures', q: `${x} L of a ${a}% acid solution is mixed with ${y} L of a ${b}% solution. What percent acid is the mix?`, ans,
+        opts: options(ans, [5, -5, 10, -10, 2, -2].filter((d) => ans + d < 100)),
+        why: `Acid = ${x} × ${a}% + ${y} × ${b}% = ${(x * a + y * b) / 100} L in ${x + y} L, which is ${ans}%.` };
+    },
+    simplify() {
+      const a = int(10, 60), b = int(3, 12), c = int(3, 12), e = int(2, 9), d = e * int(2, 12);
+      const ans = a + b * c - d / e;
+      return { topic: 'Simplification', q: `${a} + ${b} × ${c} − ${d} ÷ ${e} = ?`, ans,
+        opts: options(ans, [(a + b) * c - d / e - ans, d / e, -(d / e), 2, -2, 10].filter((v) => v !== 0)),
+        why: `Multiply and divide first: ${b} × ${c} = ${b * c} and ${d} ÷ ${e} = ${d / e}. Then ${a} + ${b * c} − ${d / e} = ${ans}.` };
+    },
+    di() {
+      const y0 = int(2019, 2022), base = int(3, 10) * 20, p = pick([5, 10, 15, 20, 25, 30, 40, 50]);
+      const next = base + (base * p) / 100;
+      const prev = base - int(1, 3) * 10, after = next + int(-2, 4) * 10;
+      return { topic: 'Data interpretation', q: `Sales (₹ lakh): ${y0}: ${prev}, ${y0 + 1}: ${base}, ${y0 + 2}: ${next}, ${y0 + 3}: ${after}. By what percent did sales grow from ${y0 + 1} to ${y0 + 2}?`, ans: p,
+        opts: options(p, [5, -5, 10, -10]),
+        why: `The rise is ${next} − ${base} = ${next - base}. ${next - base} ÷ ${base} × 100 = ${p}%.` };
+    },
+    letterSeries() {
+      const start = int(1, 8), step = pick([2, 3, 4, 5, -2, -3]);
+      const first = step > 0 ? start : 26 - start;
+      const seq = [0, 1, 2, 3].map((i) => letterAt(first + i * step));
+      const ans = letterAt(first + 4 * step);
+      return { topic: 'Letter series', q: `${seq.join(', ')}, ?`, ans,
+        opts: uniq4(ans, [letterAt(first + 4 * step + 1), letterAt(first + 4 * step - 1), letterAt(first + 5 * step), letterAt(first + 3 * step + 1)]),
+        why: `Each letter moves ${Math.abs(step)} places ${step > 0 ? 'forward' : 'back'} in the alphabet: ${seq[3]} (${pos(seq[3])}) ${step > 0 ? '+' : '−'} ${Math.abs(step)} = ${ans} (${pos(ans)}).` };
+    },
+    coding() {
+      const words = ['CAT', 'DOG', 'SUN', 'PEN', 'BOOK', 'LAMP', 'FISH', 'MILK', 'ROSE', 'TREE', 'GOLD', 'RAIN', 'STAR', 'BIRD', 'CAKE'];
+      const [w1, w2] = shuffle(words).slice(0, 2);
+      const k = pick([1, 2, 3, -1, -2]);
+      const enc = (w, s) => [...w].map((ch) => letterAt(pos(ch) + s)).join('');
+      const ans = enc(w2, k);
+      return { topic: 'Coding-decoding', q: `If ${w1} is coded as ${enc(w1, k)}, how is ${w2} coded?`, ans,
+        opts: uniq4(ans, [enc(w2, k + 1), enc(w2, k - 1), enc(w2, -k), enc(w2, 2 * k), [...ans].reverse().join('')].filter((c) => c !== w2)),
+        why: `Each letter moves ${Math.abs(k)} place${Math.abs(k) > 1 ? 's' : ''} ${k > 0 ? 'forward' : 'back'} (${w1[0]} → ${enc(w1, k)[0]}). So ${w2} becomes ${ans}.` };
+    },
+    bloodRelation() {
+      // Each item says which names must be men (m) or women (f), so roles like "brother" always match.
+      const m = shuffle(MEN), f = shuffle(WOMEN), any = shuffle(NAMES);
+      const bank = [
+        () => { const p1 = f[0];
+          return { q: `Pointing to a man, ${p1} says, "He is the son of my father's father's only son." How is the man related to ${p1}?`, ans: 'Brother', wrong: ['Cousin', 'Uncle', 'Father'],
+            why: `Her father's father's only son is her father. Her father's son is her brother.` }; },
+        () => { const p1 = m[0], p2 = f[0], p3 = any.find((x) => x !== p1 && x !== p2);
+          return { q: `${p1} is ${p2}'s brother. ${p2} is ${p3}'s daughter. How is ${p1} related to ${p3}?`, ans: 'Son', wrong: ['Brother', 'Nephew', 'Father'],
+            why: `${p2} is ${p3}'s child, and ${p1} is ${p2}'s brother, so ${p1} is ${p3}'s son.` }; },
+        () => { const p1 = m[0];
+          return { q: `Pointing to a woman, ${p1} says, "Her mother is my mother's only daughter." How is the woman related to ${p1}?`, ans: 'Niece', wrong: ['Sister', 'Daughter', 'Cousin'],
+            why: `${p1}'s mother's only daughter is ${p1}'s sister. The woman's mother is that sister, so the woman is ${p1}'s niece.` }; },
+        () => { const p1 = m[0], p2 = f[0], p3 = f[1];
+          return { q: `${p1} is ${p2}'s husband. ${p3} is ${p2}'s mother. How is ${p3} related to ${p1}?`, ans: 'Mother-in-law', wrong: ['Mother', 'Aunt', 'Sister-in-law'],
+            why: `${p3} is the mother of ${p1}'s wife, which makes her ${p1}'s mother-in-law.` }; },
+        () => { const p2 = m[0], p1 = any.find((x) => x !== p2);
+          return { q: `${p1}'s father is the only son of ${p2}'s father. How is ${p2} related to ${p1}?`, ans: 'Father', wrong: ['Grandfather', 'Uncle', 'Brother'],
+            why: `${p2} is a son of his father, and that father has only one son, so the only son is ${p2} himself. So ${p2} is ${p1}'s father.` }; },
+        () => { const p1 = f[0], p2 = m[0], p3 = any.find((x) => x !== p1 && x !== p2);
+          return { q: `${p1} is the sister of ${p2}. ${p2} is the father of ${p3}. How is ${p1} related to ${p3}?`, ans: 'Aunt', wrong: ['Mother', 'Grandmother', 'Cousin'],
+            why: `${p1} is the sister of ${p3}'s father, so she is ${p3}'s aunt (father's sister).` }; },
+      ];
+      const it = pick(bank)();
+      return { topic: 'Blood relations', q: it.q, ans: it.ans, opts: shuffle([it.ans, ...it.wrong]), why: it.why };
+    },
+    syllogism() {
+      const O = ['Only I follows', 'Only II follows', 'Both follow', 'Neither follows'];
+      const bank = [
+        { s: 'All pens are tools. All tools are useful.', c: ['All pens are useful.', 'All useful things are pens.'], ans: 0,
+          why: 'All A are B and all B are C give all A are C, so I follows. It cannot be reversed, so II does not.' },
+        { s: 'Some books are red. All red things are cheap.', c: ['Some books are cheap.', 'All books are cheap.'], ans: 0,
+          why: 'The red books are cheap, so some books are cheap (I). Nothing is said about the other books, so II does not follow.' },
+        { s: 'All roses are flowers. Some flowers are red.', c: ['Some roses are red.', 'Some flowers are roses.'], ans: 1,
+          why: 'The red flowers may not include any roses, so I does not follow. All roses are flowers, so some flowers are roses (II).' },
+        { s: 'No cat is a dog. All dogs are pets.', c: ['Some pets are not cats.', 'No pet is a cat.'], ans: 0,
+          why: 'The pets that are dogs are not cats, so I follows. Other pets could be cats, so II does not.' },
+        { s: 'Some cups are plates. Some plates are spoons.', c: ['Some cups are spoons.', 'No cup is a spoon.'], ans: 3,
+          why: 'Two "some" statements give no definite link between cups and spoons, so neither I nor II follows.' },
+        { s: 'All bikes are cars. No car is a bus.', c: ['No bike is a bus.', 'Some cars are bikes.'], ans: 2,
+          why: 'Bikes sit inside cars and no car is a bus, so no bike is a bus (I). All bikes are cars, so some cars are bikes (II).' },
+      ];
+      const it = pick(bank);
+      return { topic: 'Syllogisms', q: `${it.s} Conclusions: I. ${it.c[0]} II. ${it.c[1]}`, ans: O[it.ans], opts: O.slice(), why: it.why };
+    },
+    seating() {
+      // Five people in a row facing north. The clue pattern always has one answer:
+      // P1 at the left end, P2, P3 in the middle, P4 immediately right of P3, P5 at the right end.
+      const n = shuffle(NAMES).slice(0, 5);
+      const row = n; // index 0 = left end
+      const clues = `${row[2]} sits in the middle. ${row[3]} sits immediately to the right of ${row[2]}. ${row[0]} sits at an end but not next to ${row[3]}. ${row[1]} does not sit at an end.`;
+      const asks = [
+        { q: 'Who sits at the right end?', ans: row[4] },
+        { q: `Who sits between ${row[0]} and ${row[2]}?`, ans: row[1] },
+        { q: 'Who is second from the right end?', ans: row[3] },
+        { q: `Who sits immediately to the left of ${row[2]}?`, ans: row[1] },
+      ];
+      const a = pick(asks);
+      return { topic: 'Seating arrangement', q: `${n.slice().sort().join(', ')} sit in a row facing north. ${clues} ${a.q}`, ans: a.ans,
+        opts: uniq4(a.ans, row.filter((x) => x !== a.ans && !a.q.includes(x)).concat(row.filter((x) => x !== a.ans))),
+        why: `${row[2]} is in seat 3 and ${row[3]} in seat 4. ${row[0]} cannot take seat 5 next to ${row[3]}, so takes seat 1. ${row[1]} is not at an end, so takes seat 2, leaving seat 5 for ${row[4]}. Order from left: ${row.join(', ')}.` };
+    },
+  };
+
+  return { gens, extra, shuffle };
 }
