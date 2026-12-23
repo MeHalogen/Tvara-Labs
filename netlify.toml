@@ -4,10 +4,11 @@
 [context.production]
   branch = "main"
 
+# Netlify already serves HTML/JS/CSS with "public, max-age=0, must-revalidate" by default.
+# Only images get a longer cache. Headers live here only (the old _headers file was removed).
 [[headers]]
   for = "/*"
   [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
     X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
 
