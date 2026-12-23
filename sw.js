@@ -1,6 +1,6 @@
 /* Tvara service worker (simple offline support) */
 
-const CACHE_VERSION = 'tvara-v1';
+const CACHE_VERSION = 'tvara-v2';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Keep this list small + high value (shell + shared assets)
@@ -21,6 +21,7 @@ const PRECACHE_URLS = [
   '/assets/android-chrome-192x192.png',
   '/assets/android-chrome-512x512.png',
   '/assets/site.webmanifest',
+  '/assets/logo-256.webp',
   '/legal/privacy.html',
   '/legal/terms.html',
   '/legal/cookies.html',

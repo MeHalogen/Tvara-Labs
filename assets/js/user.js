@@ -211,7 +211,7 @@ export function updateAfterSession(correct, total) {
   return { user, isNewBest };
 }
 
-/* ── Simulated leaderboard (injects real user) ── */
+/* ── Sample benchmark scores (not real players; shown as "Sample scores to beat") ── */
 const PEERS = [
   { name: 'NeonFalcon88',  score: 5 },
   { name: 'BrainSpark77',  score: 4 },

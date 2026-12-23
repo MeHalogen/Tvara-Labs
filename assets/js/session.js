@@ -357,7 +357,7 @@ function renderLeaderboard(user) {
 
   const header = document.createElement('div');
   header.className = 'so-lb-header';
-  header.textContent = 'Today\'s Leaderboard';
+  header.textContent = 'Sample scores to beat';
   el.appendChild(header);
 
   board.forEach((entry, i) => {
