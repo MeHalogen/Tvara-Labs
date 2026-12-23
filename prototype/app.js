@@ -517,7 +517,7 @@ function finishDaily() {
   render();
 }
 function shareText(res, num) {
-  const sq = res.marks.map((m) => (m ? '🟨' : '⬛')).join('');
+  const sq = res.marks.map((m) => (m ? '🟩' : '⬜')).join('');
   return `Daily Tvara #${num} ⚡ ${res.score}/10 in ${res.secs}s\n${sq}\nStreak ${streak().cur} 🔥\ntvaralabs.in/daily`;
 }
 function dailyResult(res) {
