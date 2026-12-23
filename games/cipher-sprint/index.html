@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#0a0d1a"/>
+  <title>Cipher Sprint: Daily Coding-Decoding Puzzle | Tvara</title>
+  <meta name="description" content="Free daily coding-decoding practice for SSC, bank and placement reasoning. Crack six letter codes, reveal the secret word and learn each rule with a worked explanation."/>
+  <link rel="canonical" href="https://tvaralabs.in/games/cipher-sprint/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Tvara"/>
+  <meta property="og:title" content="Cipher Sprint: Daily Coding-Decoding Puzzle"/>
+  <meta property="og:description" content="Free daily coding-decoding practice for SSC, bank and placement reasoning. Crack six letter codes, reveal the secret word and learn each rule with a worked explanation."/>
+  <meta property="og:url" content="https://tvaralabs.in/games/cipher-sprint/"/>
+  <meta property="og:image" content="https://tvaralabs.in/assets/android-chrome-512x512.png"/>
+  <meta name="twitter:card" content="summary"/>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZN4RX93M39"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZN4RX93M39');
+  </script>
+  <!-- Favicons & PWA -->
+  <link rel="icon" type="image/x-icon" href="../../assets/favicon.ico"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png"/>
+  <link rel="manifest" href="../../assets/site.webmanifest"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../assets/css/base.css"/>
+  <link rel="stylesheet" href="../../assets/css/nav.css"/>
+  <link rel="stylesheet" href="../../assets/games/game-shell.css"/>
+  <link rel="stylesheet" href="../../assets/css/drill-kit.css"/>
+  <link rel="stylesheet" href="../../assets/css/puzzle.css"/>
+  <link rel="stylesheet" href="../../assets/games/cipher-sprint.css"/>
+  <script>try{var s=JSON.parse(localStorage.getItem("tvara_settings")||"{}");if(s.theme)document.documentElement.dataset.theme=s.theme;}catch(_){}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Game", "name": "Cipher Sprint", "url": "https://tvaralabs.in/games/cipher-sprint/", "description": "Free daily coding-decoding practice for SSC, bank and placement reasoning. Crack six letter codes, reveal the secret word and learn each rule with a worked explanation.", "isAccessibleForFree": true, "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Tvara", "url": "https://tvaralabs.in/"}}</script>
+</head>
+<body>
+<div id="app">
+  <nav class="tf-nav">
+    <div class="tf-nav-inner">
+      <a class="nav-brand" href="/">
+        <div class="nav-logo">
+          <img src="../../assets/logo-256.webp" width="256" height="171" alt="Tvara logo" class="nav-logo-img"/>
+        </div>
+        <span class="nav-name">Tvara</span>
+      </a>
+      <div class="nav-breadcrumb">
+        <span class="nav-breadcrumb-sep">/</span>
+        <span class="nav-breadcrumb-page">Cipher Sprint</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="card-wrap pz-wrap">
+    <div class="card pz-card">
+
+      <!-- INTRO -->
+      <div id="pz-intro" class="screen active">
+        <div class="pz-kicker">Daily code puzzle <span id="pz-num"></span></div>
+        <h1 class="pz-title">Cipher Sprint</h1>
+        <p class="pz-sub">Crack six letter codes, each harder than the last. Every code you crack reveals one letter of today's secret word.</p>
+        <div class="cs-preview" aria-hidden="true"><span>C</span><span>A</span><span>T</span><b>→</b><span class="c">D</span><span class="c">B</span><span class="c">U</span></div>
+        <button class="cta-btn" id="pz-daily-btn">Crack today's code</button>
+        <div class="dk-start-hint">Or press Enter to start</div>
+        <div class="pz-streak" id="pz-streak"></div>
+        <div class="pz-practice">
+          <div class="pz-practice-label">Practice: eight codes at your level</div>
+          <div class="gs-pill-group pz-levels" id="pz-level">
+            <button class="gs-pill" data-value="1">Easy</button>
+            <button class="gs-pill active" data-value="2">Medium</button>
+            <button class="gs-pill" data-value="3">Hard</button>
+          </div>
+          <button class="ghost-btn" id="pz-practice-btn">Start practice</button>
+        </div>
+        <div class="pz-howto">
+          <p><strong>How to play.</strong> Work out the rule from the example, then pick the right code. Letter shifts, mirror letters, reversed words and number codes all appear.</p>
+          <p><strong>Why it helps.</strong> Coding-decoding questions appear in almost every SSC, bank and campus placement reasoning paper.</p>
+        </div>
+      </div>
+
+      <!-- PLAY -->
+      <div id="pz-play" class="screen">
+        <div class="pz-bar">
+          <span class="pz-mode" id="pz-mode">Daily</span>
+          <span class="pz-clock" id="pz-clock">0:00</span>
+          <span class="cs-progress" id="cs-progress">1 / 6</span>
+        </div>
+        <div class="cs-secret" id="cs-secret" aria-label="Secret word"></div>
+        <div class="cs-alpha" id="cs-alpha" aria-hidden="true"></div>
+        <div class="cs-prompt" id="cs-prompt"></div>
+        <div class="cs-options" id="cs-options"></div>
+        <div class="cs-feedback" id="cs-feedback" hidden>
+          <ol class="pz-steps" id="cs-why"></ol>
+          <button class="cta-btn" id="cs-next">Next code →</button>
+        </div>
+      </div>
+
+      <!-- RESULT -->
+      <div id="pz-result" class="screen">
+        <div class="pz-result-emoji" id="pz-r-emoji">🔐</div>
+        <div class="pz-result-title" id="pz-r-title">Code cracked!</div>
+        <div class="pz-result-sub" id="pz-r-sub"></div>
+        <div class="cs-secret cs-final" id="cs-final"></div>
+        <div class="pz-share-row" id="pz-share-row">
+          <button class="share-btn" id="pz-share">🔗 Share result</button>
+          <a class="ghost-btn pz-wa" id="pz-wa" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <button class="cta-btn" id="pz-again">Practice eight more</button>
+        <button class="ghost-btn" id="pz-home">← Back to Tvara</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="../../assets/js/common.js"></script>
+<script type="module" src="../../assets/games/cipher-sprint.js"></script>
+</body>
+</html>
