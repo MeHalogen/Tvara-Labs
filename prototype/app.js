@@ -469,7 +469,7 @@ function startDaily() {
 function dailyPlay() {
   const q = D.puzzle[D.idx];
   const segs = D.puzzle.map((_, i) => `<i class="${i < D.idx ? (D.marks[i] ? 'ok' : 'no') : i === D.idx ? 'cur' : ''}"></i>`).join('');
-  return `<div class="play">
+  return `<div class="play full">
     <div class="play-top"><button class="iconbtn" data-act="quitDaily" aria-label="Stop">${I('x')}</button><div class="segs" aria-label="Question ${D.idx + 1} of 10">${segs}</div><span class="d" style="width:44px;text-align:right">${D.idx + 1}/10</span></div>
     <div class="clock" id="clock"><span class="d t" id="clock-t">${DAILY_SECS}</span><div class="track"><i id="clock-bar"></i></div></div>
     <div class="qbox"><span class="lbl">${esc(TOPICS[q.t].n)}</span><div class="d q">${esc(q.q)}</div></div>
@@ -529,7 +529,7 @@ function dailyResult(res) {
   return `<div class="result fade">
     <div class="play-top"><a class="iconbtn" href="#today" aria-label="Back">${I('back')}</a><b style="flex:1">Daily Tvara #${num}</b><button class="btn line sm" data-act="replayDaily">Replay (prototype)</button></div>
     <figure class="share-card pop" style="margin:0" aria-label="Result card">
-      <div class="head"><span class="row" style="gap:8px"><img src="logo.webp" width="44" height="30" alt=""/><span class="d" style="font-size:20px">Tvara</span></span><span>#${num} · ${new Date(today + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' })}</span></div>
+      <div class="head"><span class="row" style="gap:8px"><img src="logo.webp" width="48" height="29" alt=""/><span class="d" style="font-size:20px">Tvara</span></span><span>#${num} · ${new Date(today + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' })}</span></div>
       <div class="score"><div class="d big">${res.score}/10</div><div class="d h2">in ${res.secs} seconds</div></div>
       <div class="sq">${res.marks.map((m) => `<i class="${m ? 'ok' : ''}"></i>`).join('')}</div>
       <div class="foot"><span>${esc(p.name)} · ${st.cur}-day streak</span><span>tvaralabs.in/daily</span></div>
@@ -579,7 +579,7 @@ function nextDrillQ() {
 }
 function drillPlay() {
   const lvl = P.i < 3 ? 'Warm-up' : P.i < 7 ? 'Medium' : 'Hard';
-  return `<div class="play">
+  return `<div class="play full">
     <div class="play-top"><button class="iconbtn" data-act="quitDrill" aria-label="Stop">${I('x')}</button><div class="segs">${Array.from({ length: P.rounds }, (_, k) => `<i class="${k < P.i ? (P.att[k] && P.att[k].ok ? 'ok' : 'no') : k === P.i ? 'cur' : ''}"></i>`).join('')}</div><span class="d" style="min-width:44px;text-align:right">${P.score}</span></div>
     <div class="clock" id="clock"><span class="d t" id="clock-t">${P.lim}</span><div class="track"><i id="clock-bar"></i></div></div>
     <div class="row between"><span class="tag">${lvl}</span>${P.combo >= 2 ? `<span class="combo pop">${I('bolt', 18)} ×${P.combo} combo</span>` : '<span></span>'}</div>
@@ -888,7 +888,7 @@ function viewBrand() {
   const sw = [['Volt', '#FFB320', 'The one accent. From the logo. Actions, progress, wins.'], ['Flare', '#FF6A1F', 'Streak flame only.'], ['Ink', '#0A0B0F', 'Night ground and type.'], ['Paper', '#F4F2EC', 'Day ground. Warm, easy on long sessions.'], ['Right', '#3DDC97', 'Correct answers.'], ['Miss', '#FF6B7A', 'Wrong answers and the last 10 seconds.']];
   return `<div class="fade">
     <a class="tiny" href="#today" style="text-decoration:none">← Back to the app</a>
-    <div class="row wrap" style="gap:16px;margin:16px 0 8px"><img src="logo.webp" width="96" height="64" alt="Tvara lightning mark"/><div><h1 class="d h1">The daily speed gym for aptitude</h1><p class="lead"><span class="dev">त्वरा</span> means speed. Everything here is built to make you feel it.</p></div></div>
+    <div class="row wrap" style="gap:16px;margin:16px 0 8px"><img src="logo.webp" width="120" height="72" alt="Tvara lightning mark"/><div><h1 class="d h1">The daily speed gym for aptitude</h1><p class="lead"><span class="dev">त्वरा</span> means speed. Everything here is built to make you feel it.</p></div></div>
 
     <section class="card sec">
       <h2 class="d h3">What changed, and why</h2>

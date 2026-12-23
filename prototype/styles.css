@@ -68,7 +68,7 @@ svg{display:block}
 main{flex:1;padding:16px 16px 104px;max-width:1180px;margin:0 auto;width:100%}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none}
-.brand img{width:54px;height:36px;object-fit:contain}
+.brand img{width:54px;height:33px}
 .brand span{font-size:22px}
 .top .sp{flex:1}
 .chip-streak{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;background:var(--volt-soft);color:var(--volt-t);font-weight:800;font-style:italic;text-decoration:none}
@@ -180,7 +180,8 @@ main{flex:1;padding:16px 16px 104px;max-width:1180px;margin:0 auto;width:100%}
 
 /* ── Play (daily + drill) ── */
 body.focus .tabbar,body.focus .rail,body.focus .top{display:none}
-.play{max-width:640px;margin:0 auto;min-height:calc(100dvh - 40px);display:flex;flex-direction:column;gap:16px;padding-top:6px}
+.play{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px;padding-top:6px}
+.play.full{min-height:calc(100dvh - 40px)}
 .play-top{display:flex;align-items:center;gap:12px}
 .iconbtn{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;display:grid;place-items:center;cursor:pointer;text-decoration:none}
 .segs{flex:1;display:grid;grid-auto-flow:column;gap:4px}
@@ -211,7 +212,7 @@ body.focus .tabbar,body.focus .rail,body.focus .top{display:none}
 .share-card{position:relative;overflow:hidden;border-radius:24px;padding:24px;background:var(--deep);color:var(--deep-ink);aspect-ratio:4/4.4;display:flex;flex-direction:column;isolation:isolate}
 .share-card::after{content:"";position:absolute;inset:auto -30% -25% 35%;height:70%;z-index:-1;background:repeating-linear-gradient(to bottom,var(--volt) 0 5px,transparent 5px 16px);transform:skewX(-24deg);opacity:.85;-webkit-mask:linear-gradient(to top,#000,transparent);mask:linear-gradient(to top,#000,transparent)}
 .share-card .head{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
-.share-card .head img{width:44px;height:30px}
+.share-card .head img{width:48px;height:29px}
 .share-card .score{margin-top:auto}
 .share-card .score .big{color:var(--volt)}
 .share-card .sq{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:14px 0 10px}
