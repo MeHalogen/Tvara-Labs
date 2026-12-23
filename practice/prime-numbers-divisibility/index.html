@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#0a0d1a"/>
+  <title>Prime Numbers and Divisibility Rules: Quick Tests and Free Practice | Tvara</title>
+  <meta name="description" content="How to check if a number is prime fast, plus divisibility rules for 3, 4, 8, 9, 11 and 7, with worked examples and a free timed practice set."/>
+  <link rel="canonical" href="https://tvaralabs.in/practice/prime-numbers-divisibility/"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Tvara"/>
+  <meta property="og:title" content="Prime Numbers and Divisibility Rules: Quick Tests and Free Practice"/>
+  <meta property="og:description" content="How to check if a number is prime fast, plus divisibility rules for 3, 4, 8, 9, 11 and 7, with worked examples and a free timed practice set."/>
+  <meta property="og:url" content="https://tvaralabs.in/practice/prime-numbers-divisibility/"/>
+  <meta property="og:image" content="https://tvaralabs.in/assets/android-chrome-512x512.png"/>
+  <meta name="twitter:card" content="summary"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Prime Numbers and Divisibility Rules: Quick Tests and Free Practice", "description": "How to check if a number is prime fast, plus divisibility rules for 3, 4, 8, 9, 11 and 7, with worked examples and a free timed practice set.", "author": {"@type": "Organization", "name": "Tvara Labs"}, "publisher": {"@type": "Organization", "name": "Tvara Labs"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "mainEntityOfPage": "https://tvaralabs.in/practice/prime-numbers-divisibility/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I check if a number is prime quickly?", "acceptedAnswer": {"@type": "Answer", "text": "Find its square root and test only the primes up to that value. For numbers below 100, testing 2, 3, 5 and 7 is enough."}}, {"@type": "Question", "name": "Is 1 a prime number?", "acceptedAnswer": {"@type": "Answer", "text": "No. A prime has exactly two divisors, 1 and itself. 1 has only one."}}, {"@type": "Question", "name": "What is the divisibility rule for 11?", "acceptedAnswer": {"@type": "Answer", "text": "Take the alternating sum of the digits from the left. If it is 0 or divisible by 11, so is the number."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tvara", "item": "https://tvaralabs.in/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tvaralabs.in/practice/"}, {"@type": "ListItem", "position": 3, "name": "Prime numbers and divisibility", "item": "https://tvaralabs.in/practice/prime-numbers-divisibility/"}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZN4RX93M39"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZN4RX93M39');
+  </script>
+  <link rel="icon" type="image/x-icon" href="../../assets/favicon.ico"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png"/>
+  <link rel="manifest" href="../../assets/site.webmanifest"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../assets/css/base.css"/>
+  <link rel="stylesheet" href="../../assets/css/nav.css"/>
+  <link rel="stylesheet" href="../../assets/css/legal.css"/>
+  <link rel="stylesheet" href="../../assets/css/guide.css"/>
+  <script>try{var s=JSON.parse(localStorage.getItem("tvara_settings")||"{}");if(s.theme)document.documentElement.dataset.theme=s.theme;}catch(_){}</script>
+</head>
+<body>
+  <nav class="tf-nav">
+    <div class="tf-nav-inner">
+      <a class="nav-brand" href="/">
+        <div class="nav-logo">
+          <img src="../../assets/logo-256.webp" width="256" height="171" alt="Tvara logo" class="nav-logo-img"/>
+        </div>
+        <span class="nav-name">Tvara</span>
+      </a>
+      <div class="nav-breadcrumb">
+        <span class="nav-breadcrumb-sep">/</span>
+        <a class="nav-breadcrumb-page" href="/practice/">Guides</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="tf-doc tg">
+    <p class="tg-kicker">Aptitude guide</p>
+    <h1>Prime numbers and divisibility</h1>
+    <p class="tf-doc-sub">Shortcuts, worked examples and a free timed practice set.</p>
+    <p>Divisibility rules let you factor numbers, simplify fractions and spot primes without long division. They show up directly in number system questions and quietly inside simplification and series questions.</p>
+    <p>Numbers like 91, 119 and 143 look prime but are not. Knowing how to test them quickly avoids an easy trap.</p>
+
+    <h2>Key rules and shortcuts</h2>
+    <ul class="tg-ideas">
+      <li><strong>Testing a prime:</strong> only check divisibility by primes up to the square root of the number.</li>
+      <li><strong>There are 25 primes below 100.</strong> Learning them saves time.</li>
+      <li><strong>By 3 or 9:</strong> the sum of the digits is divisible by 3 or 9.</li>
+      <li><strong>By 4 or 8:</strong> the last two digits are divisible by 4, or the last three by 8.</li>
+      <li><strong>By 11:</strong> the alternating sum of the digits (first − second + third …) is 0 or a multiple of 11.</li>
+    </ul>
+
+    <h2>Worked examples</h2>
+    <ol class="tg-examples">
+      <li><p class="tg-q">Is 91 prime?</p><p class="tg-a">No. 91 = <strong>7 × 13</strong>.</p></li>
+      <li><p class="tg-q">Is 97 prime?</p><p class="tg-a">√97 is just under 10, so test 2, 3, 5 and 7. None divides 97, so it is <strong>prime</strong>.</p></li>
+      <li><p class="tg-q">Is 3,456 divisible by 9?</p><p class="tg-a">3 + 4 + 5 + 6 = 18, which is divisible by 9, so <strong>yes</strong> (3,456 = 9 × 384).</p></li>
+      <li><p class="tg-q">Is 2,728 divisible by 11?</p><p class="tg-a">2 − 7 + 2 − 8 = −11, a multiple of 11, so <strong>yes</strong> (2,728 = 11 × 248).</p></li>
+      <li><p class="tg-q">Is 1,001 divisible by 7?</p><p class="tg-a"><strong>Yes.</strong> 1,001 = 7 × 11 × 13, a product worth remembering.</p></li>
+    </ol>
+
+    <h2 id="practice">Practise now</h2>
+    <p>Five fresh questions every time. Tap an answer to see the quick method.</p>
+    <div class="tp-practice" id="tp-prime-numbers-divisibility" data-gen="prime" data-count="5"></div>
+    <p class="tg-more">Want it under time pressure? Play <a href="/games/prime-sprint/">Prime Sprint</a>.</p>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li>Calling numbers like 51, 57, 91 or 119 prime because they are odd and do not end in 5.</li>
+      <li>Testing divisors beyond the square root, which wastes time.</li>
+      <li>Calling 1 a prime number. It is neither prime nor composite.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <details class="tg-faq"><summary>How do I check if a number is prime quickly?</summary><p>Find its square root and test only the primes up to that value. For numbers below 100, testing 2, 3, 5 and 7 is enough.</p></details>
+    <details class="tg-faq"><summary>Is 1 a prime number?</summary><p>No. A prime has exactly two divisors, 1 and itself. 1 has only one.</p></details>
+    <details class="tg-faq"><summary>What is the divisibility rule for 11?</summary><p>Take the alternating sum of the digits from the left. If it is 0 or divisible by 11, so is the number.</p></details>
+    <a class="tg-daily" href="/daily/">
+      <strong>⚡ Daily Tvara</strong>
+      <span>One shared 90-second challenge every day. Keep your streak going.</span>
+    </a>
+
+    <h2>More guides</h2>
+    <ul class="tg-links">
+      <li><a href="/practice/percentages/">Percentages</a></li>
+      <li><a href="/practice/profit-loss-discount/">Profit, loss and discount</a></li>
+      <li><a href="/practice/number-series/">Number series</a></li>
+      <li><a href="/practice/ratio-proportion/">Ratio and proportion</a></li>
+      <li><a href="/practice/averages/">Averages</a></li>
+      <li><a href="/practice/speed-time-distance/">Speed, time and distance</a></li>
+      <li><a href="/practice/squares-and-square-roots/">Squares and square roots</a></li>
+      <li><a href="/practice/multiplication-tricks/">Mental multiplication tricks</a></li>
+      <li><a href="/practice/odd-one-out/">Odd one out (classification)</a></li>
+    </ul>
+  </main>
+<script type="module" src="../../assets/js/common.js"></script>
+<script type="module" src="../../assets/js/practice.js"></script>
+</body>
+</html>

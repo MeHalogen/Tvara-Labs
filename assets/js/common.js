@@ -17,6 +17,9 @@ function ensureFooter() {
         <span class="tf-footer-mini">Train speed. Track progress.</span>
       </div>
       <div class="tf-footer-links">
+        <a href="/daily/">Daily Tvara</a>
+        <a href="/practice/">Guides</a>
+        <a href="/about/">About</a>
         <a href="/profile/">Profile</a>
         <a href="/legal/privacy.html">Privacy</a>
         <a href="/legal/terms.html">Terms</a>
