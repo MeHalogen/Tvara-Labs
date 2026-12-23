@@ -1,6 +1,6 @@
 /* Tvara service worker (simple offline support) */
 
-const CACHE_VERSION = 'tvara-v3';
+const CACHE_VERSION = 'tvara-v4';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Keep this list small + high value (shell + shared assets)
