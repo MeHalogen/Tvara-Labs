@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#0a0d1a"/>
+  <title>Seat Logic: Daily Seating Arrangement Puzzle | Tvara</title>
+  <meta name="description" content="A free daily seating arrangement puzzle for bank PO, SSC, CAT and placement reasoning. Place five people using a few clues, then see the step-by-step solution."/>
+  <link rel="canonical" href="https://tvaralabs.in/games/seat-logic/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Tvara"/>
+  <meta property="og:title" content="Seat Logic: Daily Seating Arrangement Puzzle"/>
+  <meta property="og:description" content="A free daily seating arrangement puzzle for bank PO, SSC, CAT and placement reasoning. Place five people using a few clues, then see the step-by-step solution."/>
+  <meta property="og:url" content="https://tvaralabs.in/games/seat-logic/"/>
+  <meta property="og:image" content="https://tvaralabs.in/assets/android-chrome-512x512.png"/>
+  <meta name="twitter:card" content="summary"/>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZN4RX93M39"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZN4RX93M39');
+  </script>
+  <!-- Favicons & PWA -->
+  <link rel="icon" type="image/x-icon" href="../../assets/favicon.ico"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png"/>
+  <link rel="manifest" href="../../assets/site.webmanifest"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../assets/css/base.css"/>
+  <link rel="stylesheet" href="../../assets/css/nav.css"/>
+  <link rel="stylesheet" href="../../assets/games/game-shell.css"/>
+  <link rel="stylesheet" href="../../assets/css/drill-kit.css"/>
+  <link rel="stylesheet" href="../../assets/css/puzzle.css"/>
+  <link rel="stylesheet" href="../../assets/games/seat-logic.css"/>
+  <script>try{var s=JSON.parse(localStorage.getItem("tvara_settings")||"{}");if(s.theme)document.documentElement.dataset.theme=s.theme;}catch(_){}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Game", "name": "Seat Logic", "url": "https://tvaralabs.in/games/seat-logic/", "description": "A free daily seating arrangement puzzle for bank PO, SSC, CAT and placement reasoning. Place five people using a few clues, then see the step-by-step solution.", "isAccessibleForFree": true, "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Tvara", "url": "https://tvaralabs.in/"}}</script>
+</head>
+<body>
+<div id="app">
+  <nav class="tf-nav">
+    <div class="tf-nav-inner">
+      <a class="nav-brand" href="/">
+        <div class="nav-logo">
+          <img src="../../assets/logo-256.webp" width="256" height="171" alt="Tvara logo" class="nav-logo-img"/>
+        </div>
+        <span class="nav-name">Tvara</span>
+      </a>
+      <div class="nav-breadcrumb">
+        <span class="nav-breadcrumb-sep">/</span>
+        <span class="nav-breadcrumb-page">Seat Logic</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="card-wrap pz-wrap">
+    <div class="card pz-card">
+
+      <!-- INTRO -->
+      <div id="pz-intro" class="screen active">
+        <div class="pz-kicker">Daily logic puzzle <span id="pz-num"></span></div>
+        <h1 class="pz-title">Seat Logic</h1>
+        <p class="pz-sub">Five friends, five seats, a handful of clues. Put everyone in the right seat.</p>
+        <button class="cta-btn" id="pz-daily-btn">Play today's puzzle</button>
+        <div class="dk-start-hint">Or press Enter to start</div>
+        <div class="pz-streak" id="pz-streak"></div>
+
+        <div class="pz-practice">
+          <div class="pz-practice-label">Practice puzzles, as many as you like</div>
+          <div class="gs-pill-group pz-levels" id="pz-level">
+            <button class="gs-pill" data-value="4">Easy · 4 seats</button>
+            <button class="gs-pill active" data-value="5">Medium · 5</button>
+            <button class="gs-pill" data-value="6">Hard · 6</button>
+          </div>
+          <button class="ghost-btn" id="pz-practice-btn">New practice puzzle</button>
+        </div>
+
+        <div class="pz-howto">
+          <p><strong>How to play.</strong> Tap a name, then tap a seat. Tap a seated name to move it. Each clue turns green when your seating keeps it and red when it breaks it.</p>
+          <p><strong>Why it helps.</strong> Seating arrangement puzzles are a big part of the reasoning section in bank PO, SSC, CAT and campus placement tests.</p>
+        </div>
+      </div>
+
+      <!-- PLAY -->
+      <div id="pz-play" class="screen">
+        <div class="pz-bar">
+          <span class="pz-mode" id="pz-mode">Daily</span>
+          <span class="pz-clock" id="pz-clock">0:00</span>
+          <span class="pz-miss" id="pz-miss">0 mistakes</span>
+        </div>
+        <div class="sl-note">Seats run 1 to <span id="sl-n">5</span> from left to right as you look at them. "Left" means a lower seat number.</div>
+        <div class="sl-seats" id="sl-seats" role="list" aria-label="Seats"></div>
+        <div class="sl-tray" id="sl-tray" aria-label="People to seat"></div>
+        <ol class="sl-clues" id="sl-clues"></ol>
+        <div class="pz-feedback" id="sl-feedback" aria-live="polite"></div>
+        <div class="pz-actions">
+          <button class="ghost-btn" id="sl-hint">💡 Hint</button>
+          <button class="ghost-btn" id="sl-clear">Clear seats</button>
+        </div>
+      </div>
+
+      <!-- RESULT -->
+      <div id="pz-result" class="screen">
+        <div class="pz-result-emoji" id="pz-r-emoji">🧩</div>
+        <div class="pz-result-title" id="pz-r-title">Solved!</div>
+        <div class="pz-result-sub" id="pz-r-sub"></div>
+        <div class="sl-seats sl-final" id="sl-final"></div>
+        <div class="dk-section-title">How to solve it, step by step</div>
+        <ol class="pz-steps" id="pz-steps"></ol>
+        <div class="pz-share-row" id="pz-share-row">
+          <button class="share-btn" id="pz-share">🔗 Share result</button>
+          <a class="ghost-btn pz-wa" id="pz-wa" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <button class="cta-btn" id="pz-again">Next practice puzzle</button>
+        <button class="ghost-btn" id="pz-home">← Back to Tvara</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="../../assets/js/common.js"></script>
+<script type="module" src="../../assets/games/seat-logic.js"></script>
+</body>
+</html>

@@ -23,6 +23,9 @@ export const DRILLS = {
   'memory-grid':   { name: 'Memory Grid',   topic: 'memory',        blurb: 'Visual memory' },
   'reflex-rush':   { name: 'Reflex Rush',   topic: 'reaction',      blurb: 'Reaction speed' },
   'word-scramble': { name: 'Word Scramble', topic: 'vocabulary',    blurb: 'Anagrams and vocabulary' },
+  'seat-logic':    { name: 'Seat Logic',    topic: 'seating-arrangement', blurb: 'Daily seating puzzle' },
+  'symbol-algebra':{ name: 'Symbol Algebra',topic: 'equations',     blurb: 'Daily emoji equations' },
+  'cipher-sprint': { name: 'Cipher Sprint', topic: 'coding-decoding', blurb: 'Crack the letter code' },
 };
 
 // Which drill to suggest next (keeps practice moving across exam topics)
@@ -34,7 +37,10 @@ const NEXT = {
   'logic-lock':    'pattern-pulse',
   'memory-grid':   'logic-lock',
   'reflex-rush':   'speed-math',
-  'word-scramble': 'logic-lock',
+  'word-scramble': 'cipher-sprint',
+  'seat-logic':    'symbol-algebra',
+  'symbol-algebra':'cipher-sprint',
+  'cipher-sprint': 'seat-logic',
 };
 
 /* ── Audio unlock ──
