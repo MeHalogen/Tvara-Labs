@@ -41,3 +41,4 @@
 .tp-score { font-weight: 800; color: #fcd34d; }
 .tp-again { padding: 10px 16px; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--indigo), #8b5cf6); border: none; border-radius: var(--r-md); cursor: pointer; }
 @media (max-width: 520px) { .tp-opts { grid-template-columns: 1fr 1fr; } .tg-links { columns: 1; } }
+.tf-doc p + p { margin-top: 12px; }
