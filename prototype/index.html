@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Tvara redesign prototype</title>
+<meta name="claude:search" content="A clickable prototype of a redesigned Tvara, a free daily aptitude practice app for exam aspirants. You can play the daily 90-second challenge, try a timed number series drill, read a topic guide, and see a detailed progress dashboard with accuracy, speed, weak spots and exam readiness. Dark and light themes with an amber lightning accent, bold italic sporty type."/>
+<meta name="theme-color" content="#0A0B0F"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@700&amp;text=%E0%A4%A4%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A4%BE&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<div class="proto" role="note"><span><b>Prototype</b> of the new Tvara. Charts use sample practice history, and your own plays here are added on top.</span><a href="#brand">See the brand system</a></div>
+<div class="app">
+  <nav class="rail" aria-label="Main">
+    <a class="brand" href="#today"><img src="logo.webp" width="40" height="27" alt=""/><span class="d">Tvara</span></a>
+    <div id="rail-links"></div>
+    <div class="foot">Free · no login · <span class="dev">त्वरा</span> means speed</div>
+  </nav>
+  <main id="main">
+    <header class="top">
+      <a class="brand" href="#today" aria-label="Tvara home"><img src="logo.webp" width="40" height="27" alt=""/><span class="d">Tvara</span></a>
+      <span class="sp"></span>
+      <a class="chip-streak" href="#you" id="top-streak" aria-label="Streak"></a>
+      <a class="avatar" href="#you" id="top-avatar" aria-label="Your profile"></a>
+    </header>
+    <div id="view" aria-live="polite"></div>
+  </main>
+</div>
+<nav class="tabbar" aria-label="Main" id="tabbar"></nav>
+<div class="toast" id="toast" role="status"></div>
+<div id="sheet-root"></div>
+<script src="app.js"></script>
+</body>
+</html>
