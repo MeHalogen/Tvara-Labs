@@ -311,9 +311,8 @@ function showResult() {
   // Persist + get updated user data
   const { user, isNewBest } = updateAfterSession(correct, total);
 
-  // Percentile copy (deterministic from score)
-  const percentiles = ['', 'Top 85%', 'Top 72%', 'Top 54%', 'Top 31%', 'Top 12%'];
-  const pctText = percentiles[correct] || '';
+  // Honest personal comparison (no made-up rankings against other players)
+  const pctText = isNewBest ? 'New personal best' : `Your best: ${user.bestScore} / ${total}`;
 
   // Emoji + title
   let emoji = '⚡', title = '';

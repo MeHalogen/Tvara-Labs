@@ -95,7 +95,7 @@ function initHeroQuiz() {
       // Feedback
       feedback.className = 'hq-feedback ' + (isCorrect ? 'fb-correct' : 'fb-wrong');
       feedback.textContent = isCorrect
-        ? "✓ You're faster than 68% of people."
+        ? "✓ Correct. They are perfect squares: 4², 5², 6², then 7²."
         : '✗ Close. The answer is 49 — perfect squares.';
       requestAnimationFrame(() => {
         requestAnimationFrame(() => feedback.classList.add('show'));
