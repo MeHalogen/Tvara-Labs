@@ -842,7 +842,7 @@ function viewYou() {
     const c = i > 0 ? 0 : counts[istDate(i)] || 0, l = c === 0 ? '' : c < 12 ? 'l1' : c < 25 ? 'l2' : 'l3';
     heat += `<i class="${l}"${i > 0 ? ' style="opacity:.3"' : ''} title="${istDate(i)}: ${c} answers"></i>`;
   }
-  const theme = store.get('theme', 'system'), calm = store.get('calm', false);
+  const theme = store.get('theme', 'light'), calm = store.get('calm', false);
   const bests = [['Pattern Pulse', store.get('pulseBest', 0) || 214], ['Daily Tvara', '9/10 in 58s'], ['Speed Math', 31], ['Percent Panic', 18]];
   const total = allAtt().length;
   return `<div class="fade">
@@ -1034,7 +1034,7 @@ function demoTimer() {
 }
 
 function applyTheme() {
-  const t = store.get('theme', 'system'), root = document.documentElement;
+  const t = store.get('theme', 'light'), root = document.documentElement;
   if (t === 'system') { if (!root.dataset.viewerTheme) delete root.dataset.theme; } else root.dataset.theme = t;
   root.classList.toggle('calm', !!store.get('calm', false));
 }
