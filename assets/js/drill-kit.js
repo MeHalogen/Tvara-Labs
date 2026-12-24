@@ -80,7 +80,14 @@ function istDate(offsetDays = 0) {
   const ms = Date.now() + 5.5 * 3600 * 1000 + offsetDays * 86400000;
   return new Date(ms).toISOString().slice(0, 10);
 }
-function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
+function rid() {
+  try { if (crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (_) {}
+  // RFC 4122 v4 fallback
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+  });
+}
 
 export function loadAttempts() {
   try {
@@ -200,6 +207,7 @@ export function createDrill(game, opts = {}) {
   function item(it) {
     const ms = it.ms != null ? it.ms : Math.round(performance.now() - s.askedAt);
     const rec = {
+      id: rid(),
       q: String(it.q ?? ''),
       a: String(it.a ?? ''),
       given: it.given == null ? null : String(it.given),
@@ -208,6 +216,7 @@ export function createDrill(game, opts = {}) {
       kind: it.kind || '',
       why: it.why || '',
     };
+    if (it.difficulty) rec.difficulty = it.difficulty;
     s.items.push(rec);
     return rec;
   }
