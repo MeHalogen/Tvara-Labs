@@ -351,61 +351,53 @@ function viewToday() {
   const greet = hr < 5 ? 'Up late' : hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
   const msg = st.today ? `Day ${st.cur} done. Your streak is safe.` : st.cur ? `${st.cur}-day streak. Play today to keep it.` : 'Start a streak today.';
   const rd = readiness(p.exam), gap = rd.parts[0];
+  const a = agg(windowNow(7)), b = agg(windowPrev(7)), si = speedIndex(a);
+  const bolt = `<svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>`;
   const hero = res ? `
-      <div class="num">Daily Tvara #${num} · done</div>
-      <div class="done-score"><span class="d big" style="font-size:64px;color:var(--sun-ink)">${res.score}/10</span><span class="d h3">in ${res.secs}s</span></div>
-      <div class="row wrap"><a class="btn v" href="#daily">${I('share', 20)} Share result</a><span class="tiny cd" data-cd>New challenge in ${hms(msToMidnight())}</span></div>` : `
-      <div class="num">Daily Tvara #${num}</div>
-      <h2 class="d h1">Today's 90 seconds</h2>
-      <div class="facts"><span>${I('bolt', 18)} 10 questions</span><span>${I('clock', 18)} 90 seconds</span><span>${I('users', 18)} Same for all of India</span></div>
-      <div class="row wrap"><a class="btn v" href="#daily" data-act="startDaily"><span class="lines"></span>Start today's challenge</a><span class="tiny cd" data-cd>Closes in ${hms(msToMidnight())}</span></div>`;
+      <span class="num">${I('check', 16)} Daily Tvara #${num} done</span>
+      <div class="done-score"><span class="d big" style="font-size:64px">${res.score}/10</span><span class="d h3">in ${res.secs}s</span></div>
+      <div class="row wrap" style="margin-top:auto;position:relative"><a class="btn sun" href="#daily">${I('share', 20)} Share result</a></div>
+      <span class="tiny cd" data-cd>New challenge in ${hms(msToMidnight())}</span>` : `
+      <span class="num">${I('bolt', 16)} Daily Tvara #${num}</span>
+      <h2 class="d h1" style="margin:4px 0 0">Today's 90 seconds</h2>
+      <div class="facts"><span>${I('target', 18)} 10 questions</span><span>${I('users', 18)} Same for all of India</span></div>
+      <div class="row wrap" style="margin-top:auto;position:relative"><a class="btn sun" href="#daily" data-act="startDaily">Start today's challenge</a></div>
+      <span class="tiny cd" data-cd>Closes in ${hms(msToMidnight())}</span>`;
+  let i = 0; const n = () => `style="--i:${i++}"`;
   return `<div class="fade">
   <div class="hello"><h1 class="d h2">${greet}, ${esc(p.name)}</h1><p class="muted">${msg}</p></div>
-  <div class="split">
-   <div>
-    <section class="hero" aria-label="Daily Tvara">${hero}</section>
-    <section class="card sec" style="margin-top:14px"><div class="row between"><b>This week</b><a class="tiny" href="#you">Best streak ${st.best} days</a></div>${weekStrip()}</section>
-
-    <section class="sec">
-      <div class="sec-h"><h2 class="d h3 speed">You, getting faster</h2><a href="#progress">Full progress ${I('arrow', 16)}</a></div>
-      ${kpis(7)}
-      <p class="tiny" style="margin-top:8px">Last 7 days compared with the 7 before.</p>
-    </section>
-
-    <section class="sec">
-      <div class="sec-h"><h2 class="d h3 speed">Fix your weakest spot</h2></div>
-      <a class="card row" href="#drill" data-act="drill" data-v="${TOPICS[gap.t].drill}" style="text-decoration:none;align-items:center">
-        <div style="flex:1"><div class="lbl">For ${esc(EXAMS[p.exam].n)}, ${esc(TOPICS[gap.t].n)} costs you the most</div>
-        <div class="d h3" style="margin-top:4px">${pct(gap.acc)} right, ${sec1(gap.sec)} a question</div>
-        <div class="tiny" style="margin-top:4px">Tvara's drill target for ${esc(EXAMS[p.exam].n)} is ${EXAMS[p.exam].pace}s a quick question. Five minutes on this lifts your readiness most.</div></div>
-        <span class="btn ink sm">${I('bolt', 18)} Drill</span>
-      </a>
-    </section>
-
-    <section class="sec">
-      <div class="sec-h"><h2 class="d h3 speed">Quick drills</h2><a href="#practice">All drills ${I('arrow', 16)}</a></div>
-      <div class="grid g4">${DRILLS.slice(0, 4).map(drillTile).join('')}</div>
-    </section>
-   </div>
-
-   <aside class="stack">
-    <section class="card">
-      <div class="row between"><b>Exam readiness</b><span class="tag volt">${esc(EXAMS[p.exam].n)}</span></div>
-      <div class="row" style="margin-top:12px;gap:16px">${ring(rd.score, 96)}<p class="tiny">How close your accuracy and speed are to what ${esc(EXAMS[p.exam].n)} needs, across its topics.</p></div>
-      <div style="margin-top:12px">${examPills(p.exam)}</div>
-    </section>
-    <section class="card">
+  <div class="bento">
+    <section class="tile hero s2 r2" ${n()} aria-label="Daily Tvara">${bolt}${hero}</section>
+    <a class="tile s2" href="#you" ${n()}>
+      <div class="row between"><span class="lbl">This week</span><span class="chip-streak" style="height:32px">${I('flame', 16)} ${st.cur} days</span></div>
+      ${weekStrip()}
+    </a>
+    <a class="tile" href="#progress" ${n()}><span class="lbl">Speed Index</span><span class="val">${si}</span>${deltaTag(si - speedIndex(b), false, (x) => Math.round(x))}<svg class="spark" data-chart="spark" aria-hidden="true"></svg></a>
+    <a class="tile" href="#progress" ${n()}><span class="lbl">Accuracy</span><span class="val">${pct(a.acc)}</span>${deltaTag(a.acc - b.acc, false, (x) => Math.round(x * 100) + ' pts')}<span class="tiny" style="margin-top:auto">${sec1(a.sec)} a question</span></a>
+    <a class="tile s2" href="#drill" data-act="drill" data-v="${TOPICS[gap.t].drill}" ${n()}>
+      <div class="row" style="gap:12px"><span class="ic" style="--tc:var(--c-coral);--tt:var(--c-coral-t)">${I('target', 20)}</span><span class="lbl">Fix your weakest spot</span></div>
+      <b class="d h3">${esc(TOPICS[gap.t].n)}: ${pct(gap.acc)} right, ${sec1(gap.sec)} a question</b>
+      <span class="tiny">Tvara's drill target for ${esc(EXAMS[p.exam].n)} is ${EXAMS[p.exam].pace}s. Two minutes on this lifts your readiness most.</span>
+      <span class="btn v sm" style="align-self:flex-start;margin-top:4px">${I('bolt', 18)} Drill it</span>
+    </a>
+    <a class="tile" href="#progress" ${n()}><span class="lbl">${esc(EXAMS[p.exam].n)} readiness</span><div style="margin:auto 0">${ring(rd.score, 104)}</div></a>
+    <a class="tile" href="#guide-series" ${n()}><span class="ic" style="--tc:var(--c-lilac);--tt:var(--c-lilac-t)">${I('book', 20)}</span><span class="lbl">Learn the shortcut</span><b>Number series: 5 patterns</b><span class="tiny" style="margin-top:auto">4 min read + practice</span></a>
+    <section class="tile s2" ${n()}>
       <div class="row between"><b>Friends league</b><span class="tag">This week</span></div>
-      <div style="margin-top:6px">${leagueRows(true)}</div>
-      <a class="btn line sm full" href="#you" style="margin-top:12px">${I('users', 18)} Invite friends</a>
-      <p class="tiny" style="margin-top:8px">Sample league. Real friends arrive with sign-in.</p>
+      <div>${leagueRows(true)}</div>
+      <p class="tiny">Sample league. Real friends arrive with sign-in.</p>
     </section>
-    <section class="card">
-      <b>Learn the shortcut</b>
-      <a class="guide-link" href="#guide-series" style="margin-top:10px"><span class="n">5</span><span><b>Number series</b><br><span class="tiny">5 patterns behind most questions</span></span></a>
+    <section class="tile s2" ${n()}>
+      <b>Your exam</b>
+      <p class="tiny">Tvara tunes your readiness score and weak spots to it.</p>
+      ${examPills(p.exam)}
     </section>
-   </aside>
-  </div></div>`;
+  </div>
+  <section class="sec">
+    <div class="sec-h"><h2 class="d h3 speed">Quick drills</h2><a href="#practice">All drills ${I('arrow', 16)}</a></div>
+    <div class="grid g4">${DRILLS.slice(0, 4).map(drillTile).join('')}</div>
+  </section>
+  </div>`;
 }
 function drillTile(d) {
   const st = agg(windowNow(14).filter((a) => a.t === d.t));
@@ -415,7 +407,7 @@ function drillTile(d) {
 function ring(score, size = 150) {
   const r = 42, c = 2 * Math.PI * r, off = c * (1 - score / 100);
   return `<div class="ring" style="width:${size}px;height:${size}px" role="img" aria-label="${score} percent ready">
-    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" fill="none" style="stroke:var(--s2)" stroke-width="10"/><circle cx="50" cy="50" r="${r}" fill="none" style="stroke:var(--volt)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}"/></svg>
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" fill="none" style="stroke:var(--s2)" stroke-width="10"/><circle cx="50" cy="50" r="${r}" fill="none" style="stroke:var(--pri)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}"/></svg>
     <div class="c"><div><div class="d" style="font-size:${size / 3.6}px">${score}%</div><div class="tiny">ready</div></div></div></div>`;
 }
 
@@ -631,7 +623,7 @@ function drillEnd() {
   const missed = P.att.filter((x) => !x.ok);
   return `<div class="result fade">
     <div class="play-top"><a class="iconbtn" href="#practice" aria-label="Back">${I('back')}</a><b style="flex:1">Pattern Pulse</b></div>
-    <section class="hero"><div class="num">${P.newBest ? 'New best score' : 'Drill done'}</div><div class="d big" style="color:var(--sun-ink)">${P.score}</div><div class="facts"><span>${I('target', 18)} ${pct(a.acc)} right</span><span>${I('clock', 18)} ${sec1(a.sec)} a question</span><span>${I('bolt', 18)} best combo ×${P.best}</span></div></section>
+    <section class="hero"><div class="num">${P.newBest ? 'New best score' : 'Drill done'}</div><div class="d big">${P.score}</div><div class="facts"><span>${I('target', 18)} ${pct(a.acc)} right</span><span>${I('clock', 18)} ${sec1(a.sec)} a question</span><span>${I('bolt', 18)} best combo ×${P.best}</span></div></section>
     <div class="insight"><span class="ic">${I('chart')}</span><div><b>${faster > 0 ? `${faster.toFixed(1)}s faster than your 14-day average` : `${Math.abs(faster).toFixed(1)}s slower than your 14-day average`}</b><p class="tiny">Your number series average was ${sec1(hist.sec)} a question at ${pct(hist.acc)} accuracy.</p></div></div>
     ${missed.length ? `<section class="card"><h2 class="d h3">What tripped you</h2><div class="review" style="margin-top:6px">${missed.map((x) => `<div class="it"><span class="mk no">${I('x', 16)}</span><div><b>${esc(x.q.q)}</b> <span class="tiny">= ${esc(x.q.ans)}</span><div class="tiny">${esc(x.q.why)}</div></div><span></span></div>`).join('')}</div></section>` : '<p class="d h3" style="text-align:center">Clean run. No misses.</p>'}
     <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="btn v" data-act="startDrill">Again</button><a class="btn ink" href="#guide-series">${I('book', 20)} Learn patterns</a></div>
@@ -747,17 +739,28 @@ function drawCharts() {
     const lo = Math.floor((Math.min(...vals) - 30) / 50) * 50, hi = Math.ceil((Math.max(...vals) + 30) / 50) * 50;
     const x = (i) => pad.l + (i / (data.length - 1)) * (w - pad.l - pad.r), y = (v) => pad.t + (1 - (v - lo) / (hi - lo)) * (h - pad.t - pad.b);
     let path = '', dots = '';
-    data.forEach((d, i) => { if (d.si === null) return; path += (path ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(d.si).toFixed(1); dots += `<circle cx="${x(i).toFixed(1)}" cy="${y(d.si).toFixed(1)}" r="${i === data.length - 1 ? 5 : 2.5}" style="fill:${i === data.length - 1 ? 'var(--volt)' : 'var(--ink)'}"/>`; });
+    data.forEach((d, i) => { if (d.si === null) return; path += (path ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(d.si).toFixed(1); dots += `<circle cx="${x(i).toFixed(1)}" cy="${y(d.si).toFixed(1)}" r="${i === data.length - 1 ? 5 : 2.5}" style="fill:${i === data.length - 1 ? 'var(--volt)' : 'var(--pri)'}"/>`; });
     // straight trend line (least squares) so the direction is obvious at a glance
     const pts = data.map((d, i) => [i, d.si]).filter((p) => p[1] !== null), m = pts.length;
     const sx = pts.reduce((s, p) => s + p[0], 0), sy = pts.reduce((s, p) => s + p[1], 0), sxy = pts.reduce((s, p) => s + p[0] * p[1], 0), sxx = pts.reduce((s, p) => s + p[0] * p[0], 0);
     const slope = (m * sxy - sx * sy) / (m * sxx - sx * sx || 1), icpt = (sy - slope * sx) / m;
     const grid = [lo, (lo + hi) / 2, hi].map((v) => `<line x1="${pad.l}" x2="${w - pad.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--line)"/><text x="${pad.l - 6}" y="${y(v) + 4}" text-anchor="end">${Math.round(v)}</text>`).join('');
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    svg.innerHTML = `${grid}<line x1="${x(0)}" y1="${y(icpt)}" x2="${x(data.length - 1)}" y2="${y(icpt + slope * (data.length - 1))}" style="stroke:var(--volt)" stroke-width="2" stroke-dasharray="5 5"/><path d="${path}" fill="none" style="stroke:var(--ink)" stroke-width="2" stroke-linejoin="round"/>${dots}<text x="${pad.l}" y="${h - 4}">30 days ago</text><text x="${w - pad.r}" y="${h - 4}" text-anchor="end">today</text>`;
+    svg.innerHTML = `${grid}<line x1="${x(0)}" y1="${y(icpt)}" x2="${x(data.length - 1)}" y2="${y(icpt + slope * (data.length - 1))}" style="stroke:var(--volt)" stroke-width="2" stroke-dasharray="5 5"/><path d="${path}" fill="none" style="stroke:var(--pri)" stroke-width="2" stroke-linejoin="round"/>${dots}<text x="${pad.l}" y="${h - 4}">30 days ago</text><text x="${w - pad.r}" y="${h - 4}" text-anchor="end">today</text>`;
   });
 }
-const chartRO = new ResizeObserver(() => drawCharts());
+function drawSparks() {
+  document.querySelectorAll('svg[data-chart="spark"]').forEach((svg) => {
+    const w = svg.clientWidth || 160, h = svg.clientHeight || 36;
+    const d = dailySeries(14).map((x) => x.si).filter((v) => v !== null);
+    if (d.length < 2) { svg.innerHTML = ''; return; }
+    const lo = Math.min(...d) - 10, hi = Math.max(...d) + 10;
+    const pts = d.map((v, i) => [(i / (d.length - 1)) * (w - 6) + 3, h - 3 - ((v - lo) / (hi - lo)) * (h - 6)]);
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.innerHTML = `<polyline points="${pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ')}" fill="none" style="stroke:var(--pri)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${pts[pts.length - 1][0]}" cy="${pts[pts.length - 1][1]}" r="4" style="fill:var(--volt)"/>`;
+  });
+}
+const chartRO = new ResizeObserver(() => { drawCharts(); drawSparks(); });
 
 /* ───────── Screen: Learn ───────── */
 function viewLearn() {
@@ -889,7 +892,7 @@ function viewYou() {
 
 /* ───────── Screen: Brand ───────── */
 function viewBrand() {
-  const sw = [['Sunshine', '#FFB703', 'The main accent, from the logo. Buttons, streaks, wins.'], ['Warm white', '#FFF9F0', 'The page. Softer on the eyes than pure white.'], ['Soft navy', '#2B2D42', 'Text. Gentler than black, still very readable.'], ['Sky', '#DDF1FF', 'One of six pastel topic colours that help kids find things.'], ['Right', '#178A57', 'Correct answers.'], ['Coral', '#C73B33', 'Wrong answers, used gently.']];
+  const sw = [['Learning blue', '#2563EB', 'Main buttons and progress. Calm, trusted, easy to read white text on.'], ['Sunshine', '#FFB703', 'From the logo. Streaks, wins and the Daily button.'], ['Cloud', '#F5F7FC', 'The page. A soft cool white, easy on the eyes.'], ['Ink', '#1E2335', 'Text. Gentler than black, still very readable.'], ['Right', '#15803D', 'Correct answers.'], ['Try again', '#C2410C', 'Wrong answers, in orange rather than alarm red.']];
   return `<div class="fade">
     <a class="tiny" href="#today" style="text-decoration:none">← Back to the app</a>
     <div class="row wrap" style="gap:16px;margin:16px 0 8px"><img src="logo.webp" width="120" height="72" alt="Tvara lightning mark"/><div><h1 class="d h1">The daily speed gym for aptitude</h1><p class="lead"><span class="dev">त्वरा</span> means speed. Everything here is built to make you feel it.</p></div></div>
@@ -899,31 +902,32 @@ function viewBrand() {
       <div class="stack" style="margin-top:10px">
         ${[
           ['No splash screen', 'Today\u2019s site asks for a tap before showing anything. The new home opens straight on today\u2019s challenge and your streak.'],
-          ['One accent, from the logo', 'The purple UI fought the gold lightning mark. Sunshine yellow from the logo now carries every action and win, so the brand reads in one glance.'],
+          ['Colours that work with the logo', 'The purple UI fought the gold lightning mark. Learning blue now carries the actions and the logo\'s yellow marks streaks and wins, so the two support each other.'],
           ['A home that is a daily routine', 'Instead of a catalogue of 8 coloured cards, Today shows the Daily, your week, your speed, and the one weak spot to fix.'],
           ['Progress you can see', 'A new Progress screen tracks every answer: Speed Index, accuracy and time per topic, trends, exam readiness and plain-language insights.'],
           ['Learn, then drill', 'Topic guides sit next to the drills and feed the same tracking, so reading and practice become one loop.'],
           ['Built for accounts', 'You has a level, streak calendar and friends league, ready for Google sign-in and cloud storage when that work starts.'],
-          ['Easy on the eyes, for every age', 'Warm white page, soft navy text, rounded letters, larger type, pastel colours per topic, and no harsh black panels. Animations switch off when the phone asks for reduced motion.'],
+          ['Easy on the eyes, for every age', 'Soft cool-white page, ink text instead of black, rounded headings, larger type and pastel colours per topic. Animations switch off when the phone asks for reduced motion.'],
+          ['A modern tile layout', 'Today is a grid of tiles in the style of modern apps: the Daily, your week, speed, accuracy, weakest spot, readiness and friends, each one tap away. Cards and buttons have a soft 3D feel and press down when tapped.'],
         ].map((x) => `<div class="insight"><span class="ic">${I('check', 18)}</span><div><b>${x[0]}</b><p class="tiny" style="margin-top:2px;font-size:14px">${x[1]}</p></div></div>`).join('')}
       </div>
     </section>
 
     <h2 class="d h2 sec speed">Colour</h2>
     <div class="grid g4" style="margin-top:12px">${sw.map((s) => `<div class="sw"><div class="c" style="background:${s[1]}"></div><div class="t"><b>${s[0]}</b> <span class="tiny">${s[1]}</span><br><span class="tiny">${s[2]}</span></div></div>`).join('')}</div>
-    <p class="tiny" style="margin-top:8px">Text on Sunshine is always soft navy. Every text colour passes the readability standard for small text, in light and dark.</p>
+    <p class="tiny" style="margin-top:8px">Text on Sunshine is always ink; text on blue is always white. Every text colour passes the readability standard for small text, in light and dark.</p>
 
     <h2 class="d h2 sec speed">Type</h2>
     <div class="card" style="margin-top:12px">
       <div class="d" style="font-size:clamp(40px,9vw,72px)">8/10 in 54s</div>
       <p class="tiny">Baloo 2 for headlines and scores: round, friendly and bold, and it also has Hindi letters (<span class="dev">त्वरा</span>).</p>
-      <p style="margin-top:14px;font-size:17px">Nunito for reading. Rounded and open, easy for a 10-year-old and comfortable for long study sessions.</p>
+      <p style="margin-top:14px;font-size:17px">Plus Jakarta Sans for reading. Modern and open, easy for a 10-year-old and comfortable for long study sessions.</p>
       <p class="tiny">Body text is 17px, larger than most sites. Numbers line up so timers don't jitter.</p>
     </div>
 
     <h2 class="d h2 sec speed">Motion</h2>
     <div class="card" style="margin-top:12px">
-      <p class="muted">Quick and gentle, 120 to 280 ms. The timer bar drains from green to orange in the last seconds, without flashing.</p>
+      <p class="muted">Quick and gentle, 120 to 400 ms. Tiles rise in one after another, buttons press down when tapped, and the timer bar drains from green to orange in the last seconds, without flashing.</p>
       <div class="clock" style="margin-top:14px"><span class="d t" id="demo-t">10</span><div class="track"><i id="demo-bar"></i></div></div>
       <button class="btn ink sm" data-act="demoTimer" style="margin-top:12px">Play the timer</button>
     </div>
@@ -945,7 +949,7 @@ function render() {
   shell(route);
   chartRO.disconnect();
   document.querySelectorAll('svg[data-chart]').forEach((s) => chartRO.observe(s));
-  drawCharts();
+  drawCharts(); drawSparks();
 }
 function go() {
   const h = location.hash.slice(1);
