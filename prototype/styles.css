@@ -346,7 +346,7 @@ a.tile:hover{transform:translateY(-3px);box-shadow:var(--sh-up)}
 .tile .val{font-family:var(--h);font-weight:700;font-size:34px;line-height:1.1}
 .tile svg.spark{width:100%;height:36px;margin-top:auto}
 .s2{grid-column:span 2}
-.hero.tile{min-height:250px;border:0}
+.hero.tile{min-height:250px;border:0;background:var(--pri);color:#fff}
 @media(min-width:760px){.bento{grid-template-columns:repeat(4,minmax(0,1fr))}.r2{grid-row:span 2}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.97)}}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
