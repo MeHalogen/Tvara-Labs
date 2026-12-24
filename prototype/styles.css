@@ -166,7 +166,7 @@ main{flex:1;padding:16px 16px 104px;max-width:1180px;margin:0 auto;width:100%}
 .hero .tiny,.hero .muted{color:rgb(255 255 255 / .92)}
 .hero .big,.hero .d{color:#fff}
 .hero .bolt{position:absolute;right:-18px;bottom:-22px;width:150px;height:150px;color:var(--volt);opacity:.95;pointer-events:none}
-.hero .num{font-size:15px;font-weight:800;color:#fff;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgb(255 255 255 / .16)}
+.hero .num{font-size:15px;font-weight:800;color:#fff;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgb(255 255 255 / .16);align-self:flex-start}
 .hero h2{margin:6px 0 8px}
 .hero .facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 18px;font-size:14px;font-weight:600}
 .hero .facts span{display:inline-flex;align-items:center;gap:6px}
