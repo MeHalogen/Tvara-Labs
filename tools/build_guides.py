@@ -112,6 +112,7 @@ for g in GUIDES:
     <ol class="tg-examples">
 ''' + "".join(f'      <li><p class="tg-q">{esc(q)}</p><p class="tg-a">{a}</p></li>\n' for q,a in g["examples"]) + f'''    </ol>
 
+    <div class="ad-slot" data-ad="guide-1" data-size="banner" aria-hidden="true"></div>
     <h2 id="practice">Practise now</h2>
     <p>Five fresh questions every time. Tap an answer to see the quick method.</p>
     <div class="tp-practice" id="tp-{g["slug"]}" data-gen="{g["gen"]}" data-count="5"></div>
@@ -123,6 +124,7 @@ for g in GUIDES:
 
     <h2>Frequently asked questions</h2>
 ''' + "".join(f'    <details class="tg-faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>\n' for q,a in g["faq"]) + daily_cta() + '''
+    <div class="ad-slot" data-ad="guide-2" data-size="banner" aria-hidden="true"></div>
     <h2>More guides</h2>
     <ul class="tg-links">
 ''' + "".join(f'      <li><a href="/practice/{o["slug"]}/">{esc(o["h1"])}</a></li>\n' for o in GUIDES if o["slug"] != g["slug"]) + '''    </ul>
@@ -153,6 +155,7 @@ for e in EXAMS:
     <ul class="tg-cards">
 ''' + "".join(f'      <li><a href="/practice/{s}/"><strong>{esc(G[s]["h1"])}</strong><span>{esc(strip(G[s]["ideas"][0]))}</span></a></li>\n' for s in e["guides"]) + '''    </ul>
 
+    <div class="ad-slot" data-ad="exam-1" data-size="banner" aria-hidden="true"></div>
     <h2>A 10-minute daily routine</h2>
     <ol>
       <li>Play <a href="/daily/">Daily Tvara</a>: 10 mixed questions in 90 seconds.</li>
@@ -161,6 +164,7 @@ for e in EXAMS:
       <li>Come back tomorrow. Short daily sessions build speed faster than long weekly ones.</li>
     </ol>
 ''' + daily_cta() + '''
+    <div class="ad-slot" data-ad="exam-2" data-size="banner" aria-hidden="true"></div>
     <h2>Other exams</h2>
     <ul class="tg-links">
 ''' + "".join(f'      <li><a href="/exams/{o["slug"]}/">{esc(o["name"])}</a></li>\n' for o in EXAMS if o["slug"] != e["slug"]) + '''    </ul>
@@ -181,6 +185,7 @@ out += '''
     <ul class="tg-cards">
 ''' + "".join(f'      <li><a href="/practice/{g["slug"]}/"><strong>{esc(g["h1"])}</strong><span>{esc(g["desc"].split(":")[0] if ":" in g["desc"] else g["desc"])}</span></a></li>\n' for g in GUIDES) + '''    </ul>
 
+    <div class="ad-slot" data-ad="guides-hub-1" data-size="banner" aria-hidden="true"></div>
     <h2 id="exams">By exam</h2>
     <ul class="tg-cards">
 ''' + "".join(f'      <li><a href="/exams/{e["slug"]}/"><strong>{esc(e["name"][0].upper()+e["name"][1:])}</strong><span>{esc(e["pattern"][0])}</span></a></li>\n' for e in EXAMS) + '''    </ul>

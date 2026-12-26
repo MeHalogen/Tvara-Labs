@@ -124,7 +124,7 @@ export function loadSettings() {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (raw) return JSON.parse(raw);
   } catch (_) {}
-  const fresh = { reducedMotion: false, sound: true, theme: 'purple' };
+  const fresh = { reducedMotion: false, sound: true, theme: 'light' };
   saveSettings(fresh);
   return fresh;
 }

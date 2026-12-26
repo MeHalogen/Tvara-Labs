@@ -341,45 +341,20 @@ function showResult() {
   resultStreak.style.display = streakText ? '' : 'none';
 
   // Leaderboard
-  renderLeaderboard(user);
+  renderLeaderboard();
 
   // Switch view
   switchView(resultView);
 }
 
-function renderLeaderboard(user) {
-  const board = getLeaderboard(user);
-  const el    = document.getElementById('so-leaderboard');
+function renderLeaderboard() {
+  // Honest next steps instead of a board of made-up players
+  const el = document.getElementById('so-leaderboard');
   if (!el) return;
-
-  el.innerHTML = '';
-
-  const header = document.createElement('div');
-  header.className = 'so-lb-header';
-  header.textContent = 'Sample scores to beat';
-  el.appendChild(header);
-
-  board.forEach((entry, i) => {
-    const row = document.createElement('div');
-    row.className = 'so-lb-row' + (entry.isUser ? ' so-lb-you' : '');
-
-    const rank = document.createElement('span');
-    rank.className = 'so-lb-rank';
-    rank.textContent = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i + 1}`;
-
-    const name = document.createElement('span');
-    name.className = 'so-lb-name';
-    name.textContent = entry.name + (entry.isUser ? ' (you)' : '');
-
-    const score = document.createElement('span');
-    score.className = 'so-lb-score';
-    score.textContent = `${entry.score}/${SESSION_LENGTH}`;
-
-    row.appendChild(rank);
-    row.appendChild(name);
-    row.appendChild(score);
-    el.appendChild(row);
-  });
+  el.innerHTML = `
+    <div class="so-lb-header">Keep going</div>
+    <a class="so-next" href="/daily/"><b>Daily Tvara</b><span>Today\u2019s 10 questions in 90 seconds, the same for everyone</span></a>
+    <a class="so-next" href="/drills/"><b>All drills</b><span>Percentages, primes, mental maths, puzzles and more</span></a>`;
 }
 
 /* ─────────────────────────────────────────
