@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="../../assets/css/nav.css"/>
   <link rel="stylesheet" href="../../assets/games/game-shell.css"/>
   <link rel="stylesheet" href="../../assets/css/drill-kit.css"/>
+  <link rel="stylesheet" href="../../assets/css/play.css"/>
   <script>(function(){var d=document.documentElement;try{var s=JSON.parse(localStorage.getItem("tvara_settings")||"{}"),t=s.theme;if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t==="dark"?"dark":"light";if(s.reducedMotion)d.classList.add("tv-calm");if(/[?&]ads=preview/.test(location.search)||sessionStorage.getItem("tv_ads_preview")){d.classList.add("ads-preview");sessionStorage.setItem("tv_ads_preview","1")}}catch(e){}})()</script>
 </head>
 <body class="tf-game">
@@ -70,14 +71,14 @@
 
       <!-- PRE-PLAY -->
       <div id="preplay-screen" class="screen active">
-        <span class="pp-game-icon">⚡</span>
+        <span class="pp-game-icon tv-ico sky"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></span>
         <div class="pp-game-name">Pattern Pulse</div>
         <div class="pp-game-sub">Pattern Recognition</div>
         <div class="pp-tagline">10 seconds. No mistakes.</div>
         <div class="pp-best-row">
           🏆 Best Performance &nbsp;<span class="bv" id="pp-best">—</span>
         </div>
-        <button class="cta-btn" id="play-btn">⚡ Begin Training</button>
+        <button class="cta-btn" id="play-btn">Begin Training</button>
         <div class="dk-start-hint">Or press Enter to start</div>
         <div class="diff-pills">
           <span class="pill pill-easy">Easy 1–3</span>
@@ -163,7 +164,7 @@
         <div class="go-msg-badge" id="go-msg">Keep training. 📈</div>
         <div class="beat-best" id="beat-best"></div>
         <div class="divider"></div>
-        <button class="cta-btn"   id="restart-btn">⚡ Retry</button>
+        <button class="cta-btn"   id="restart-btn">Retry</button>
         <button class="share-btn" id="share-btn">Share Score</button>
         <button class="ghost-btn" id="menu-btn">← Back to Tvara</button>
       </div>

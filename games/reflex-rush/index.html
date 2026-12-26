@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="../../assets/games/game-shell.css"/>
   <link rel="stylesheet" href="../../assets/css/drill-kit.css"/>
   <link rel="stylesheet" href="../../assets/games/reflex-rush.css"/>
+  <link rel="stylesheet" href="../../assets/css/play.css"/>
   <script>(function(){var d=document.documentElement;try{var s=JSON.parse(localStorage.getItem("tvara_settings")||"{}"),t=s.theme;if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t==="dark"?"dark":"light";if(s.reducedMotion)d.classList.add("tv-calm");if(/[?&]ads=preview/.test(location.search)||sessionStorage.getItem("tv_ads_preview")){d.classList.add("ads-preview");sessionStorage.setItem("tv_ads_preview","1")}}catch(e){}})()</script>
 </head>
 <body class="tf-game">
@@ -69,14 +70,14 @@
 
     <!-- ══ PRE-PLAY ══ -->
     <div id="rr-preplay">
-      <span class="rr-game-icon">🎯</span>
+      <span class="rr-game-icon tv-ico coral"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
       <div class="rr-game-name">Reflex Rush</div>
       <div class="rr-game-sub">Reaction Speed</div>
       <div class="rr-tagline">Train your reflexes under pressure.</div>
       <div class="rr-best-row">
         🏆 Best Performance &nbsp;<span class="bv" id="rr-best">—</span>
       </div>
-      <button class="rr-cta-btn" id="rr-play-btn">⚡ Begin Training</button>
+      <button class="rr-cta-btn" id="rr-play-btn">Begin Training</button>
       <div class="dk-start-hint">Or press Enter to start</div>
       <div class="rr-howto">
         <p><span>🎯</span> Tap the target the instant it appears</p>

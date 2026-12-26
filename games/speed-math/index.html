@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="../../assets/games/game-shell.css"/>
   <link rel="stylesheet" href="../../assets/css/drill-kit.css"/>
   <link rel="stylesheet" href="../../assets/games/speed-math.css"/>
+  <link rel="stylesheet" href="../../assets/css/play.css"/>
   <script>(function(){var d=document.documentElement;try{var s=JSON.parse(localStorage.getItem("tvara_settings")||"{}"),t=s.theme;if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t==="dark"?"dark":"light";if(s.reducedMotion)d.classList.add("tv-calm");if(/[?&]ads=preview/.test(location.search)||sessionStorage.getItem("tv_ads_preview")){d.classList.add("ads-preview");sessionStorage.setItem("tv_ads_preview","1")}}catch(e){}})()</script>
 </head>
 <body class="tf-game">
@@ -68,12 +69,12 @@
 
     <!-- ══ PRE-PLAY ══ -->
     <div id="sm-preplay">
-      <span class="sm-game-icon">🔢</span>
+      <span class="sm-game-icon tv-ico mint"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>
       <div class="sm-game-name">Speed Math</div>
       <div class="sm-game-sub">Arithmetic Sprint</div>
       <div class="sm-tagline">Solve as fast as you can. Chain a streak, multiply your score. One wrong answer ends it all.</div>
       <div class="sm-best-row">🏆 Best &nbsp;<span class="bv" id="sm-best">—</span></div>
-      <button class="sm-cta-btn" id="sm-play-btn">⚡ Begin Sprint</button>
+      <button class="sm-cta-btn" id="sm-play-btn">Begin Sprint</button>
       <div class="dk-start-hint">Or press Enter to start</div>
       <div class="sm-howto">
         <p><span>🔢</span> Answer each equation before the timer hits zero</p>
@@ -185,7 +186,7 @@
       </div>
       <div class="sm-go-new-best" id="sm-go-new-best" style="display:none">🎉 New Personal Best!</div>
 
-      <button class="sm-cta-btn" id="sm-restart-btn">↺ Play Again</button>
+      <button class="sm-cta-btn" id="sm-restart-btn">Play Again</button>
       <button class="sm-ghost-btn" id="sm-menu-btn">← Back to Menu</button>
     </div>
 

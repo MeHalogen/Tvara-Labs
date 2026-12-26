@@ -1,0 +1,128 @@
+/* ══════════════════════════════════════════════════════
+   Tvara — One look for every drill and puzzle page
+   Loaded last on /games/*, so it evens out the older
+   per-game styles: start card, title, buttons, how-to.
+   ══════════════════════════════════════════════════════ */
+
+/* Page frame */
+body.tf-game { background: var(--bg); }
+[id$="-preplay"], #preplay-screen, #pz-intro {
+  background: var(--s1) !important; border: 1px solid var(--line) !important; border-radius: 28px !important;
+  box-shadow: var(--sh-up) !important; padding: 28px 22px 24px !important; text-align: center;
+}
+@media (min-width: 600px) { [id$="-preplay"], #preplay-screen, #pz-intro { padding: 36px 34px 30px !important; } }
+.card [id$="-preplay"], .card #preplay-screen, .card #pz-intro { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+body.tf-game .card { background: var(--s1) !important; border: 1px solid var(--line) !important; border-radius: 28px !important; box-shadow: var(--sh-up) !important; }
+body.tf-game .card::before, body.tf-game .card::after { display: none !important; }
+[class*="-game-icon"].tv-ico::before, [class*="-game-icon"].tv-ico::after { display: none !important; }
+
+/* Start icon tile */
+[class*="-game-icon"].tv-ico {
+  display: grid !important; place-items: center; width: 92px !important; height: 92px !important; border-radius: 28px; margin: 0 auto 14px; font-size: 0 !important;
+  filter: none !important; animation: tvFloat 3.2s ease-in-out infinite; box-shadow: none !important; background-image: none !important;
+}
+[class*="-game-icon"].tv-ico svg { width: 46px; height: 46px; }
+@keyframes tvFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+/* Title, kicker, tagline */
+[class$="-game-name"], .pz-title {
+  font-family: var(--h) !important; font-weight: 700 !important; font-size: clamp(34px, 8vw, 44px) !important;
+  line-height: 1.08 !important; letter-spacing: 0 !important; color: var(--ink) !important;
+  background: none !important; -webkit-text-fill-color: currentColor !important; text-shadow: none !important; margin: 0 0 8px !important;
+}
+[class$="-game-sub"], .pz-kicker {
+  display: inline-flex !important; align-items: center; min-height: 28px; padding: 0 12px !important; border-radius: 999px;
+  background: var(--pri-soft) !important; color: var(--pri-t) !important; -webkit-text-fill-color: currentColor !important;
+  font-size: 12px !important; font-weight: 800 !important; letter-spacing: .6px !important; text-transform: uppercase; margin: 0 auto 12px !important;
+}
+.pz-kicker { margin-bottom: 10px !important; }
+[class$="-game-name"] + [class$="-game-sub"] { margin-top: 2px !important; }
+[class$="-tagline"], .pz-sub { color: var(--ink2) !important; font-size: 17px !important; line-height: 1.55 !important; max-width: 40ch; margin-left: auto !important; margin-right: auto !important; }
+[class$="-best-row"] {
+  display: inline-flex !important; align-items: center; gap: 6px; margin: 14px auto 4px !important; padding: 6px 14px;
+  border-radius: 999px; background: var(--volt-soft) !important; color: var(--volt-t) !important; font-size: 14px !important; font-weight: 800 !important;
+}
+[class$="-best-row"] * { color: inherit !important; }
+
+/* Main button: blue, chunky, presses down */
+[class$="-cta-btn"], .cta-btn, [class$="-restart-btn"], [class$="-replay-btn"], [class$="-submit-btn"] {
+  display: inline-flex !important; align-items: center; justify-content: center; gap: 10px;
+  min-height: 58px !important; padding: 0 28px !important; border-radius: 999px !important; border: 0 !important;
+  background: var(--pri) !important; color: #fff !important; -webkit-text-fill-color: #fff !important;
+  font-family: var(--f) !important; font-weight: 800 !important; font-size: 18px !important; letter-spacing: 0 !important; text-transform: none !important;
+  box-shadow: 0 5px 0 var(--pri-dk) !important; transition: transform .12s var(--snap), box-shadow .12s var(--snap), filter .15s !important;
+  width: 100%; max-width: 380px; margin-left: auto; margin-right: auto;
+  text-shadow: none !important;
+}
+[class$="-cta-btn"]:hover, .cta-btn:hover, [class$="-restart-btn"]:hover, [class$="-submit-btn"]:hover { filter: brightness(1.08); transform: none !important; }
+[class$="-cta-btn"]:active, .cta-btn:active, [class$="-restart-btn"]:active, [class$="-submit-btn"]:active { transform: translateY(4px) !important; box-shadow: 0 1px 0 var(--pri-dk) !important; }
+[class$="-cta-btn"]::before, [class$="-cta-btn"]::after, .cta-btn::before, .cta-btn::after { display: none !important; }
+[class$="-submit-btn"] { max-width: none; }
+[class$="-submit-btn"]:disabled { background: var(--s3) !important; color: var(--ink3) !important; -webkit-text-fill-color: var(--ink3) !important; box-shadow: 0 5px 0 var(--line-2) !important; }
+
+/* Secondary buttons */
+[class$="-menu-btn"], [class$="-ghost-btn"], .ghost-btn {
+  min-height: 52px !important; border-radius: 999px !important; background: var(--s1) !important; color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important; border: 1.5px solid var(--line-2) !important; font-weight: 800 !important;
+  font-size: 16px !important; box-shadow: none !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+[class$="-menu-btn"]:hover, [class$="-ghost-btn"]:hover, .ghost-btn:hover { border-color: var(--pri) !important; color: var(--pri-t) !important; -webkit-text-fill-color: var(--pri-t) !important; }
+
+/* Share: sunshine */
+[class$="-share-btn"], .share-btn {
+  min-height: 52px !important; border-radius: 999px !important; border: 0 !important; background: var(--volt) !important; color: var(--on-volt) !important;
+  -webkit-text-fill-color: var(--on-volt) !important; font-weight: 800 !important; font-size: 16px !important; box-shadow: 0 4px 0 var(--volt-dk) !important;
+}
+[class$="-share-btn"]:active, .share-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--volt-dk) !important; }
+
+/* Start hint */
+.dk-start-hint { color: var(--ink3) !important; font-size: 13px !important; margin-top: 10px !important; }
+@media (hover: none) { .dk-start-hint { display: none !important; } }
+
+/* How to play: numbered steps instead of emoji */
+.howto, [class$="-howto"]:not(.pz-howto) {
+  counter-reset: hw; text-align: left; background: var(--s2) !important; border: 0 !important; border-radius: 20px !important;
+  padding: 16px 18px !important; margin: 20px auto 0 !important; max-width: 520px; display: grid; gap: 10px;
+}
+.howto > p, [class$="-howto"]:not(.pz-howto) > p {
+  display: grid !important; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; margin: 0 !important;
+  color: var(--ink2) !important; font-size: 15px !important; line-height: 1.45 !important;
+}
+.howto > p > span:first-child, [class$="-howto"]:not(.pz-howto) > p > span:first-child { font-size: 0 !important; width: 28px; height: 28px; }
+.howto > p > span:first-child::before, [class$="-howto"]:not(.pz-howto) > p > span:first-child::before {
+  counter-increment: hw; content: counter(hw); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 10px;
+  background: var(--s1); color: var(--pri-t); font-family: var(--h); font-weight: 800; font-size: 15px; box-shadow: var(--sh);
+}
+.howto strong, [class$="-howto"] strong { color: var(--ink) !important; }
+.pz-howto { text-align: left; color: var(--ink2) !important; font-size: 15px !important; }
+.pz-howto strong { color: var(--ink) !important; }
+
+/* Settings pills (rounds, seconds) */
+.gs-settings { background: var(--s2) !important; border: 0 !important; border-radius: 20px !important; text-align: left; }
+.gs-setting-label { color: var(--ink3) !important; }
+.gs-pill { min-height: 40px !important; padding: 0 14px !important; border-radius: 999px !important; background: var(--s1) !important; border: 1.5px solid var(--line) !important; color: var(--ink2) !important; font-weight: 700 !important; font-size: 14px !important; }
+.gs-pill.active, .gs-pill[aria-pressed="true"] { background: var(--pri) !important; border-color: var(--pri) !important; color: #fff !important; }
+.pz-mode { background: var(--s2) !important; border: 0 !important; border-radius: 20px !important; }
+
+/* In play: timers in brand blue, turn amber when low (games add their own low states) */
+[class$="-timer-bar"]:not([class*="low"]):not([class*="danger"]):not([class*="warn"]), .timer-bar, .pz-bar > i { background: var(--pri) !important; box-shadow: none !important; }
+[class$="-timer-wrap"], [class$="-timer-track"], .timer-track, .pz-bar { background: var(--s2) !important; border: 0 !important; }
+
+/* Game over */
+[class$="-go-title"], .pz-result-title { font-family: var(--h) !important; color: var(--ink) !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
+[class$="-go-score-val"], [class$="-go-emoji"] { -webkit-text-fill-color: currentColor !important; }
+[class$="-go-emoji"], .pz-result-emoji { filter: none !important; }
+
+/* Keep the page calm while playing: hide the tab bar (already) and the footer */
+body.tf-game .tf-footer { margin-top: 40px; }
+
+/* In-game header: plain ink, no gradients */
+[class$="-header-brand"], .header-brand { color: var(--ink3) !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
+[class$="-header-mode"], .header-mode { color: var(--ink) !important; -webkit-text-fill-color: currentColor !important; background: none !important; font-family: var(--h) !important; font-weight: 700 !important; font-size: 18px !important; }
+
+/* Answer buttons get the same soft press as the rest of the site */
+body.tf-game button[class*="-opt"], body.tf-game button[class*="option"], body.tf-game [class$="-key"] {
+  box-shadow: 0 3px 0 var(--line-2); border-radius: 16px; transition: transform .1s var(--snap), box-shadow .1s var(--snap), background .15s, border-color .15s;
+}
+body.tf-game button[class*="-opt"]:active:not(:disabled), body.tf-game button[class*="option"]:active:not(:disabled), body.tf-game [class$="-key"]:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line-2); }
+.pill-easy, .pill-medium, .pill-hard { margin-top: 12px; }

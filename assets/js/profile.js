@@ -46,7 +46,7 @@ function render() {
   // Mark active theme swatch
   const swatchWrap = document.getElementById('pf-theme-swatches');
   if (swatchWrap) {
-    const active = settings.theme || 'purple';
+    const active = ['light', 'dark', 'system'].includes(settings.theme) ? settings.theme : 'light';
     swatchWrap.querySelectorAll('.pf-theme-swatch').forEach(b => b.classList.toggle('active', b.dataset.theme === active));
   }
 }
@@ -246,7 +246,7 @@ function bind() {
     if (rm) s.reducedMotion = !!rm.checked;
     if (sound) s.sound = !!sound.checked;
     saveSettings(s);
-    document.documentElement.dataset.reduceMotion = s.reducedMotion ? '1' : '';
+    document.documentElement.dataset.reduceMotion = s.reducedMotion ? '1' : ''; document.documentElement.classList.toggle('tv-calm', !!s.reducedMotion);
   }
 
   if (rm) rm.addEventListener('change', () => { persistSettings(); toast('Updated.'); });
@@ -262,7 +262,8 @@ function bind() {
       const s = loadSettings();
       s.theme = theme;
       saveSettings(s);
-      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.theme = theme === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme;
+      const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = document.documentElement.dataset.theme === 'dark' ? '#12172A' : '#F5F7FC';
       swatchWrap.querySelectorAll('.pf-theme-swatch').forEach(b => b.classList.toggle('active', b.dataset.theme === theme));
       toast('Theme updated.');
     });

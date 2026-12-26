@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="../../assets/games/game-shell.css"/>
   <link rel="stylesheet" href="../../assets/css/drill-kit.css"/>
   <link rel="stylesheet" href="../../assets/games/memory-grid.css"/>
+  <link rel="stylesheet" href="../../assets/css/play.css"/>
   <script>(function(){var d=document.documentElement;try{var s=JSON.parse(localStorage.getItem("tvara_settings")||"{}"),t=s.theme;if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t==="dark"?"dark":"light";if(s.reducedMotion)d.classList.add("tv-calm");if(/[?&]ads=preview/.test(location.search)||sessionStorage.getItem("tv_ads_preview")){d.classList.add("ads-preview");sessionStorage.setItem("tv_ads_preview","1")}}catch(e){}})()</script>
 </head>
 <body class="tf-game">
@@ -69,12 +70,12 @@
 
     <!-- ══ PRE-PLAY ══ -->
     <div id="mg-preplay">
-      <span class="mg-game-icon">🧠</span>
+      <span class="mg-game-icon tv-ico mint"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
       <div class="mg-game-name">Memory Grid</div>
       <div class="mg-game-sub">Visual Memory</div>
       <div class="mg-tagline">Watch which cells light up — then recall them perfectly.</div>
       <div class="mg-best-row">🏆 Best Score &nbsp;<span class="bv" id="mg-best">—</span></div>
-      <button class="mg-cta-btn" id="mg-play-btn">🧠 Begin Training</button>
+      <button class="mg-cta-btn" id="mg-play-btn">Begin Training</button>
       <div class="dk-start-hint">Or press Enter to start</div>
 
       <div class="mg-howto">

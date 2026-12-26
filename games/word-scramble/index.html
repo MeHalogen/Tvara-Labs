@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="../../assets/games/game-shell.css"/>
   <link rel="stylesheet" href="../../assets/css/drill-kit.css"/>
   <link rel="stylesheet" href="../../assets/games/word-scramble.css"/>
+  <link rel="stylesheet" href="../../assets/css/play.css"/>
   <script>(function(){var d=document.documentElement;try{var s=JSON.parse(localStorage.getItem("tvara_settings")||"{}"),t=s.theme;if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t==="dark"?"dark":"light";if(s.reducedMotion)d.classList.add("tv-calm");if(/[?&]ads=preview/.test(location.search)||sessionStorage.getItem("tv_ads_preview")){d.classList.add("ads-preview");sessionStorage.setItem("tv_ads_preview","1")}}catch(e){}})()</script>
 </head>
 <body class="tf-game">
@@ -68,12 +69,12 @@
 
     <!-- ══ PRE-PLAY ══ -->
     <div id="ws-preplay">
-      <span class="ws-game-icon">🔤</span>
+      <span class="ws-game-icon tv-ico pink"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></span>
       <div class="ws-game-name">Word Scramble</div>
       <div class="ws-game-sub">Lexical Speed</div>
       <div class="ws-tagline">Letters are shuffled. Tap them in order to spell the word — before the clock runs out.</div>
       <div class="ws-best-row">🏆 Best &nbsp;<span class="bv" id="ws-best">—</span></div>
-      <button class="ws-cta-btn" id="ws-play-btn">⚡ Begin Sprint</button>
+      <button class="ws-cta-btn" id="ws-play-btn">Begin Sprint</button>
       <div class="dk-start-hint">Or press Enter to start</div>
       <div class="ws-howto">
         <p><span>🔤</span> Tap scrambled letters to spell the hidden word</p>
@@ -180,7 +181,7 @@
       </div>
       <div class="ws-go-new-best" id="ws-go-new-best" style="display:none">🎉 New Personal Best!</div>
 
-      <button class="ws-cta-btn" id="ws-restart-btn">↺ Play Again</button>
+      <button class="ws-cta-btn" id="ws-restart-btn">Play Again</button>
       <button class="ws-ghost-btn" id="ws-menu-btn">← Back to Menu</button>
     </div>
 

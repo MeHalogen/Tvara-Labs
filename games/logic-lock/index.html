@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="../../assets/games/game-shell.css"/>
   <link rel="stylesheet" href="../../assets/css/drill-kit.css"/>
   <link rel="stylesheet" href="../../assets/games/logic-lock.css"/>
+  <link rel="stylesheet" href="../../assets/css/play.css"/>
   <script>(function(){var d=document.documentElement;try{var s=JSON.parse(localStorage.getItem("tvara_settings")||"{}"),t=s.theme;if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t==="dark"?"dark":"light";if(s.reducedMotion)d.classList.add("tv-calm");if(/[?&]ads=preview/.test(location.search)||sessionStorage.getItem("tv_ads_preview")){d.classList.add("ads-preview");sessionStorage.setItem("tv_ads_preview","1")}}catch(e){}})()</script>
 </head>
 <body class="tf-game">
@@ -70,14 +71,14 @@
 
     <!-- ══ PRE-PLAY ══ -->
     <div id="ll-preplay">
-      <span class="ll-game-icon">🧩</span>
+      <span class="ll-game-icon tv-ico lilac"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 15V3M18 9a9 9 0 0 1-9 9"/></svg></span>
       <div class="ll-game-name">Logic Lock</div>
       <div class="ll-game-sub">Logical Deduction</div>
       <div class="ll-tagline">Crack the 4-digit code. Every guess counts.</div>
       <div class="ll-best-row">
         🏆 Best Performance &nbsp;<span class="bv" id="ll-best">—</span>
       </div>
-      <button class="ll-cta-btn" id="ll-play-btn">⚡ Begin Training</button>
+      <button class="ll-cta-btn" id="ll-play-btn">Begin Training</button>
       <div class="dk-start-hint">Or press Enter to start</div>
 
       <!-- how-to -->
