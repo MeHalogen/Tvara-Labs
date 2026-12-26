@@ -212,3 +212,14 @@ a.tile:active, button.tile:active { transform: translateY(-1px) scale(.99); }
 .bento > .tv-reveal:nth-child(6) { --d: 300ms; }
 .drills > .tv-reveal:nth-child(2n) { --d: 60ms; }
 .drills > .tv-reveal:nth-child(3n) { --d: 120ms; }
+
+/* Phone: full drill list as compact rows */
+@media (max-width: 559px) {
+  .drills:not(.compact) { gap: 10px; }
+  .drills:not(.compact) .drill { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 2px; min-height: 0; padding: 14px; }
+  .drills:not(.compact) .drill-top { grid-row: 1 / span 3; flex-direction: column; align-items: center; }
+  .drills:not(.compact) .drill-tag { order: 2; font-size: 11px; padding: 2px 7px; }
+  .drills:not(.compact) .drill-name { margin-top: 0; font-size: 19px; }
+  .drills:not(.compact) .drill-desc { font-size: 14px; }
+  .drills:not(.compact) .drill-foot { padding-top: 4px; }
+}

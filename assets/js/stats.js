@@ -15,7 +15,7 @@ export const GAMES = {
   'logic-lock':    { name: 'Logic Lock', topic: 'Deduction', icon: 'logic', tone: 'lilac', href: '/games/logic-lock/', blurb: 'Crack the code in 8 tries', section: 'logic' },
   'memory-grid':   { name: 'Memory Grid', topic: 'Memory', icon: 'grid', tone: 'mint', href: '/games/memory-grid/', blurb: 'Recall growing grids', section: 'memory' },
   'reflex-rush':   { name: 'Reflex Rush', topic: 'Reaction', icon: 'target', tone: 'coral', href: '/games/reflex-rush/', blurb: 'Tap targets before they vanish', section: 'speed' },
-  'seat-logic':    { name: 'Seat Logic', topic: 'Seating', icon: 'seat', tone: 'sky', href: '/games/seat-logic/', blurb: 'Daily seating puzzle', section: 'logic', daily: true },
+  'seat-logic':    { name: 'Seat Logic', topic: 'Seating', icon: 'seat', tone: 'sky', href: '/games/seat-logic/', blurb: 'Daily seating puzzle', section: 'logic', daily: true, lower: true, unit: 's' },
   'symbol-algebra':{ name: 'Symbol Algebra', topic: 'Equations', icon: 'shapes', tone: 'peach', href: '/games/symbol-algebra/', blurb: 'Three picture equations a day', section: 'math', daily: true },
   'number-bridge': { name: 'Number Bridge', topic: 'Mental maths', icon: 'bridge', tone: 'mint', href: '/games/number-bridge/', blurb: 'Hit the target number', section: 'math', daily: true },
 };
@@ -149,7 +149,10 @@ export function byGame(attempts = loadAttempts()) {
     g.list.sort((a, b) => a.endedAt.localeCompare(b.endedAt));
     const w = weighted(g.list);
     Object.assign(g, w);
-    g.best = g.list.reduce((m, r) => (typeof r.score === 'number' && r.score > m ? r.score : m), 0);
+    const lower = GAMES[g.game] && GAMES[g.game].lower;
+    const scores = g.list.map((r) => r.score).filter((x) => typeof x === 'number' && x > 0);
+    g.best = scores.length ? (lower ? Math.min(...scores) : Math.max(...scores)) : 0;
+    g.bestLabel = g.best ? `${g.best}${(GAMES[g.game] && GAMES[g.game].unit) || ''}` : '';
     g.last = g.list[g.list.length - 1].endedAt;
     const k = Math.min(3, Math.floor(g.list.length / 2));
     if (k >= 1) {
