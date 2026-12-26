@@ -69,3 +69,25 @@
 .dt-banner-title { font-weight: 800; font-size: 1rem; }
 .dt-banner-sub   { font-size: 0.85rem; color: var(--ink2); margin-top: 2px; }
 .dt-banner-cta   { font-weight: 800; color: var(--purple); white-space: nowrap; }
+
+/* ── Redesign polish ── */
+.dt-badge { width: 92px; height: 92px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-content: center; text-align: center;
+  background: var(--volt); color: var(--on-volt); box-shadow: 0 6px 0 var(--volt-dk), 0 16px 30px color-mix(in srgb, var(--volt) 35%, transparent);
+  animation: tvFloat 3.2s ease-in-out infinite; }
+.dt-badge b { font-family: var(--h); font-size: 34px; line-height: .9; }
+.dt-badge small { font-size: 12px; font-weight: 800; letter-spacing: .5px; }
+.dt-kicker { display: inline-flex !important; padding: 4px 12px; border-radius: 999px; background: var(--volt-soft) !important; color: var(--volt-t) !important; font-size: 12px !important; font-weight: 800 !important; letter-spacing: .6px; text-transform: uppercase; }
+.dt-title { font-family: var(--h) !important; font-size: clamp(28px, 7vw, 36px) !important; line-height: 1.1 !important; color: var(--ink) !important; margin-top: 8px !important; }
+.dt-rules { list-style: none; display: grid; gap: 8px; margin: 18px 0 !important; padding: 0 !important; text-align: left; }
+.dt-rules li { display: flex !important; align-items: center; gap: 12px; padding: 10px 12px !important; border-radius: 16px !important; background: var(--s2) !important; border: 0 !important; color: var(--ink) !important; font-size: 15px !important; font-weight: 600; }
+.dt-ri { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+.dt-ri.sky { background: var(--c-sky); color: var(--c-sky-t); }
+.dt-ri.mint { background: var(--c-mint); color: var(--c-mint-t); }
+.dt-ri.lilac { background: var(--c-lilac); color: var(--c-lilac-t); }
+.dt-ri.sun { background: var(--c-sun); color: var(--c-sun-t); }
+.dt-streak-pill { display: inline-flex !important; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: var(--volt-soft) !important; color: var(--volt-t) !important; font-weight: 800; margin-bottom: 14px; }
+.cta-btn.dt-go { background: var(--volt) !important; color: var(--on-volt) !important; -webkit-text-fill-color: var(--on-volt) !important; box-shadow: 0 5px 0 var(--volt-dk) !important; }
+.cta-btn.dt-go:active { box-shadow: 0 1px 0 var(--volt-dk) !important; }
+.dt-score { font-family: var(--h) !important; color: var(--ink) !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
+.dt-q { font-family: var(--h); }
+.dt-kicker, .dt-streak-pill { display: flex !important; width: fit-content; margin-left: auto !important; margin-right: auto !important; }

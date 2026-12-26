@@ -652,3 +652,7 @@
 }
 .ms-sc-btn-primary:hover { opacity: 0.9; }
 
+.so-next { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; margin-top: 8px; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); text-decoration: none; color: var(--ink); text-align: left; box-shadow: var(--sh); transition: transform .2s var(--snap); }
+.so-next:hover { transform: translateY(-2px); }
+.so-next b { font-family: var(--h); font-size: 18px; }
+.so-next span { font-size: 14px; color: var(--ink2); }

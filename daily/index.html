@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="../assets/css/base.css"/>
   <link rel="stylesheet" href="../assets/css/nav.css"/>
   <link rel="stylesheet" href="../assets/games/game-shell.css"/>
+  <link rel="stylesheet" href="../assets/css/play.css"/>
   <link rel="stylesheet" href="../assets/css/daily.css"/>
   <script>(function(){var d=document.documentElement;try{var s=JSON.parse(localStorage.getItem("tvara_settings")||"{}"),t=s.theme;if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t==="dark"?"dark":"light";if(s.reducedMotion)d.classList.add("tv-calm");if(/[?&]ads=preview/.test(location.search)||sessionStorage.getItem("tv_ads_preview")){d.classList.add("ads-preview");sessionStorage.setItem("tv_ads_preview","1")}}catch(e){}})()</script>
 </head>
@@ -66,18 +67,19 @@
 
       <!-- Intro -->
       <section class="screen active" id="dt-intro">
+        <div class="dt-badge" aria-hidden="true"><b>90</b><small>sec</small></div>
         <div class="dt-kicker">Daily Tvara <span id="dt-num">#1</span></div>
         <h1 class="dt-title">Today's 90-second challenge</h1>
         <p class="dt-date" id="dt-date"></p>
         <ul class="dt-rules">
-          <li>⚡ 10 questions, 90 seconds in total</li>
-          <li>🇮🇳 The same questions for everyone today</li>
-          <li>🧠 Maths, percentages, series and reasoning</li>
-          <li>↗ Share your score, then come back tomorrow</li>
+          <li><span class="dt-ri sky"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>10 questions, 90 seconds in total</span></li>
+          <li><span class="dt-ri mint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>The same questions for everyone today</span></li>
+          <li><span class="dt-ri lilac"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span><span>Maths, percentages, series and reasoning</span></li>
+          <li><span class="dt-ri sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8h16v-8M12 3v13M7 8l5-5 5 5"/></svg></span><span>Share your score, then come back tomorrow</span></li>
         </ul>
         <div class="dt-streak-pill">🔥 Your streak: <strong id="dt-streak-intro">0</strong></div>
-        <button class="cta-btn" id="dt-start">Start today's challenge</button>
-        <a class="ghost-btn dt-link" href="/#practice-topics">Practise by topic instead</a>
+        <button class="cta-btn dt-go" id="dt-start">Start today's challenge</button>
+        <a class="ghost-btn dt-link" href="/drills/">Practise by topic instead</a>
       </section>
 
       <!-- Play -->
@@ -102,12 +104,12 @@
           <div><span id="dt-r-streak">0</span><small>Streak</small></div>
         </div>
         <p class="dt-msg" id="dt-r-msg"></p>
-        <button class="cta-btn" id="dt-share">↗ Share your result</button>
+        <button class="cta-btn" id="dt-share">Share your result</button>
         <button class="share-btn dt-wa" id="dt-wa">Send on WhatsApp</button>
         <p class="dt-next-line">Next challenge in <strong id="dt-next">00:00:00</strong></p>
         <h2 class="dt-h2">Answers and quick methods</h2>
         <div id="dt-explain"></div>
-        <a class="ghost-btn dt-link" href="/#practice-topics">Keep practising by topic</a>
+        <a class="ghost-btn dt-link" href="/drills/">Keep practising by topic</a>
       </section>
 
     </div>
