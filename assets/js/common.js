@@ -5,6 +5,7 @@
    ══════════════════════════════════════════ */
 
 import { activeDays, streak, loadName, initials } from './stats.js';
+import './ads.js';
 
 function ensureFooter() {
   if (document.getElementById('tf-footer')) return;

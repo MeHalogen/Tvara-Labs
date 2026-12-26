@@ -80,6 +80,8 @@ HEAD = '''<!DOCTYPE html>
   <link rel="stylesheet" href="../assets/css/nav.css"/>
   <link rel="stylesheet" href="../assets/css/hub.css"/>
   {extra_css}
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4547289987706622" crossorigin="anonymous"></script>
 </head>
 <body>
 '''

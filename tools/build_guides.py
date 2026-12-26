@@ -46,6 +46,8 @@ def head(title, desc, path, depth, extra_ld):
   <link rel="stylesheet" href="{up}assets/css/legal.css"/>
   <link rel="stylesheet" href="{up}assets/css/guide.css"/>
   <script>try{{var s=JSON.parse(localStorage.getItem("tvara_settings")||"{{}}");if(s.theme)document.documentElement.dataset.theme=s.theme;}}catch(_){{}}</script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4547289987706622" crossorigin="anonymous"></script>
 </head>
 <body>
   <nav class="tf-nav">

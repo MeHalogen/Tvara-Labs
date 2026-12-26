@@ -42,6 +42,8 @@ HEAD = """<!DOCTYPE html>
   <link rel="stylesheet" href="../../assets/games/{slug}.css"/>
   <script>try{{var s=JSON.parse(localStorage.getItem("tvara_settings")||"{{}}");if(s.theme)document.documentElement.dataset.theme=s.theme;}}catch(_){{}}</script>
   <script type="application/ld+json">{ld}</script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4547289987706622" crossorigin="anonymous"></script>
 </head>
 <body>
 <div id="app">

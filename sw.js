@@ -1,6 +1,6 @@
 /* Tvara service worker (simple offline support) */
 
-const CACHE_VERSION = 'tvara-v5';
+const CACHE_VERSION = 'tvara-v6';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Keep this list small + high value (shell + shared assets)
@@ -55,6 +55,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  // Leave other sites (Google Analytics, AdSense, fonts) to the browser: never cache them here.
+  if (new URL(req.url).origin !== self.location.origin) return;
 
   const accept = req.headers.get('accept') || '';
   const isHTML = accept.includes('text/html') || req.mode === 'navigate';
