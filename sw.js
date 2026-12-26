@@ -1,6 +1,6 @@
 /* Tvara service worker (simple offline support) */
 
-const CACHE_VERSION = 'tvara-v4';
+const CACHE_VERSION = 'tvara-v5';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 
 // Keep this list small + high value (shell + shared assets)
@@ -9,11 +9,15 @@ const PRECACHE_URLS = [
   '/index.html',
   '/assets/css/base.css',
   '/assets/css/nav.css',
-  '/assets/css/home.css',
+  '/assets/css/hub.css',
+  '/assets/css/overlays.css',
+  '/assets/css/play.css',
   '/assets/js/common.js',
   '/assets/js/home.js',
   '/assets/js/session.js',
   '/assets/js/user.js',
+  '/assets/js/stats.js',
+  '/assets/logo-mark.webp',
   '/assets/favicon.ico',
   '/assets/favicon-16x16.png',
   '/assets/favicon-32x32.png',

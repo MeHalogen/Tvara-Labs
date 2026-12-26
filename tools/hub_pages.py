@@ -166,7 +166,7 @@ def progress_page():
         title='Your Progress: Accuracy and Speed by Topic | Tvara',
         desc='See how your aptitude practice is going: Speed Index, accuracy and time per question for every topic, your streak and your recent runs. Saved on your device.',
         path='progress/', ogtitle='Your Tvara Progress', ld=crumbs('Progress', 'progress/'),
-        extra_css='<link rel="stylesheet" href="../assets/css/progress.css"/>')
+        extra_css='<link rel="stylesheet" href="../assets/css/progress.css"/>').replace('<link rel="canonical"', '<meta name="robots" content="noindex, follow"/>\n  <link rel="canonical"', 1)
     body = f'''
 <main class="hub" id="pg">
   <header class="hub-head">
