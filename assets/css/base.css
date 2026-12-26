@@ -147,6 +147,7 @@ h1, h2, h3, h4 { font-family: var(--h); font-weight: 700; line-height: 1.15; let
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
 
 /* ── Utilities ── */
+[hidden] { display: none !important; }
 .sr-only {
   position: absolute; width: 1px; height: 1px;
   padding: 0; margin: -1px; overflow: hidden;

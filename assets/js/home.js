@@ -1,267 +1,191 @@
 /* ══════════════════════════════════════════
-   Tvara — Home Page Logic
+   Tvara — Home page
+   Greeting, Daily tile, week strip, progress tile,
+   personal bests and the hero mini question.
+   Everything comes from this device's own practice.
    ══════════════════════════════════════════ */
 
-import { initTryARound } from './try-a-round.js';
 import { loadUser } from './user.js';
+import {
+  loadAttempts, loadDaily, activeDays, streak, summary, dailySeries, byGame,
+  istDate, icon, fmtPct,
+} from './stats.js';
 
-const LS_PP = 'tf_pp_best';
-const LS_RR = 'tf_rr_best';
-const LS_LL = 'tf_ll_best';
-const LS_MG = 'tf_mg_best';
-const LS_SM = 'tf_sm_best';
-const LS_WS = 'tf_ws_best';
-const LS_PS = 'tf_ps_best';
-const LS_PC = 'tf_pc_best';
+const LAUNCH = '2026-12-24';
+const $ = (id) => document.getElementById(id);
 
-function getBest(key) {
-  return parseInt(localStorage.getItem(key) || '0', 10);
+function dayNumber(d) {
+  return Math.floor((Date.parse(d + 'T00:00:00Z') - Date.parse(LAUNCH + 'T00:00:00Z')) / 86400000) + 1;
+}
+function msToNextIST() {
+  const now = Date.now() + 5.5 * 3600 * 1000;
+  return Math.floor(now / 86400000 + 1) * 86400000 - now;
+}
+function hhmmss(ms) {
+  const h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000), s = Math.floor((ms % 60000) / 1000);
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+function istHour() { return new Date(Date.now() + 5.5 * 3600 * 1000).getUTCHours(); }
+
+/* ── Greeting ── */
+function initHello(days, st) {
+  const el = $('hub-hello');
+  if (!el) return;
+  const user = loadUser();
+  const h = istHour();
+  const part = h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  if (days.size === 0) { el.textContent = `${part}! Welcome to Tvara.`; return; }
+  const tail = st.today ? (st.days > 1 ? ` Day ${st.days} of your streak is done.` : ' You practised today.')
+    : st.days > 0 ? ` Play today to keep your ${st.days}-day streak.` : '';
+  el.textContent = `${part}, ${user.username}.${tail}`;
 }
 
-/* ── Live activity counter ── */
-function initLiveCounter() {
-  const els = [
-    document.getElementById('hero-counter'),
-    document.getElementById('landing-counter'),
-  ].filter(Boolean);
-  if (!els.length) return;
+/* ── Daily tile ── */
+function initDaily(daily) {
+  const today = istDate();
+  const num = dayNumber(today);
+  const entry = daily.history && daily.history[today];
+  $('dt-label').textContent = `Daily Tvara #${num}`;
+  if (!entry) return;
+  const tile = $('daily-tile');
+  $('dt-title').innerHTML = `<span class="daily-score">${entry.score}/10<small>in ${entry.used}s</small></span>`;
+  const grid = (entry.grid || []).map((r) => `<i class="${r === 1 ? 'ok' : r === 0 ? 'no' : ''}"></i>`).join('');
+  $('dt-sub').outerHTML = `<div class="daily-grid" aria-label="${entry.score} of 10 right">${grid}</div><div class="daily-next" id="dt-next">Next Daily in ${hhmmss(msToNextIST())}</div>`;
+  const dstreak = (daily.lastDate === today || daily.lastDate === istDate(-1)) ? (daily.streak || 0) : 0;
+  $('dt-next').insertAdjacentHTML('afterend', `<div class="daily-meta"><span>Daily streak ${dstreak}</span><span>Best ${daily.best || entry.score}/10</span></div>`);
+  $('dt-cta').innerHTML = `${icon('share', 18)} See answers and share`;
+  tile.setAttribute('aria-label', `Daily Tvara number ${num} done: ${entry.score} of 10. See answers and share.`);
+  setInterval(() => { const n = $('dt-next'); if (n) n.textContent = `Next Daily in ${hhmmss(msToNextIST())}`; }, 1000);
+}
 
-  // Seed a random base in range so different visitors see slightly different numbers
-  let count = 118 + Math.floor(Math.random() * 24); // 118–141
-
-  function update(el) {
-    el.textContent = count;
+/* ── Week strip ── */
+function initWeek(days, st) {
+  const strip = $('week-strip');
+  if (!strip) return;
+  const names = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+  let html = '';
+  for (let i = 6; i >= 0; i--) {
+    const d = istDate(-i);
+    const wd = new Date(d + 'T00:00:00Z').getUTCDay();
+    const on = days.has(d);
+    html += `<div class="week-day${on ? ' on' : ''}${i === 0 ? ' today' : ''}"><span class="week-dot">${icon('check', 18)}</span>${names[wd]}</div>`;
   }
-  els.forEach(update);
-
-  setInterval(() => {
-    // Drift ±1 or ±2, bias slightly upward, clamp to 110–155
-    const delta = Math.random() < 0.6 ? 1 : (Math.random() < 0.5 ? 2 : -1);
-    count = Math.min(155, Math.max(110, count + delta));
-    els.forEach(el => {
-      el.style.opacity = '0';
-      setTimeout(() => {
-        el.textContent = count;
-        el.style.opacity = '1';
-      }, 150);
-    });
-  }, 3800 + Math.random() * 1400); // 3.8–5.2s interval
+  strip.innerHTML = html;
+  const chip = $('week-streak');
+  if (st.days > 0) {
+    chip.querySelector('span').textContent = `${st.days} ${st.days === 1 ? 'day' : 'days'}`;
+    chip.hidden = false;
+  }
+  const played = [...Array(7)].filter((_, i) => days.has(istDate(-i))).length;
+  $('week-note').textContent = days.size === 0 ? 'Play any drill today to start a streak.'
+    : st.today ? `${played} of the last 7 days. Nice going.`
+    : st.days > 0 ? 'Play once today to keep your streak.' : `${played} of the last 7 days. Play today to start a new streak.`;
 }
 
-/* ── Hero mini quiz ── */
+/* ── Progress tile ── */
+function sparkPath(vals, w = 200, h = 48) {
+  const pts = vals.map((v, i) => [i, v]).filter((p) => p[1] != null);
+  if (pts.length < 2) return null;
+  const lo = Math.min(...pts.map((p) => p[1])) - 20, hi = Math.max(...pts.map((p) => p[1])) + 20;
+  const x = (i) => (i / (vals.length - 1)) * (w - 8) + 4;
+  const y = (v) => h - 4 - ((v - lo) / (hi - lo || 1)) * (h - 8);
+  const line = pts.map((p, k) => `${k ? 'L' : 'M'}${x(p[0]).toFixed(1)} ${y(p[1]).toFixed(1)}`).join(' ');
+  const last = pts[pts.length - 1];
+  const area = `${line} L${x(last[0]).toFixed(1)} ${h} L${x(pts[0][0]).toFixed(1)} ${h} Z`;
+  return { line, area, cx: x(last[0]), cy: y(last[1]) };
+}
+function initProgress(attempts) {
+  const s7 = summary(attempts, 7);
+  const all = summary(attempts, 0);
+  if (all.index == null) return;
+  $('progress-tile').querySelector('.tile-lbl').innerHTML = `${icon('chart')} Speed Index`;
+  const cur = s7.index != null ? s7.index : all.index;
+  $('pt-num').textContent = cur;
+  $('pt-num').classList.remove('word');
+  const prev = s7.prev && s7.prev.index;
+  const d = $('pt-delta');
+  if (prev != null && s7.index != null) {
+    const diff = s7.index - prev;
+    d.textContent = diff === 0 ? 'Same as last week' : `${diff > 0 ? '+' : ''}${diff} vs last week`;
+    d.classList.toggle('down', diff < 0);
+  }
+  $('pt-note').textContent = `${fmtPct(all.accuracy)} right across ${all.answered} answers`;
+  const sp = sparkPath(dailySeries(attempts, 14).map((p) => p.index));
+  if (sp) {
+    const svg = $('pt-spark');
+    svg.innerHTML = `<path class="area" d="${sp.area}"/><path class="line" d="${sp.line}"/><circle cx="${sp.cx}" cy="${sp.cy}" r="4"/>`;
+    svg.removeAttribute('hidden');
+  }
+}
+
+/* ── Personal bests and play counts on drill cards ── */
+const LEGACY = { 'pattern-pulse': 'tf_pp_best', 'speed-math': 'tf_sm_best', 'percent-panic': 'tf_pc_best', 'prime-sprint': 'tf_ps_best' };
+function initCards(attempts) {
+  const games = byGame(attempts);
+  document.querySelectorAll('.drill[data-game]').forEach((card) => {
+    const slug = card.dataset.game;
+    const g = games[slug];
+    const foot = card.querySelector('.drill-foot > span:first-child');
+    if (foot) foot.textContent = g ? `${g.runs} ${g.runs === 1 ? 'play' : 'plays'}` : 'New';
+    const legacy = LEGACY[slug] ? parseInt(localStorage.getItem(LEGACY[slug]) || '0', 10) : 0;
+    const best = Math.max(legacy, g ? g.best : 0);
+    const el = document.getElementById('best-' + slug);
+    if (el && best > 0) { el.querySelector('span').textContent = `Best ${best}`; el.hidden = false; }
+  });
+}
+
+/* ── Hero mini question ── */
 function initHeroQuiz() {
-  const widget = document.getElementById('hq-widget');
+  const widget = $('hq-widget');
   if (!widget) return;
-
-  const opts     = widget.querySelectorAll('.hq-opt');
-  const feedback = document.getElementById('hq-feedback');
-  const blank    = widget.querySelector('.hq-blank');
-
-  opts.forEach(btn => {
-    btn.addEventListener('click', function(e) {
-      // Already answered
+  const opts = widget.querySelectorAll('.hq-opt');
+  const feedback = $('hq-feedback');
+  const blank = widget.querySelector('.hq-blank');
+  opts.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
       if (widget.dataset.answered) return;
       widget.dataset.answered = '1';
-
-      // Ripple effect
       const rect = btn.getBoundingClientRect();
       const size = Math.max(rect.width, rect.height);
-      const x    = (e.clientX || rect.left + rect.width / 2) - rect.left - size / 2;
-      const y    = (e.clientY || rect.top + rect.height / 2) - rect.top - size / 2;
-      const rpl  = document.createElement('span');
+      const rpl = document.createElement('span');
       rpl.className = 'hq-ripple';
-      rpl.style.cssText = `width:${size}px;height:${size}px;left:${x}px;top:${y}px`;
+      rpl.style.cssText = `width:${size}px;height:${size}px;left:${(e.clientX || rect.left + rect.width / 2) - rect.left - size / 2}px;top:${(e.clientY || rect.top + rect.height / 2) - rect.top - size / 2}px`;
       btn.appendChild(rpl);
       setTimeout(() => rpl.remove(), 400);
-
-      const isCorrect = btn.dataset.correct === 'true';
-
-      // Style all buttons
-      opts.forEach(o => {
+      const ok = btn.dataset.correct === 'true';
+      opts.forEach((o) => {
         o.disabled = true;
-        if (o.dataset.correct === 'true') {
-          o.classList.add('correct');
-        } else if (o === btn && !isCorrect) {
-          o.classList.add('wrong');
-        } else {
-          o.classList.add('dimmed');
-        }
+        if (o.dataset.correct === 'true') o.classList.add('correct');
+        else if (o === btn) o.classList.add('wrong');
+        else o.classList.add('dimmed');
       });
-
-      // Reveal answer in sequence
-      if (blank) blank.textContent = '49';
-      if (blank) blank.classList.add('revealed');
-
-      // Feedback
-      feedback.className = 'hq-feedback ' + (isCorrect ? 'fb-correct' : 'fb-wrong');
-      feedback.textContent = isCorrect
-        ? "✓ Correct. They are perfect squares: 4², 5², 6², then 7²."
-        : '✗ Close. The answer is 49 — perfect squares.';
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => feedback.classList.add('show'));
-      });
+      if (blank) { blank.textContent = '49'; blank.classList.add('revealed'); }
+      feedback.className = 'hq-feedback ' + (ok ? 'fb-correct' : 'fb-wrong');
+      feedback.textContent = ok ? 'Correct! They are squares: 4², 5², 6², then 7² = 49.'
+        : 'Close. It\u2019s 49: the numbers are 4², 5², 6², so next is 7².';
+      requestAnimationFrame(() => requestAnimationFrame(() => feedback.classList.add('show')));
+      try { if (typeof window.gtag === 'function') window.gtag('event', 'hero_quiz', { correct: ok }); } catch (_) {}
     });
   });
-}
-
-function refreshHomeBests() {
-  // Pattern Pulse
-  const ppBest = getBest(LS_PP);
-  const ppEl   = document.getElementById('home-best');
-  const ppChip = document.getElementById('home-best-chip');
-  if (ppEl)   ppEl.textContent = ppBest > 0 ? ppBest : '—';
-  if (ppChip && ppBest > 0) ppChip.classList.add('show');
-
-  // Reflex Rush
-  const rrBest = getBest(LS_RR);
-  const rrEl   = document.getElementById('home-rr-best');
-  const rrChip = document.getElementById('home-rr-chip');
-  if (rrEl)   rrEl.textContent = rrBest > 0 ? rrBest : '—';
-  if (rrChip && rrBest > 0) rrChip.classList.add('show');
-
-  // Logic Lock
-  const llBest = getBest(LS_LL);
-  const llEl   = document.getElementById('home-ll-best');
-  const llChip = document.getElementById('home-ll-chip');
-  if (llEl)   llEl.textContent = llBest > 0 ? llBest : '—';
-  if (llChip && llBest > 0) llChip.classList.add('show');
-
-  // Memory Grid
-  const mgBest = getBest(LS_MG);
-  const mgEl   = document.getElementById('home-mg-best');
-  const mgChip = document.getElementById('home-mg-chip');
-  if (mgEl)   mgEl.textContent = mgBest > 0 ? mgBest : '—';
-  if (mgChip && mgBest > 0) mgChip.classList.add('show');
-
-  // Speed Math
-  const smBest = getBest(LS_SM);
-  const smEl   = document.getElementById('home-sm-best');
-  const smChip = document.getElementById('home-sm-chip');
-  if (smEl)   smEl.textContent = smBest > 0 ? smBest : '—';
-  if (smChip && smBest > 0) smChip.classList.add('show');
-
-  // Word Scramble
-  const wsBest = getBest(LS_WS);
-  const wsEl   = document.getElementById('home-ws-best');
-  const wsChip = document.getElementById('home-ws-chip');
-  if (wsEl)   wsEl.textContent = wsBest > 0 ? wsBest : '—';
-  if (wsChip && wsBest > 0) wsChip.classList.add('show');
-
-  // Prime Sprint
-  const psBest = getBest(LS_PS);
-  const psEl   = document.getElementById('home-ps-best');
-  const psChip = document.getElementById('home-ps-chip');
-  if (psEl)   psEl.textContent = psBest > 0 ? psBest : '—';
-  if (psChip && psBest > 0) psChip.classList.add('show');
-
-  // Percent Panic
-  const pcBest = getBest(LS_PC);
-  const pcEl   = document.getElementById('home-pc-best');
-  const pcChip = document.getElementById('home-pc-chip');
-  if (pcEl)   pcEl.textContent = pcBest > 0 ? pcBest : '—';
-  if (pcChip && pcBest > 0) pcChip.classList.add('show');
-}
-
-function initTracks() {
-  const wrap = document.getElementById('tracks');
-  if (!wrap) return;
-  const pills = wrap.querySelectorAll('.track-pill');
-  const cards = Array.from(document.querySelectorAll('.games-grid .game-card'));
-  if (!pills.length || !cards.length) return;
-
-  function setActive(track) {
-    pills.forEach(p => {
-      const isActive = p.dataset.track === track;
-      p.classList.toggle('active', isActive);
-      p.setAttribute('aria-selected', isActive ? 'true' : 'false');
-    });
-
-    cards.forEach(card => {
-      const t = card.dataset.track || 'all';
-      const show = track === 'all' || t === track;
-      card.style.display = show ? '' : 'none';
-    });
-  }
-
-  pills.forEach(p => {
-    p.addEventListener('click', () => setActive(p.dataset.track || 'all'));
-  });
-
-  setActive('all');
-}
-
-function initUserBadge() {
-  const user    = loadUser();
-  const nameEl  = document.getElementById('user-name');
-  const streakEl = document.getElementById('user-streak');
-  const bestEl  = document.getElementById('user-best');
-
-  if (nameEl)   nameEl.textContent  = user.username;
-  if (streakEl) {
-    streakEl.textContent = user.streak >= 1 ? `🔥 ${user.streak}d` : '';
-    streakEl.style.display = user.streak >= 1 ? '' : 'none';
-  }
-  if (bestEl) {
-    bestEl.textContent  = user.bestScore > 0 ? `Best: ${user.bestScore}/5` : '';
-    bestEl.style.display = user.bestScore > 0 ? '' : 'none';
-  }
 }
 
 function init() {
-  refreshHomeBests();
-  initLiveCounter();
+  const attempts = loadAttempts();
+  const daily = loadDaily();
+  const days = activeDays(attempts, daily);
+  const st = streak(days);
+  initHello(days, st);
+  initDaily(daily);
+  initWeek(days, st);
+  initProgress(attempts);
+  initCards(attempts);
   initHeroQuiz();
-  initUserBadge();
-  initTracks();
 
-  // Landing enter → show home view (existing behaviour)
-  // Hero CTA + landing CTA → launch session overlay (imported by session.js)
-  const heroBtn = document.getElementById('hero-play-btn');
-  if (heroBtn) heroBtn.addEventListener('click', () => {
-    document.dispatchEvent(new CustomEvent('tvara:start-session'));
-  });
-
-  // Mock Set banner button
-  const mockBtn = document.getElementById('mock-set-btn');
-  if (mockBtn) mockBtn.addEventListener('click', () => {
-    document.dispatchEvent(new CustomEvent('tvara:start-mock'));
-  });
-
-  // Pattern Pulse card
-  const pulseCard = document.getElementById('card-pulse');
-  if (pulseCard) pulseCard.addEventListener('click', () => { location.href = '/games/pattern-pulse/?play=1'; });
-
-  // Reflex Rush card
-  const reflexCard = document.getElementById('card-reflex');
-  if (reflexCard) reflexCard.addEventListener('click', () => { location.href = '/games/reflex-rush/?play=1'; });
-
-  // Logic Lock card
-  const logicCard = document.getElementById('card-logic');
-  if (logicCard) logicCard.addEventListener('click', () => { location.href = '/games/logic-lock/?play=1'; });
-
-  // Memory Grid card
-  const memoryCard = document.getElementById('card-memory');
-  if (memoryCard) memoryCard.addEventListener('click', () => { location.href = '/games/memory-grid/?play=1'; });
-
-  // Speed Math card
-  const speedMathCard = document.getElementById('card-speedmath');
-  if (speedMathCard) speedMathCard.addEventListener('click', () => { location.href = '/games/speed-math/?play=1'; });
-
-  // Word Scramble card
-  const wsCard = document.getElementById('card-wordscramble');
-  if (wsCard) wsCard.addEventListener('click', () => { location.href = '/games/word-scramble/?play=1'; });
-
-  // Prime Sprint card
-  const primeCard = document.getElementById('card-prime');
-  if (primeCard) primeCard.addEventListener('click', () => { location.href = '/games/prime-sprint/?play=1'; });
-
-  // Percent Panic card
-  const percentCard = document.getElementById('card-percent');
-  if (percentCard) percentCard.addEventListener('click', () => { location.href = '/games/percent-panic/?play=1'; });
-
-  // Try a Round — homepage preview
-  initTryARound();
+  const heroBtn = $('hero-play-btn');
+  if (heroBtn) heroBtn.addEventListener('click', () => document.dispatchEvent(new CustomEvent('tvara:start-session')));
+  const mockBtn = $('mock-set-btn');
+  if (mockBtn) mockBtn.addEventListener('click', () => document.dispatchEvent(new CustomEvent('tvara:start-mock')));
 }
 
-document.addEventListener('DOMContentLoaded', init);
-
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
